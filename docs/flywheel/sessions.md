@@ -31,3 +31,4 @@
 | 主1-建21 | session_01W8bP5HwFK24d876dRNHYbA | 主1 | 建置：estate 接上 biz 流量 | adamou0408/estate | 子工作階段被安全檢查擋下（改隱私規則需 Adam 本人同意），已封存；Adam 在主1 同意後由主1 完成 adamou0408/estate#4（21af906） |
 | 主1-建22 | session_01W8bP5L5GKHHC3S29ND1Z2X | 主1 | 建置：parking 接上 biz 流量（示範表單不改） | adamou0408/parking#5、#6 | 完成：流量接 biz；示範表單不寄信、導到 biz（utm_source=parking），已封存 |
 | 主1-建23 | session_01W8bP5GNgxSLqeyVvMkVgex | 主1 | 建置：emo 接上 biz 流量（不送練習內容） | adamou0408/emo#5 | 完成並上線，只送路徑不含 query；biz 只存來源網域（已確認 traffic.ts referrerHost），已封存 |
+| 主1-建24 | session_01W8bP5LGNZwKQGfDyhMKcAv | 主1 | 建置：biz 詢問表單精簡＋文章「不適合找我們」區塊（銷售心理學） | claude/<子工作階段自訂> | 進行中 |
