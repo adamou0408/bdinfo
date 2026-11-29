@@ -18,7 +18,7 @@
   2. 同樣步驟做 https://github.com/adamou0408/mrpps/settings 。
   3. 之後在 Render 連 GitHub 時，記得授權 Render 讀取 bdinfo（私有 repo 要勾選才看得到）。
   - [ ] 做好了請告訴 AI。
-- [ ] **A6 LINE 官方帳號**：另外開一個「詔雲科技」帳號，還是沿用團圓那邊的？AI 建議**分開**。
+- [x] **A6 LINE 官方帳號**（2026-11-29：沿用團圓）：另外開一個「詔雲科技」帳號，還是沿用團圓那邊的？AI 建議**分開**。
 - [ ] **A7 AI 每月預算上限**：例如 Anthropic API 每月 NT$ 多少。
 - [ ] **A8 aixmoment.com 主站**：要不要加一個連到 biz 的連結？`src/posts/` 裡那 3 篇親子閱讀文章要不要下架？
 - [ ] **A9 團圓的定位**：要在 biz 網站上當成一項「產品」來推，還是只當案例？
@@ -57,11 +57,40 @@
 - 合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3) 和清除 git 歷史：已由 A5「改成私有」取代。repo 改私有後，#3 不急，AI 會在下次整理分支時一併處理。
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
 
+## 🔑 Google 與 LINE 登入（2026-11-29 決定：兩個都先申請好）
+bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後團圓、emo 也用同一組。密鑰**只貼在 Render 畫面**，不要貼在對話裡。瀏覽器連上你的電腦後，AI 可以帶你點。
+
+- [ ] **G1 Google 登入（約 10 分鐘）**
+  1. 開 https://console.cloud.google.com/ ，用 adam@aixmoment.com 登入 → 上方選專案 → **新增專案**，名稱 `aixmoment-login` → 建立。
+  2. 左側 **API 和服務 → OAuth 同意畫面** → 使用者類型選 **外部** → 應用程式名稱 `詔雲科技`、支援 email 選 adam@aixmoment.com → 一路「儲存並繼續」→ 最後按 **發布應用程式**。
+  3. 左側 **憑證 → 建立憑證 → OAuth 用戶端 ID** → 類型 **網頁應用程式** → 名稱 `biz` → 「已授權的重新導向 URI」新增 `https://biz.aixmoment.com/api/auth/callback/google` → 建立。
+  4. 畫面跳出「用戶端 ID」和「用戶端密鑰」。到 https://dashboard.render.com → `bizinfo` → **Environment** → 新增 `GOOGLE_CLIENT_ID`（貼用戶端 ID）、`GOOGLE_CLIENT_SECRET`（貼密鑰）→ **Save Changes**。
+  5. 回 AI「Google 好了」。
+- [ ] **G2 LINE 登入（約 10 分鐘）**
+  1. 開 https://developers.line.biz/console/ ，用你的 LINE 帳號登入 → **Create a new provider**，名稱 `詔雲科技`。
+  2. 在這個 provider 下 **Create a new channel → LINE Login** → 地區 Taiwan、名稱 `詔雲科技`、說明「詔雲科技網站登入」、App types 勾 **Web app**、email 填 adam@aixmoment.com → 建立。
+  3. **LINE Login** 分頁 → Callback URL 填 `https://biz.aixmoment.com/api/auth/callback/line` → 存檔。
+  4. **Basic settings** 分頁 → **OpenID Connect → Email address permission → Apply**（勾同意、上傳一張網站隱私頁截圖，AI 會先幫你準備好）。
+  5. 同一頁複製 **Channel ID** 和 **Channel secret**，到 Render `bizinfo` → Environment 新增 `LINE_LOGIN_CHANNEL_ID`、`LINE_LOGIN_CHANNEL_SECRET` → Save Changes。
+  6. 頁面上方把 channel 狀態從 **Developing** 切成 **Published**。回 AI「LINE 好了」。
+
 ## 市場管道（2026-11-29 決定）
 - [x] 先開始：**工業區廠商協進會＋產業競爭力輔導團**（AI 直接聯絡）、**經營社群／社交平台**。
 - [x] 智慧轉型專區：資本額未達 100 萬，**不申請**。
 - [x] 網站詢問：加表單直接進名單，**由 AI 先回覆**、約時間，報價前問 Adam。
+- [ ] **T1（約 3 分鐘，網站詢問表單上線後）把詢問接口的 token 交給 AI**：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
 - [x] 合夥人：**不開後台帳號**，用試算表；AI 定期產名單給 Adam 轉交。
+
+## ✉️ 寄件地址改成 adam@aixmoment.com（約 5 分鐘，做完 AI 就開始代寄協進會的信）
+目前 Gmail 是 adam_ou@aixmoment.com，對外會看到姓氏。照下面設定後，AI 寄出的信寄件人會是 adam@aixmoment.com。
+- [x] **M1 加別名**：Adam 記得已經有（2026-11-29）。原步驟：開 https://admin.google.com → 左側 **目錄 → 使用者** → 點你自己（adam_ou）→ **使用者資訊 → 其他電子郵件地址（別名）** → 新增 `adam` → 儲存。（如果 adam@ 已經是別名或群組，跳過這步。）
+- [ ] **M2 設成預設寄件人（還要做）**：AI 2026-11-29 寄測試信，寄件人仍是 adam_ou@，所以預設寄件人還沒設。開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
+- 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
+
+## 社群（2026-11-29 決定）
+- [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
+- [x] **先不進別人的社團**，只經營自己的粉專。
+- [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
 
 ## ⭐ 這週只做這 3 件（其他都可以等）
 1. **L1 把六都名單和資料包私下交給合夥人**（10 分鐘）：名單檔 AI 已在對話中給你；一起轉 `docs/outreach/land/product-onepager.md`。
