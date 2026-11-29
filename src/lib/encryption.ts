@@ -49,3 +49,11 @@ export function encryptContactInfo(contactInfo: Record<string, unknown>): string
 export function decryptContactInfo(encrypted: string): Record<string, unknown> {
   return JSON.parse(decrypt(encrypted));
 }
+
+/**
+ * Keyed one-way hash for values we must look up but store encrypted (email) or never store (IP).
+ * Same key as encryption, so it cannot be reversed or precomputed without ENCRYPTION_KEY.
+ */
+export function lookupHash(value: string): string {
+  return crypto.createHmac("sha256", getKey()).update(value).digest("hex");
+}

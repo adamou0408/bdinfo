@@ -19,7 +19,7 @@ export default function PrivacyPage() {
   const analyticsTools = ANALYTICS_TOOLS;
   return (
     <div className="min-h-screen bg-white text-ink-900">
-      <SiteHeader />
+      <SiteHeader ctaHref="/#contact" />
       <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
         <h1 className="text-3xl font-bold tracking-tight">隱私權與個資查詢</h1>
         <div className="mt-8 space-y-8 leading-relaxed text-ink-700">
@@ -37,6 +37,15 @@ export default function PrivacyPage() {
               </li>
             </ul>
             <p className="mt-2">若您主動與我們聯絡，我們也會保存您提供的聯絡方式和往來紀錄。</p>
+          </section>
+          <section id="inquiry" className="scroll-mt-20">
+            <h2 className="text-lg font-semibold text-ink-900">網站詢問</h2>
+            <p className="mt-2">
+              透過網站詢問表單，我們會收到您填寫的稱呼、email、想解決的事，以及您選填的公司名稱。為了防止大量灌入的垃圾訊息，我們也會保存一個由來源 IP 換算出的代碼（無法還原成 IP），只用來限制同一來源每小時的送出次數。
+            </p>
+            <p className="mt-2">
+              這些資料只用來回覆您的詢問、約定討論時間和後續聯絡，會加密存進我們的客戶名單。回覆信由 AI 協助撰寫，並在信末註明；涉及報價或簽約的內容由 Adam 本人確認。保存期限和下方相同：最後一次往來滿 {LEAD_RETENTION_YEARS} 年刪除，您也可以隨時申請提前刪除。
+            </p>
           </section>
           <section>
             <h2 className="text-lg font-semibold text-ink-900">怎麼使用、保存多久</h2>

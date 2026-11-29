@@ -45,6 +45,10 @@ services:
         generateValue: true
       - key: ENCRYPTION_KEY
         generateValue: true
+      # Bearer token for the AI intake API (GET /api/inquiries, POST /api/inquiries/[id]/handled).
+      # Unset = the API refuses every request. Owner copies the value into the AI credential form.
+      - key: INTAKE_API_TOKEN
+        generateValue: true
       - key: ENABLE_SCHEDULER
         value: "true"
       - key: LEAD_MAX_DIGITAL_MATURITY

@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { COMPANY, CTA_URL, type Work, type WorkStatus } from "@/content/site";
+import { COMPANY, CTA_ANCHOR, CTA_FALLBACK_LABEL, CTA_URL, type Work, type WorkStatus } from "@/content/site";
 import { Analytics } from "./analytics";
+import { InquiryForm } from "./inquiry-form";
 
-export function SiteHeader() {
+/** ctaHref: "#contact" on pages that have the form (CtaBand); "/#contact" elsewhere. */
+export function SiteHeader({ ctaHref = CTA_ANCHOR }: { ctaHref?: string }) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -16,7 +18,7 @@ export function SiteHeader() {
           <a href="/#process" className="hidden hover:text-brand-700 md:inline">合作流程</a>
           <a href="/#faq" className="hidden hover:text-brand-700 md:inline">常見問題</a>
           <a
-            href={CTA_URL}
+            href={ctaHref}
             className="rounded-md bg-brand-700 px-4 py-2 font-medium text-white shadow-sm transition hover:bg-brand-900"
           >
             預約盤點
@@ -152,18 +154,17 @@ export function WorkCard({ w }: { w: Work }) {
 
 export function CtaBand() {
   return (
-    <section className="bg-brand-900">
-      <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-        <h2 className="text-2xl font-bold text-white sm:text-3xl">先花 30 分鐘，看看哪個流程最值得先改</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-brand-100">
-          不推銷、不綁約。聊完就算決定不做，你也會帶走一份流程盤點重點。
-        </p>
-        <a
-          href={CTA_URL}
-          className="mt-8 inline-block rounded-md bg-white px-6 py-3 font-semibold text-brand-900 shadow transition hover:bg-brand-50"
-        >
-          預約 30 分鐘流程盤點
-        </a>
+    <section id="contact" className="scroll-mt-16 bg-brand-900">
+      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">先花 30 分鐘，看看哪個流程最值得先改</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-brand-100">
+            不推銷、不綁約。留下想解決的事，我們回信約時間；聊完就算決定不做，你也會帶走一份流程盤點重點。
+          </p>
+        </div>
+        <div className="mt-8">
+          <InquiryForm fallbackHref={CTA_URL} fallbackLabel={CTA_FALLBACK_LABEL} />
+        </div>
       </div>
     </section>
   );

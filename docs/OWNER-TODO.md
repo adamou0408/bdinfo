@@ -61,6 +61,7 @@
 - [x] 先開始：**工業區廠商協進會＋產業競爭力輔導團**（AI 直接聯絡）、**經營社群／社交平台**。
 - [x] 智慧轉型專區：資本額未達 100 萬，**不申請**。
 - [x] 網站詢問：加表單直接進名單，**由 AI 先回覆**、約時間，報價前問 Adam。
+- [ ] **M1（約 3 分鐘，網站詢問表單上線後）把詢問接口的 token 交給 AI**：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
 - [x] 合夥人：**不開後台帳號**，用試算表；AI 定期產名單給 Adam 轉交。
 
 ## ⭐ 這週只做這 3 件（其他都可以等）

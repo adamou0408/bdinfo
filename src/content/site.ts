@@ -13,10 +13,15 @@ export const COMPANY = {
 /** Public origin of this site (canonical URLs, sitemap). */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://biz.aixmoment.com";
 
-/** Single call-to-action target. Swap for a Cal.com link once B7 in OWNER-TODO is done. */
+/** Main call-to-action: the inquiry form (CtaBand, id="contact") on the same page. */
+export const CTA_ANCHOR = "#contact";
+
+/** Fallback under the form: booking link once B5 in OWNER-TODO is done, otherwise mailto. */
 export const CTA_URL =
   process.env.NEXT_PUBLIC_BOOKING_URL ||
   `mailto:${COMPANY.email}?subject=${encodeURIComponent("預約 30 分鐘流程盤點")}`;
+
+export const CTA_FALLBACK_LABEL = process.env.NEXT_PUBLIC_BOOKING_URL ? "直接選時間" : `直接寄信到 ${COMPANY.email}`;
 
 export const PAINS = [
   {
