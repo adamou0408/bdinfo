@@ -2,126 +2,153 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: 頂部一句現況＋三個數字；下面三塊：你的批次待辦、全地圖（產品線×狀態）、待討論的取捨。手機一欄 */
+/* Layout: 高密度儀表頁。頂部一行目的＋北極星；兩條漏斗表（指標／現在／目標／卡點）；系統導讀圖（節點帶狀態）；資料流圖；四批待辦四欄；已拍板。手機一欄、表格與圖橫向捲動 */
 :root{
-  --bg:#f5f6f8; --surface:#fff; --fg:#16202b; --muted:#5d6876; --line:#dce1e7;
-  --accent:#00488d; --accent-soft:#e4eef9;
-  --ok:#1f6b3a; --ok-soft:#e3f3e8; --wait:#8a5a00; --wait-soft:#fcf0d8; --block:#a1261f; --block-soft:#fbe5e3;
+  --bg:#f3f4f6; --surface:#fff; --fg:#151d27; --muted:#5d6876; --line:#dde2e8;
+  --accent:#0b4f9c; --accent-soft:#e4eef9;
+  --ok:#1f6b3a; --ok-soft:#e1f2e6; --run:#1f4f96; --run-soft:#e1ebf8; --wait:#8a5a00; --wait-soft:#fbefd6; --off:#566170; --off-soft:#eceef1;
   --font-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f141a; --surface:#171e27; --fg:#e7ecf2; --muted:#9ba7b5; --line:#2b3542;
-  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --wait:#f1b75e; --wait-soft:#3a2b13; --block:#ff8f86; --block-soft:#3b1c1a; color-scheme:dark}}
+  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --run:#8fbaf5; --run-soft:#1a2a40; --wait:#f1b75e; --wait-soft:#3a2b13; --off:#a3adba; --off-soft:#262d37; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f141a; --surface:#171e27; --fg:#e7ecf2; --muted:#9ba7b5; --line:#2b3542;
-  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --wait:#f1b75e; --wait-soft:#3a2b13; --block:#ff8f86; --block-soft:#3b1c1a; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.65}
-.wrap{max-width:1040px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font-size:1.7rem;margin:0;text-wrap:balance}
-h2{font-size:1.2rem;margin:2.2rem 0 .3rem;text-wrap:balance}
-h3{font-size:1rem;margin:0 0 .4rem}
-p{margin:.3rem 0;max-width:70ch}
-.muted{color:var(--muted)}
-.meta{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;color:var(--accent)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1rem 0}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.kpi b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--muted);font-size:.85rem}
-.batches{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.batch{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
-.batch header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:.4rem}
-.batch .time{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
-.batch ul{margin:0;padding-left:1.1em}
-.batch li{margin:.35rem 0}
-.batch li small{display:block;color:var(--muted)}
-.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;margin-left:4px;vertical-align:1px;white-space:nowrap}
-.t-ok{background:var(--ok-soft);color:var(--ok)}
-.t-wait{background:var(--wait-soft);color:var(--wait)}
-.t-block{background:var(--block-soft);color:var(--block)}
-.t-run{background:var(--accent-soft);color:var(--accent)}
-.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:.6rem}
-table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:760px}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:500;white-space:nowrap}
+  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --run:#8fbaf5; --run-soft:#1a2a40; --wait:#f1b75e; --wait-soft:#3a2b13; --off:#a3adba; --off-soft:#262d37; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:13.5px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+h1{font-size:1.35rem;margin:0}
+.meta{font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.purpose{margin:.2rem 0 .6rem;color:var(--muted)}
+h2{font-size:.95rem;margin:1.1rem 0 .4rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-weight:400;color:var(--muted);font-size:.8rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.card h3{font-size:.88rem;margin:0 0 4px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap;font-size:.76rem}
 tr:last-child td{border-bottom:0}
-td.line{font-weight:700;white-space:nowrap}
-.tradeoffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
-.tr .rec{color:var(--accent);font-weight:500}
-code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-all}
-.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:.6rem 0}
-.diagram pre.mermaid{margin:0;background:transparent;min-width:860px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin:.4rem 0}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #0003}
+td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.s{display:inline-block;font-size:.7rem;padding:0 6px;border-radius:999px;white-space:nowrap}
+.s-ok{background:var(--ok-soft);color:var(--ok)} .s-run{background:var(--run-soft);color:var(--run)} .s-wait{background:var(--wait-soft);color:var(--wait)} .s-off{background:var(--off-soft);color:var(--off)}
+.north{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.n{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.n b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.n span{color:var(--muted);font-size:.76rem}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-x:auto}
+.diagram pre.mermaid{margin:0;background:transparent;min-width:980px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid #0003}
+.batches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.batch ul{margin:0;padding-left:1.05em}
+.batch li{margin:2px 0}
+.batch li small{color:var(--muted)}
+.batch .t{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:.8rem}
+.chip b{font-weight:500}
 </style>
 
 <div class="wrap">
-  <div class="meta">更新 2026-11-29 15:40（台北）· AI 每日 09:23 檢查後更新</div>
-  <h1>詔雲全地圖</h1>
-  <p class="muted">一頁看完：你什麼時候坐下來處理哪一批、每條產品線走到哪、有哪些取捨要一起討論。細節在 bdinfo 的 <code>docs/OWNER-TODO.md</code>。</p>
+  <div class="top"><h1>詔雲全地圖</h1><span class="meta">更新 2026-11-29 15:55（台北）· AI 每日 09:23 更新 · 指標定義 docs/flywheel/metrics.md</span></div>
+  <p class="purpose">目的：讓作品帶來付費客戶，你每週只花幾分鐘。主軸「把專業做成產品」的工作室，團圓是累積核心，AI 全力做自有流量。量不到的寫「待量測」和卡在哪，不估數字。</p>
 
-  <div class="kpis">
-    <div class="kpi"><b>1</b><span>有收入的產品（印鑑比對）</span></div>
-    <div class="kpi"><b>7,102</b><span>六都地政士事務所名單</span></div>
-    <div class="kpi"><b>0</b><span>網站詢問（表單今天剛上線）</span></div>
-    <div class="kpi"><b>17</b><span>已接上飛輪的 repo</span></div>
+  <div class="north">
+    <div class="n"><b>小額 1 筆</b><span>收入（印鑑比對，經轉介）</span></div>
+    <div class="n"><b>1</b><span>付費客戶累計｜90 天目標 +1</span></div>
+    <div class="n"><b>待量測</b><span>週訪客（讀取金鑰卡在第 1 批）</span></div>
+    <div class="n"><b>0</b><span>網站詢問｜每月目標 ≥ 5</span></div>
+    <div class="n"><b>0</b><span>真實開團｜目標第一團</span></div>
+    <div class="n"><b>約 10 分</b><span>你本週花的時間｜護欄 &lt; 60 分</span></div>
   </div>
 
-  <h2>系統導讀：使用者 → 入口 → 方案 → 資料 → 詔雲</h2>
-  <p class="muted">一張圖看懂誰來、從哪裡進來、用什麼方案、資料存在哪、詔雲怎麼運作。顏色是現況。</p>
-  <div class="legend"><span><i style="background:#c9ecd4"></i>已上線</span><span><i style="background:#cfe0f7"></i>建置中</span><span><i style="background:#fbe3b5"></i>卡在你那邊</span><span><i style="background:#e6e8ec"></i>暫停／只回應訊號</span></div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3>漏斗一：自有流量 → 成交</h3><div class="tw"><table>
+      <thead><tr><th>階段</th><th>指標</th><th>現在</th><th>目標</th><th>狀態／卡點</th></tr></thead>
+      <tbody>
+        <tr><td>觸及</td><td>週訪客（biz＋官網）</td><td class="v">待量測</td><td class="v">成長</td><td><span class="s s-wait">卡</span> AI 讀取金鑰 401（第 1 批）</td></tr>
+        <tr><td>觸及</td><td>粉專互動率</td><td class="v">—</td><td class="v">&gt;3%</td><td><span class="s s-wait">卡</span> Meta App（第 2 批）</td></tr>
+        <tr><td>興趣</td><td>入口點擊率 文章→biz／團圓</td><td class="v">待量測</td><td class="v">2–5%</td><td><span class="s s-ok">已埋來源標記</span></td></tr>
+        <tr><td>轉換</td><td>詢問轉換率</td><td class="v">待量測</td><td class="v">0.5–2%</td><td><span class="s s-ok">表單上線</span> 會記來源</td></tr>
+        <tr><td>轉換</td><td>詢問數／月</td><td class="v">0</td><td class="v">≥5</td><td><span class="s s-ok">上線</span> 11/29 起</td></tr>
+        <tr><td>回應</td><td>首次回覆時間</td><td class="v">—</td><td class="v">&lt;1 工作天</td><td><span class="s s-wait">卡</span> 寄件人 adam@（第 1 批）</td></tr>
+        <tr><td>洽談</td><td>洽談數（90 天）</td><td class="v">0</td><td class="v">≥3</td><td><span class="s s-ok">CRM 可記階段</span></td></tr>
+        <tr><td>成交</td><td>成交率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等洽談</span></td></tr>
+      </tbody></table></div></div>
+    <div class="card"><h3>漏斗二：團圓（累積核心）</h3><div class="tw"><table>
+      <thead><tr><th>階段</th><th>指標</th><th>現在</th><th>目標</th><th>狀態／卡點</th></tr></thead>
+      <tbody>
+        <tr><td>供給</td><td>活躍團主／廠商</td><td class="v">0／0</td><td class="v">各 ≥1</td><td><span class="s s-run">招募</span> 官網 3 篇文上線</td></tr>
+        <tr><td>觸及</td><td>開團頁訪客</td><td class="v">待量測</td><td class="v">—</td><td><span class="s s-run">建置中</span> 第一方計數</td></tr>
+        <tr><td>擴散</td><td>分享率</td><td class="v">待量測</td><td class="v">—</td><td><span class="s s-run">建置中</span> 分享按鈕</td></tr>
+        <tr><td>轉換</td><td>下單轉換率</td><td class="v">—</td><td class="v">2–5%</td><td><span class="s s-off">等第一團</span></td></tr>
+        <tr><td>成團</td><td>成團率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-run">建置中</span> 跨團總表</td></tr>
+        <tr><td>金額</td><td>GMV／平台費</td><td class="v">0／0</td><td class="v">—</td><td><span class="s s-wait">卡</span> 廠商綠界特店</td></tr>
+        <tr><td>回頭</td><td>消費者 90 天回購率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等第一團</span></td></tr>
+        <tr><td>回頭</td><td>團主回開率／廠商續合作</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等第一團</span></td></tr>
+      </tbody></table></div></div>
+  </div>
+
+  <h2>系統導讀 <small>使用者 → 入口 → 方案 → 資料 → 詔雲；節點寫的是現況</small></h2>
+  <div class="legend"><span><i style="background:#c9ecd4"></i>上線</span><span><i style="background:#cfe0f7"></i>建置中</span><span><i style="background:#fbe3b5"></i>卡在你</span><span><i style="background:#e6e8ec"></i>暫停／只回應訊號</span></div>
   <div class="diagram"><pre class="mermaid">
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 18, "rankSpacing": 34, "padding": 6}}}%%
 flowchart LR
   subgraph U["使用者"]
-    U1["團購主（網紅）"]:::wait
-    U2["廠商"]:::wait
-    U3["消費者"]:::wait
-    U4["傳產與中小企業老闆"]:::live
-    U5["地政士・地政機關"]:::paused
-    U6["講師・人資"]:::paused
+    U1["團購主｜0 位｜招募中"]:::wait
+    U2["廠商｜0 家｜卡：特店"]:::wait
+    U3["消費者｜等第一團"]:::paused
+    U4["傳產老闆｜名單 7,102＋商工"]:::live
+    U5["地政士・機關｜合夥人主導"]:::paused
+    U6["講師・人資｜等名單 E1"]:::paused
   end
-  subgraph E["入口（自有流量）"]
-    E1["aixmoment.com<br/>3 篇團購文"]:::live
-    E2["biz.aixmoment.com<br/>6 篇文章＋詢問表單"]:::live
-    E3["Aixmoment 粉專"]:::wait
-    E4["團圓 LINE 官方帳號"]:::wait
-    E5["示範站導流<br/>estate・parking・emo"]:::live
-    E6["合夥人轉介"]:::paused
-    E7["開團頁分享"]:::build
+  subgraph E["入口"]
+    E1["aixmoment.com｜上線｜3 篇團購文"]:::live
+    E2["biz｜上線｜6 文＋表單"]:::live
+    E3["粉專｜卡：Meta App"]:::wait
+    E4["團圓 LINE｜卡：建帳號"]:::wait
+    E5["示範站導流｜上線"]:::live
+    E6["合夥人轉介｜暫停"]:::paused
+    E7["開團頁分享｜建置中"]:::build
+    E8["協進會信｜卡：寄件人"]:::wait
   end
   subgraph P["方案"]
-    P1["團圓<br/>累積核心"]:::build
-    P2["接案：網站・系統・ERP"]:::live
-    P3["印鑑比對<br/>地端・年度授權"]:::paused
-    P4["心靈健身房"]:::paused
+    P1["團圓｜可示範｜infra 建置中"]:::build
+    P2["接案 網站・系統・ERP｜上線"]:::live
+    P3["印鑑比對｜有收入｜地端"]:::paused
+    P4["心靈健身房｜試點"]:::paused
   end
   subgraph D["資料"]
-    D1[("團圓 DB<br/>訂單事件・瀏覽・來源")]:::build
-    D2[("bdinfo CRM<br/>名單・詢問・流量")]:::live
-    D3[("emo D1<br/>匿名次數")]:::live
-    D4[("事務所電腦<br/>資料不出門")]:::paused
+    D1[("團圓 DB｜計數建置中")]:::build
+    D2[("bdinfo CRM｜上線")]:::live
+    D3[("emo D1｜上線")]:::live
+    D4[("事務所電腦｜不出門")]:::paused
   end
   subgraph Z["詔雲"]
-    Z1["Adam<br/>決策單・待辦批次"]
-    Z2["AI 主工作階段<br/>每日 09:23"]
-    Z3["子工作階段<br/>各 repo"]
+    Z1["Adam｜決策單・4 批待辦"]
+    Z2["AI 主工作階段｜每日 09:23"]
+    Z3["子工作階段｜各 repo"]
   end
   U1 --> E1 --> P1
   U2 --> E1
-  U3 --> E7 --> P1
   U1 --> E4 --> P1
+  U3 --> E7 --> P1
   U4 --> E2 --> P2
+  U4 --> E8 --> P2
   E5 --> E2
+  E3 -.-> E1
   U5 --> E6 --> P3
   U6 --> P4
-  E3 -.-> E1
   P1 --> D1
   P2 --> D2
   P4 --> D3
   P3 --> D4
-  D1 -->|每週數字| Z2
-  D2 -->|詢問・流量| Z2
+  D1 -->|團圓漏斗| Z2
+  D2 -->|流量・詢問| Z2
   Z2 -->|一對一回覆| U4
   Z2 <-->|選擇題・結果| Z1
   Z2 --> Z3 -->|合併上線| P1
@@ -132,113 +159,64 @@ flowchart LR
   classDef paused fill:#e6e8ec,stroke:#7a8494,color:#20262e
   </pre></div>
 
-  <h2>資料流：每一筆資料從哪來、到哪去</h2>
+  <h2>資料流 <small>產生 → 存放 → 算出哪個指標 → 給誰看</small></h2>
   <div class="diagram"><pre class="mermaid">
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 34, "padding": 6}}}%%
 flowchart LR
-  subgraph S["產生"]
-    S1["開團頁瀏覽"]:::build
-    S2["消費者下單"]:::live
-    S3["網站詢問表單"]:::live
-    S4["文章瀏覽（無 cookie）"]:::live
-    S5["政府公開名單<br/>商工・地政士"]:::live
-    S6["emo 練習次數・匿名投稿"]:::live
-  end
-  subgraph K["存放"]
-    K1[("團圓 DB<br/>只新增的訂單事件")]
-    K2[("bdinfo CRM")]
-    K3[("emo D1")]
-  end
-  subgraph R["誰讀、做什麼"]
-    R1["團主・廠商後台<br/>分潤・出貨・對帳"]
-    R2["跨團總表<br/>成團率・商品表現"]:::build
-    R3["AI 每日檢查<br/>回詢問・寫週報"]
-    R4["全地圖・決策單<br/>給 Adam"]
-    R5["新題目・新內容主題"]
-  end
-  S1 --> K1
-  S2 --> K1
-  S3 --> K2
-  S4 --> K2
-  S5 --> K2
-  S6 --> K3
-  K1 --> R1
-  K1 --> R2
-  K2 --> R3
-  R2 --> R4
-  R3 --> R4
-  K3 --> R5
-  R3 --> R5
-  R5 -.下一批文章.-> S4
+  S1["開團頁瀏覽｜建置中"]:::build --> K1
+  S2["分享點擊｜建置中"]:::build --> K1
+  S3["下單・出貨・月結｜上線"]:::live --> K1
+  S4["文章・頁面瀏覽 無 cookie｜上線"]:::live --> K2
+  S5["詢問表單＋來源｜上線"]:::live --> K2
+  S6["公開名單 商工・地政士｜上線"]:::live --> K2
+  S7["emo 次數・匿名投稿｜上線"]:::live --> K3
+  K1[("團圓 DB")] --> M2["團圓漏斗：訪客→分享→下單→成團→回購"]
+  K2[("bdinfo CRM")] --> M1["漏斗一：訪客→點擊→詢問→洽談→成交"]
+  K3[("emo D1")] --> M3["新題目・內容主題"]
+  M1 --> R["全地圖（每日）＋決策單"]
+  M2 --> R
+  M1 -.熱門主題.-> C["下一批文章"]
+  M3 -.-> C
+  C -.-> S4
   classDef live fill:#c9ecd4,stroke:#2f7a4a,color:#10241a
   classDef build fill:#cfe0f7,stroke:#2b5ea8,color:#0f1d33
   </pre></div>
-  <p class="muted">保留期：bdinfo 名單最後往來滿 2 年刪除、流量 13 個月；團圓訂單事件只新增不刪改；emo 不存對話內容。</p>
+  <p class="meta">保留期：名單最後往來 2 年、流量 13 個月；團圓訂單事件只新增；emo 不存對話。</p>
 
-  <h2>你的待辦：分四批，一次處理一批</h2>
-  <p class="muted">按解鎖的東西排序。每批做完回 AI 一句「第 X 批好了」，AI 會逐項驗證並接手後續。</p>
+  <h2>你的待辦 <small>四批，做完回「第 X 批好了」</small></h2>
   <div class="batches">
-    <section class="batch">
-      <header><h3>第 1 批：設定開關</h3><span class="time">約 15 分鐘・手機或電腦</span></header>
-      <ul>
-        <li>Gmail 預設寄件人改 adam@ <span class="tag t-block">卡住協進會的信</span><small>mail.google.com 設定 → 帳戶 → 以這個地址寄送郵件 → 設為預設值</small></li>
-        <li>重貼 INTAKE_API_TOKEN <span class="tag t-block">卡住 AI 回網站詢問</span><small>Render → bizinfo → Environment；沒有就 Blueprint → Manual Sync；回 AI 後重開表單</small></li>
-        <li>bdinfo、mrpps 改私有 <span class="tag t-wait">資安</span><small>GitHub 各 repo Settings → Danger Zone → Make private</small></li>
-        <li>撤換 hule 的 Supabase 權杖 <span class="tag t-wait">資安</span><small>Supabase → Account → Access Tokens → 撤銷舊的、建新的放本機 .env</small></li>
-      </ul>
-    </section>
-    <section class="batch">
-      <header><h3>第 2 批：帳號串接</h3><span class="time">約 50 分鐘・電腦，建議 AI 帶瀏覽器</span></header>
-      <ul>
-        <li>Meta App（S4） <span class="tag t-block">卡住粉專自動發文</span><small>之後每週 3 篇不用你碰</small></li>
-        <li>Google 登入（G1）<small>Google Cloud 建 OAuth 用戶端，金鑰貼 Render</small></li>
-        <li>LINE 登入（G2）<small>LINE Developers 建 Login channel，申請 email 權限</small></li>
-        <li>建立團圓的 LINE 官方帳號（約 5 分鐘）<small>https://entry.line.biz/start/tw/ → 建立 → 名稱「團圓」；帳號 ID 告訴 AI</small></li>
-        <li>團圓正式環境第一步（Render 不休眠＋資料庫）<small>AI 查證後把逐步步驟放這裡</small></li>
-        <li>開法：桌面版開本機 Code 工作階段，貼一句請它照 OWNER-TODO 做，你只輸入密碼與驗證碼</li>
-      </ul>
-    </section>
-    <section class="batch">
-      <header><h3>第 3 批：人與內容</h3><span class="time">約 40 分鐘</span></header>
-      <ul>
-        <li>把名單 CSV、一頁說明、示範影片與旁白私下轉給合夥人（L1） <span class="tag t-block">卡住地政線</span></li>
-        <li>告訴 AI 1～3 位講師或人資（E1） <span class="tag t-block">卡住 emo</span><small>直接在對話說，不進 repo</small></li>
-        <li>補兩句作者簡介＋AI 使用說明，寄出 3 家出版社（E2）<small>照 docs/outreach/book/README.md</small></li>
-        <li>填印鑑比對客服回應時間與年度授權價（F3）</li>
-      </ul>
-    </section>
-    <section class="batch">
-      <header><h3>第 4 批：等時機</h3><span class="time">有日期或有客戶時</span></header>
-      <ul>
-        <li>建事務所授權金鑰庫並備份（F1，10 分鐘）＋ Windows 實裝一次（F2，60 分鐘）<small>第一家事務所答應試用前</small></li>
-        <li>條款與個資委託草稿給律師看（F4）<small>第一家簽約前</small></li>
-        <li>國藝會：12 月打電話（E3）、2027-01 上旬送件（E4）</li>
-        <li>詔代書自架主機開機（L4）<small>有人要看詔代書時</small></li>
-      </ul>
-    </section>
+    <div class="card batch"><h3>第 1 批 設定開關 <span class="t">15 分・手機可</span></h3><ul>
+      <li>Gmail 預設寄件人改 adam@ <span class="s s-wait">卡協進會信</span></li>
+      <li>重貼 INTAKE_API_TOKEN <span class="s s-wait">卡流量與詢問數字</span><br><small>Render → bizinfo → Environment</small></li>
+      <li>bdinfo、mrpps 改私有</li>
+      <li>撤換 hule 權杖，備份 .env 後合併 hule#2</li></ul></div>
+    <div class="card batch"><h3>第 2 批 帳號串接 <span class="t">50 分・電腦</span></h3><ul>
+      <li>團圓 LINE 官方帳號 <span class="s s-wait">卡團主與廠商詢問</span></li>
+      <li>Meta App <span class="s s-wait">卡粉專</span></li>
+      <li>團圓 infra 第一步（Render＋共用資料庫）<br><small>步驟由團圓工作階段寫好後放這裡</small></li>
+      <li>Google、LINE 登入</li></ul></div>
+    <div class="card batch"><h3>第 3 批 人與內容 <span class="t">40 分</span></h3><ul>
+      <li>名單、說明、影片轉合夥人（L1）</li>
+      <li>告訴 AI 1–3 位講師（E1）</li>
+      <li>寄出 3 家出版社投稿（E2）</li>
+      <li>填印鑑比對價格與客服時間（F3）</li></ul></div>
+    <div class="card batch"><h3>第 4 批 等時機</h3><ul>
+      <li>事務所金鑰庫＋Windows 實裝（F1、F2）</li>
+      <li>條款給律師（F4）</li>
+      <li>國藝會：12 月電話、1 月送件</li>
+      <li>詔代書主機開機（有人要看時）</li></ul></div>
   </div>
 
-  <h2>全地圖：每條產品線走到哪</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th>產品線</th><th>作品</th><th>現況</th><th>AI 正在做</th><th>卡在</th><th>下一個里程碑</th></tr></thead>
-    <tbody>
-      <tr><td class="line">地政／代書</td><td>印鑑比對（主力）、詔代書、圖轉文、繼承表（暫停）</td><td><span class="tag t-ok">有收入</span> 1 個機關；事務所交付包已備好</td><td>—</td><td>合夥人拿到資料包（L1）；交付包 PR 等你同意合併</td><td>第一家事務所 14 天試用</td></tr>
-      <tr><td class="line">自有流量（主力）</td><td>biz 文章區、Aixmoment 粉專、官網導流</td><td><span class="tag t-run">建置中</span></td><td>文章區＋首批 6 篇＋流量統計（官網導流已上線）</td><td>粉專要 Meta App（第 2 批）</td><td>每週 1 篇文章＋3 篇貼文開始累積</td></tr>
-      <tr><td class="line">接案網站 biz</td><td>biz.aixmoment.com＋CRM</td><td><span class="tag t-ok">上線</span> 詢問表單、名單、後台</td><td>—</td><td>AI 讀詢問的金鑰（第 1 批）</td><td>第一則網站詢問被 AI 在 1 個工作天內回覆</td></tr>
-      <tr><td class="line">傳產與協會</td><td>工業區協進會、輔導團</td><td><span class="tag t-wait">信已寫好</span> 第一批 3 封</td><td>—</td><td>Gmail 寄件人（第 1 批）</td><td>第一個協會回覆或給說明會時段</td></tr>
-      <tr><td class="line">AI 應用</td><td>心靈健身房 emo</td><td><span class="tag t-ok">上線試點</span> 講師合作包已備好</td><td>—</td><td>講師名單（E1）</td><td>第一個講師班</td></tr>
-      <tr><td class="line">內容</td><td>兒童系統設計漫畫書</td><td><span class="tag t-wait">投稿包已備好</span></td><td>—</td><td>你寄出（E2）</td><td>出版社回音（約 1 個月）</td></tr>
-      <tr><td class="line">團圓（累積核心）</td><td>網紅團購主平台；圓心 ERP 同一套程式</td><td><span class="tag t-ok">可示範</span> 第一個客戶洽談中</td><td>產品審視：離第一個真實開團還缺什麼</td><td>—</td><td>第一個真實開團</td></tr>
-      <tr><td class="line">其他作品</td><td>parking、estate、hule、airticket、門診地圖、收納 App</td><td>作品集用</td><td>—</td><td>—</td><td>導流連結回 biz</td></tr>
-    </tbody>
-  </table></div>
-
-  <h2>已拍板（2026-11-29 決策單）</h2>
-  <div class="tradeoffs">
-    <div class="tr"><h3>主軸</h3><p class="rec">「把專業做成產品」的工作室；團圓（團購主平台）是累積核心。</p></div>
-    <div class="tr"><h3>開發心力</h3><p class="rec">全力自有流量；其他線只回應訊號。</p></div>
-    <div class="tr"><h3>合夥人進度</h3><p class="rec">不追蹤細節，成交或大進展時你口頭告訴 AI。</p></div>
-    <div class="tr"><h3>機關版金鑰</h3><p class="rec">先不動。</p></div>
-    <div class="tr"><h3>官網親子文章</h3><p class="rec">已下架。</p></div>
-    <div class="tr"><h3>事務所交付包</h3><p class="rec">等你 Windows 實裝通過再合併。</p></div>
+  <h2>已拍板 <small>2026-11-29 決策單</small></h2>
+  <div class="chips">
+    <span class="chip"><b>主軸</b> 工作室；團圓是累積核心</span>
+    <span class="chip"><b>心力</b> 全力自有流量</span>
+    <span class="chip"><b>團圓廠商</b> 靠自有流量招募</span>
+    <span class="chip"><b>團圓詢問</b> LINE 官方帳號</span>
+    <span class="chip"><b>團圓 infra</b> 現在逐步建、共用資料庫主機</span>
+    <span class="chip"><b>合併</b> 全 repo AI 驗證後自行合併</span>
+    <span class="chip"><b>地政線</b> 合夥人主導、口頭回報</span>
+    <span class="chip"><b>交付包</b> Windows 實裝後合併</span>
+    <span class="chip"><b>機關金鑰</b> 先不動</span>
   </div>
 </div>
