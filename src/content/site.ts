@@ -68,7 +68,7 @@ export const FEATURED_CASES: FeaturedCase[] = [
     challenge: "人工核對印鑑耗時又容易看走眼，客戶要求系統完全離線運作。",
     approach:
       "自動偵測印鑑位置並去除紙張背景，支援多印鑑與 PDF 全頁比對，產出差異熱圖，並內建離線授權機制。",
-    outcome: "已銷售導入政府機關，在內網離線運作；以 Docker 交付，有端到端自動化測試把關。",
+    outcome: "已銷售導入政府機關，在內網離線運作；以 Docker 交付，有端到端自動化測試把關。核心比對方法專利申請中。",
     tech: ["影像處理", "FastAPI", "離線授權"],
   },
   {
