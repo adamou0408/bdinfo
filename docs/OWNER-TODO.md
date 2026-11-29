@@ -95,6 +95,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
 
 ## 社群（2026-11-29 決定）
+- [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
+- [ ] **S4 Meta App 設定（約 30 分鐘，建議和 G1、G2 同一次坐下來做，用本機工作階段讓 AI 帶瀏覽器）**：步驟見 `docs/outreach/social/plan.md` 2.3 節第 2、3 步（沿用 Aixmoment 粉專，所以第 1 步建粉專跳過）。權杖與 App Secret 只填 Render，不貼對話。
 - [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
 - [x] **先不進別人的社團**，只經營自己的粉專。
 - [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
