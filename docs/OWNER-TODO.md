@@ -69,9 +69,10 @@
 
 ## 地政機關（2026-11-29 決策：下一筆收入主攻其他地政機關）
 - [x] 決策單「機關版印鑑比對怎麼報價？」：沿用上一筆，150,000 元含稅（系統＋一年授權），已填進報價單（aixmoment/sealcompare#6）。
-- [ ] 續約價（第二年起每年）與安裝訓練是否含在 15 萬內：回 AI 一句即可。
+- [x] 安裝訓練含在 15 萬內（2026-11-29）。
+- [ ] 續約價（第二年起每年）：之後再定，第一家機關續約前 AI 會提醒。
 - [ ] 補：上一筆的交付日與授權到期日、報價有效期、付款與驗收方式、教育訓練時數（回給 AI 即可，約 2 分鐘）。
-- [ ] L3：把 aixmoment/sealcompare `docs/agency/` 轉給合夥人（先問已成交機關的 partner-questions）。
+- [ ] **L3（現在可做，3 分）**：把 aixmoment/sealcompare `docs/agency/` 轉給合夥人（先問已成交機關的 partner-questions）。
 
 ## ⚠️ 資安提醒
 - [ ] （不急）Cloudflare Pages 的 aixmoment.com 與 parking 專案：`RESEND_API_KEY` 已不再使用，可到 Settings → Variables and Secrets 刪除（RESEND_API_KEY（官網、parking））。
