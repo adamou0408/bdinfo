@@ -72,6 +72,7 @@
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
 
 ## 🔑 Google 與 LINE 登入（2026-11-29 決定：兩個都先申請好）
+> 2026-11-29 改成「公司帳號日」一次做：順序與修改處看 `docs/flywheel/account-day.md`（值改填 Render 共用設定 aixmoment-shared）。
 bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後團圓、emo 也用同一組。密鑰**只貼在 Render 畫面**，不要貼在對話裡。瀏覽器連上你的電腦後，AI 可以帶你點。
 
 - [ ] **G1 Google 登入（約 10 分鐘）**
