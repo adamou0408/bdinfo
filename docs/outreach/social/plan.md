@@ -296,3 +296,19 @@ LINE 群組接單，最怕的不是單多，是訊息被洗下去，隔天才發
 14. Meta 開發者社群，Graph API v19 Group deprecation：https://developers.facebook.com/community/threads/2076398286093257/ ；Make 停止社團整合：https://community.make.com/t/due-to-the-deprecation-of-the-facebook-groups-api-we-make-will-be-discontinuing-our-facebook-groups-app/32624
 15. Meta 說明中心，如何辨識 AI 內容：https://www.meta.com/help/artificial-intelligence/1783222608822690/
 16. Social Media Today，粉專可加入社團（2019，現行設定需實測）：https://www.socialmediatoday.com/news/facebook-will-now-allow-pages-to-join-facebook-groups/532770/
+
+---
+
+## 補充：主軸改成工作室＋團圓之後的平台（2026-11-29）
+主軸定為「把專業做成產品」的工作室、團圓是累積核心後，讀者多了**團購主（網紅）與廠商、創作者**，他們主要在 IG 與 Threads。原本「不做 Threads」只適用於傳產老闆這一群。
+
+| 平台 | 給誰 | 做法 | Adam 要做的 |
+|---|---|---|---|
+| Facebook 粉專 | 傳產老闆、地政士、廠商 | 主平台，每週 3 篇 | Meta App（已在第 2 批） |
+| Instagram | 團購主、創作者、品牌 | 團圓的開團實例圖卡、短影片；從 FB 粉專連動的專業帳號發 | 同一個 Meta App，多一步：IG 改成專業帳號並連到粉專（約 5 分） |
+| Threads | 團購主、創作者 | 短文，和 IG 同帳號 | 同一個 Meta App，不用另外申請 |
+| LINE 官方帳號 | 想詢問的人 | 只當詢問窗口，不當發文平台 | 已在第 2 批 |
+| Google 商家檔案 | 搜尋「網站設計／系統開發＋地區」的老闆 | 免費，放服務、文章連結，回覆評論 | 用公司地址驗證（明信片或影片驗證，數天） |
+| YouTube | 想看示範的人 | 只放示範影片（印鑑比對、團圓開團流程），不經營頻道 | 無（用既有 Google 帳號） |
+
+不做：LinkedIn（台灣中小企業老闆少）、Dcard／PTT（版規禁止商業宣傳）、TikTok、X、小紅書（受眾不對或資料風險）。
