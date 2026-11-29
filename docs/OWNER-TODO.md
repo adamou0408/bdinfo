@@ -30,6 +30,7 @@
 - [ ] **A12 哪些作品可以對外推？** 請看 `docs/portfolio-overview.md` 的表，刪掉你不想公開的。另外 signoff-platform、text2data 要先由你確認可以對外推廣。
 
 ## 方向（2026-11-29 Adam 決定）
+- 驗收過的改動由 AI 自己合併到 main 並上線，不再每次詢問。
 - **多條產品線並進**，不只推地政線。AI 依 `docs/portfolio-overview.md` 安排順序，但地政／代書線因為有實際收入，仍排在最前面。
 - 需要 Adam 決定的事，AI 一律用選項提問，一次最多 4 題並附建議；小事 AI 自己照預設做。
 
