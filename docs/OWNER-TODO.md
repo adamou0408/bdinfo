@@ -14,6 +14,10 @@
 - [x] **A4 隱私申請處理**：同意。收到申請後，15 天內用 email 確認身分再回覆（2026-11-29）
 
 ## ⚠️ 資安提醒
+- [ ] **合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3)**：main 上的 `docs/design-review/README.md` 誤寫了你任職公司的名稱，而這個 repo 是 public。#3 已經修正，合併時被權限檢查擋下，要你按合併。
+- [ ] **決定是否清除 git 歷史**：公司名稱仍然留在歷史紀錄（commit `00446c5b` 及之前）。有兩個選項：
+  1. 把 repo 改成 private：最簡單，立刻生效。
+  2. 讓 AI 改寫歷史並 force-push：有破壞性，需要你明確同意。
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
 
 ## B. 帳號與金鑰：依序做，每段都有 step by step → **`docs/keys-guide.md`**
