@@ -67,6 +67,11 @@
 - [ ] 照 yuanxin repo `docs/handoff/p1-production-infra.md` 做：先看 Render 左上 workspace 是否同時有 tuanyuan 與 bizinfo-db（有 → A 共用資料庫；沒有 → B 新開 tuanyuan-db，每月 6 美元）。做完確認 https://tuan.aixmoment.com/api/health 顯示 `"database":"postgres"`，回 AI「走 A／B 做完」。密碼只放密碼管理器與 Render，不要貼到對話。
 - [ ] 手機開示範站開團頁按「分享到 LINE」，回報：有沒有開 LINE、預覽有沒有圖。
 
+## 地政機關（2026-11-29 決策：下一筆收入主攻其他地政機關）
+- [ ] 決策單「機關版印鑑比對怎麼報價？」選一個並在補充欄寫數字。
+- [ ] 補：上一筆的交付日與授權到期日、報價有效期、付款與驗收方式、教育訓練時數（回給 AI 即可，約 2 分鐘）。
+- [ ] L3：把 aixmoment/sealcompare `docs/agency/` 轉給合夥人（先問已成交機關的 partner-questions）。
+
 ## ⚠️ 資安提醒
 - 合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3) 和清除 git 歷史：已由 A5「改成私有」取代。repo 改私有後，#3 不急，AI 會在下次整理分支時一併處理。
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
