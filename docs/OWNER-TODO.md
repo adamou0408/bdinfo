@@ -57,6 +57,23 @@
 - 合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3) 和清除 git 歷史：已由 A5「改成私有」取代。repo 改私有後，#3 不急，AI 會在下次整理分支時一併處理。
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
 
+## 🔑 Google 與 LINE 登入（2026-11-29 決定：兩個都先申請好）
+bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後團圓、emo 也用同一組。密鑰**只貼在 Render 畫面**，不要貼在對話裡。瀏覽器連上你的電腦後，AI 可以帶你點。
+
+- [ ] **G1 Google 登入（約 10 分鐘）**
+  1. 開 https://console.cloud.google.com/ ，用 adam@aixmoment.com 登入 → 上方選專案 → **新增專案**，名稱 `aixmoment-login` → 建立。
+  2. 左側 **API 和服務 → OAuth 同意畫面** → 使用者類型選 **外部** → 應用程式名稱 `詔雲科技`、支援 email 選 adam@aixmoment.com → 一路「儲存並繼續」→ 最後按 **發布應用程式**。
+  3. 左側 **憑證 → 建立憑證 → OAuth 用戶端 ID** → 類型 **網頁應用程式** → 名稱 `biz` → 「已授權的重新導向 URI」新增 `https://biz.aixmoment.com/api/auth/callback/google` → 建立。
+  4. 畫面跳出「用戶端 ID」和「用戶端密鑰」。到 https://dashboard.render.com → `bizinfo` → **Environment** → 新增 `GOOGLE_CLIENT_ID`（貼用戶端 ID）、`GOOGLE_CLIENT_SECRET`（貼密鑰）→ **Save Changes**。
+  5. 回 AI「Google 好了」。
+- [ ] **G2 LINE 登入（約 10 分鐘）**
+  1. 開 https://developers.line.biz/console/ ，用你的 LINE 帳號登入 → **Create a new provider**，名稱 `詔雲科技`。
+  2. 在這個 provider 下 **Create a new channel → LINE Login** → 地區 Taiwan、名稱 `詔雲科技`、說明「詔雲科技網站登入」、App types 勾 **Web app**、email 填 adam@aixmoment.com → 建立。
+  3. **LINE Login** 分頁 → Callback URL 填 `https://biz.aixmoment.com/api/auth/callback/line` → 存檔。
+  4. **Basic settings** 分頁 → **OpenID Connect → Email address permission → Apply**（勾同意、上傳一張網站隱私頁截圖，AI 會先幫你準備好）。
+  5. 同一頁複製 **Channel ID** 和 **Channel secret**，到 Render `bizinfo` → Environment 新增 `LINE_LOGIN_CHANNEL_ID`、`LINE_LOGIN_CHANNEL_SECRET` → Save Changes。
+  6. 頁面上方把 channel 狀態從 **Developing** 切成 **Published**。回 AI「LINE 好了」。
+
 ## 市場管道（2026-11-29 決定）
 - [x] 先開始：**工業區廠商協進會＋產業競爭力輔導團**（AI 直接聯絡）、**經營社群／社交平台**。
 - [x] 智慧轉型專區：資本額未達 100 萬，**不申請**。
