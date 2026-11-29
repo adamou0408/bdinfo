@@ -2,7 +2,6 @@
 // Task: specs/market-development-tool/tasks.md — Task 10
 
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/lib/prisma";
 import { dataDeletionSchema } from "@/lib/validations";
 import { logAudit } from "@/lib/audit";
 
@@ -16,32 +15,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const parsed = dataDeletionSchema.parse(body);
 
-    // For MVP: search by company name associated with the email.
-    // Since contactInfo is encrypted, we cannot do a direct email lookup.
-    // The verification_code would be validated against an email verification
-    // service in production. For now, we accept the request and mark matching leads.
-
-    // Find leads where company matches — in production this would be
-    // a verified email-to-lead mapping.
-    const leads = await prisma.lead.findMany({
-      where: {
-        dataDeletionRequested: false,
-      },
-      select: { id: true, companyName: true },
-    });
-
-    // For MVP: mark all leads as deletion-requested if the request is valid.
-    // In production, only the lead(s) associated with the verified email
-    // would be marked.
-    if (leads.length === 0) {
-      return NextResponse.json({
-        message: "未找到相關記錄，或資料刪除請求已提交。",
-      });
-    }
-
-    // In a real implementation, we would identify the specific lead(s)
-    // tied to the requester's email. For MVP, we log the request
-    // and expect manual review before actual deletion.
+    // Requests are logged and handled manually after the owner verifies the
+    // requester's email (contact info is encrypted, so no automatic lookup).
     await logAudit({
       action: "privacy_data_deletion_request",
       resourceType: "lead",

@@ -1,82 +1,66 @@
-// Spec: specs/market-development-tool/spec.md — US-PC-002
-// Task: specs/market-development-tool/tasks.md — Task 8 (Public Portfolio)
+// Spec: specs/market-development-tool/spec.md — US-PC-002 (Public Portfolio)
+// Cases curated in the dashboard come first; built-in featured cases fill the page.
 
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { SiteHeader, SiteFooter, CaseCard, CtaBand } from "@/components/site/site-chrome";
+import { FEATURED_CASES } from "@/content/site";
 
 export const dynamic = "force-dynamic";
 
-interface Case {
-  id: string;
-  title: string;
-  clientIndustry: string | null;
-  problemDescription: string | null;
-  solutionDescription: string | null;
-  results: string | null;
-  testimonial: string | null;
-}
+export const metadata: Metadata = {
+  title: "作品｜詔雲科技 aixmoment",
+  description: "代書案件管理、AI 文件辨識、印鑑比對、中小企業營運系統、開放資料儀表板等實際作品。",
+};
 
-async function getCases(): Promise<Case[]> {
-  return prisma.portfolioCase.findMany({
-    where: { isPublic: true },
-    orderBy: { displayOrder: "asc" },
-  });
+async function getDbCases() {
+  try {
+    return await prisma.portfolioCase.findMany({
+      where: { isPublic: true },
+      orderBy: { displayOrder: "asc" },
+    });
+  } catch (err) {
+    console.error("[portfolio] DB unavailable, showing built-in cases only:", err);
+    return [];
+  }
 }
 
 export default async function PublicPortfolioPage() {
-  const cases = await getCases();
+  const dbCases = await getDbCases();
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-4xl mx-auto px-4 py-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">服務案例</h1>
-          <p className="mt-2 text-gray-600">AI 驅動的全端開發 · 企業系統升級 · 一條龍顧問服務</p>
+    <div className="min-h-screen bg-white text-ink-900">
+      <SiteHeader />
+      <section className="bg-gradient-to-b from-brand-50 to-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">作品</h1>
+          <p className="mt-3 max-w-2xl text-ink-700">
+            每個案例都寫明挑戰、做法和目前狀態。有公開示範站的，可以直接點進去操作。
+          </p>
         </div>
-      </header>
-      <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="space-y-8">
-          {cases.map((c) => (
-            <article key={c.id} className="bg-white rounded-lg shadow-sm p-8">
-              <h2 className="text-2xl font-semibold text-gray-900">{c.title}</h2>
-              {c.clientIndustry && (
-                <span className="inline-block mt-2 px-3 py-1 rounded-full text-sm bg-blue-50 text-blue-600">
-                  {c.clientIndustry}
-                </span>
-              )}
-              {c.problemDescription && (
-                <div className="mt-4">
-                  <h3 className="text-sm font-medium text-gray-500 uppercase">挑戰</h3>
-                  <p className="mt-1 text-gray-700">{c.problemDescription}</p>
-                </div>
-              )}
-              {c.solutionDescription && (
-                <div className="mt-4">
-                  <h3 className="text-sm font-medium text-gray-500 uppercase">解決方案</h3>
-                  <p className="mt-1 text-gray-700">{c.solutionDescription}</p>
-                </div>
-              )}
-              {c.results && (
-                <div className="mt-4 p-4 bg-green-50 rounded-lg">
-                  <h3 className="text-sm font-medium text-green-700 uppercase">成果</h3>
-                  <p className="mt-1 text-green-800 font-medium">{c.results}</p>
-                </div>
-              )}
-              {c.testimonial && (
-                <blockquote className="mt-4 border-l-4 border-blue-200 pl-4 italic text-gray-600">
-                  &ldquo;{c.testimonial}&rdquo;
-                </blockquote>
-              )}
-            </article>
+      </section>
+      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {dbCases.map((c) => (
+            <CaseCard
+              key={c.id}
+              c={{
+                title: c.title,
+                industry: c.clientIndustry ?? "客戶案例",
+                challenge: c.problemDescription ?? "",
+                approach: c.solutionDescription ?? "",
+                outcome: c.results ?? "",
+                testimonial: c.testimonial,
+              }}
+            />
           ))}
-          {cases.length === 0 && (
-            <p className="text-center py-12 text-gray-400">案例準備中，敬請期待</p>
-          )}
-        </div>
-        <div className="mt-12 text-center">
-          <p className="text-gray-600">有興趣了解更多？</p>
-          <p className="mt-2 text-blue-600 font-medium">歡迎透過社群媒體聯繫我們</p>
+          {FEATURED_CASES.map((c) => (
+            <CaseCard key={c.title} c={c} />
+          ))}
         </div>
       </main>
+      <CtaBand />
+      <SiteFooter />
     </div>
   );
 }

@@ -18,8 +18,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "市場開拓工具 — Market Development Tool",
-  description: "持續開拓市場的 AI 驅動工具，為傳統產業提供精準客戶發掘與內容行銷",
+  title: "詔雲科技 aixmoment｜傳統產業系統升級與 AI 導入",
+  description: "替製造、食品、物流、營建與代書事務所做流程系統化、AI 文件辨識與資料整合。",
 };
 
 export default function RootLayout({
