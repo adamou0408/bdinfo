@@ -1,6 +1,9 @@
 // Spec: specs/market-development-tool/spec.md — US-MD-001
 // Task: specs/market-development-tool/tasks.md — Task 4
 
+import { LandAgentDataSource } from "@/services/land-agent-source";
+export { LandAgentDataSource };
+
 export interface LeadData {
   companyName: string;
   industry: string;
@@ -11,6 +14,10 @@ export interface LeadData {
   digitalMaturity?: string;
   /** 統一編號 when known — used for deduplication. */
   businessId?: string;
+  /** Source-specific unique key when there is no 統編 (e.g. "office:<hash>"); also stored as a tag. */
+  dedupeKey?: string;
+  /** Extra CRM tags (city, guild, flags). */
+  tags?: string[];
 }
 
 export interface DataSource {
@@ -40,6 +47,11 @@ export const DEFAULT_GCIS_KEYWORDS: Record<string, string> = {
   農產: "農業",
   塑膠: "塑膠製品",
   五金: "金屬製品",
+  // 地政／代書線排第一（docs/flywheel/GOAL.md）。地政士多為執業登記而非公司登記，
+  // 主力名單來自 LandAgentDataSource；這裡補抓少數以公司型態登記的業者。
+  地政: "地政／代書",
+  代書: "地政／代書",
+  不動產: "不動產",
 };
 
 const GCIS_KEYWORD_API =
@@ -190,7 +202,7 @@ export class LeadScraperService {
   }
 
   /**
-   * Scrape all configured data sources, deduplicate by companyName,
+   * Scrape all configured data sources, deduplicate by dedupeKey (else companyName),
    * and return the merged results. When duplicates exist the first
    * occurrence is kept and additional source URLs are discarded
    * (the earliest source wins).
@@ -205,8 +217,9 @@ export class LeadScraperService {
     const merged = new Map<string, LeadData>();
     for (const results of allResults) {
       for (const lead of results) {
-        if (!merged.has(lead.companyName)) {
-          merged.set(lead.companyName, lead);
+        const key = lead.dedupeKey ?? lead.companyName;
+        if (!merged.has(key)) {
+          merged.set(key, lead);
         }
       }
     }
@@ -240,6 +253,7 @@ export class LeadScraperService {
 // Default instance: real registry data; sample sources only when explicitly enabled
 // so fake companies never land in a production CRM.
 const leadScraperService = new LeadScraperService([
+  new LandAgentDataSource(),
   new GovBusinessDataSource(),
   ...(process.env.LEAD_SAMPLE_DATA === "true"
     ? [new GovTenderDataSource(), new NewsDataSource()]
