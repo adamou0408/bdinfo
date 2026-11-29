@@ -74,6 +74,7 @@
 - [ ] L3：把 aixmoment/sealcompare `docs/agency/` 轉給合夥人（先問已成交機關的 partner-questions）。
 
 ## ⚠️ 資安提醒
+- [ ] （不急）Cloudflare Pages 的 aixmoment.com 與 parking 專案：`RESEND_API_KEY` 已不再使用，可到 Settings → Variables and Secrets 刪除（RESEND_API_KEY（官網、parking））。
 - 合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3) 和清除 git 歷史：已由 A5「改成私有」取代。repo 改私有後，#3 不急，AI 會在下次整理分支時一併處理。
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
 
