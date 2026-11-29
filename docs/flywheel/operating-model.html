@@ -101,6 +101,29 @@ flowchart LR
   K --> S
   </pre></div>
 
+  <h2>二之一、自有流量飛輪（和成交飛輪同等優先）</h2>
+  <p>成交飛輪靠人，快但不穩定；自有流量飛輪靠內容累積讀者，慢但會一直在。兩個飛輪在「詢問」這一點接上。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  CT["內容<br/>biz 文章每週 1 篇<br/>粉專每週 3 篇"] --> CH["自有頻道<br/>biz.aixmoment.com<br/>Aixmoment 粉專<br/>estate、parking、emo 導回<br/>LINE 官方帳號"]
+  CH --> RD["讀者<br/>第一方流量統計"]
+  RD --> IQ["詢問<br/>網站表單、私訊、LINE"]
+  IQ --> DL["洽談 → 成交<br/>接上成交飛輪"]
+  DL --> CS["案例與實務心得<br/>（不寫客戶名稱）"]
+  CS --> CT
+  RD -.每週量測.-> MS["訪客數、詢問數<br/>實質留言數"]
+  MS -.決定下一批主題.-> CT
+  </pre></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>頻道</th><th>誰發</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>biz.aixmoment.com 文章區</td><td>AI 寫好直接合併上線，不用 Adam</td><td><span class="pill ok">建置中</span>首批 6 篇＋流量統計</td></tr>
+      <tr><td>Aixmoment 粉專</td><td>AI 排程與回覆</td><td><span class="pill gap">缺口</span>要先解決發文權限</td></tr>
+      <tr><td>estate、parking、emo、aixmoment.com</td><td>AI 在頁尾加一個導回 biz 的連結</td><td>下一步</td></tr>
+      <tr><td>LINE 官方帳號（沿用團圓）</td><td>承接看完內容想問的人</td><td>等有詢問再開</td></tr>
+    </tbody>
+  </table></div>
+
   <h2>三、每個元素的生命週期</h2>
   <div class="grid">
 
