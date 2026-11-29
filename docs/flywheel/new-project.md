@@ -13,7 +13,7 @@
 5. **開發只走子工作階段**：由主工作階段 `create_session` 開出，分支 `claude/<主題>`，完成寫 `docs/handoff/<主題>.md` 並 `send_message` 回報父工作階段；登記在 `docs/flywheel/sessions.md`。
 6. **合併規則寫明**：CLAUDE.md 寫「AI 可自行合併到 main」或「合併前問 Adam」。預設是後者。
 7. **機密**：`.env` 不進版控（`.gitignore`）；金鑰只放部署主機或安全表單；示範資料虛構；不寫客戶、機關、競品、Adam 任職公司名稱。
-8. **可被檢查**：上線的服務要有健康檢查網址（回傳版本），登記在資源表。
+8. **可被檢查**：上線的服務要有健康檢查網址（回傳版本），登記在資源表。**離線安裝的產品**（例如印鑑比對）沒有網址，改在資源表的「離線交付」記每次交付與到期日。
 9. **結束要明確**：停用時關站、資源表標停用、撤銷金鑰、封存 repo，作品總覽改狀態。
 
 ## CLAUDE.md 範本
@@ -33,3 +33,8 @@
 - 機密：.env 不進版控；示範資料一律虛構；不寫客戶、機關、競品、Adam 任職公司名稱。
 - 文案：不捏造客戶與數字；禁用誇大詞（賦能、打造、解鎖、顛覆、助力、引爆、神器、躺賺…）。
 ```
+
+## 已接上的 repo（2026-11-29，CLAUDE.md 已加「飛輪銜接」段落並合併）
+sealcompare（離線安裝）、landflow、vlm、pplrelation、parking、estate、yuanxin、aixmoment.github.io、emo、amber-stash、hule、airticket、docterserch、book、reqagent、signoff-platform、text2data。
+
+未接上：data-nexus、mrpps（與正職相關）、investment-research（自用）、stockmoment（停擺）、aaagent、bookbook（範本與示範）。
