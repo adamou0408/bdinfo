@@ -4,7 +4,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SessionProvider } from "@/components/session-provider";
 import { SITE_URL } from "@/content/site";
 
 const geistSans = localFont({
@@ -24,6 +23,8 @@ export const metadata: Metadata = {
   description: "替製造、食品、物流、營建與代書事務所做流程系統化、AI 文件辨識與資料整合。",
 };
 
+// SessionProvider 只放在需要登入的路由（dashboard／login 的 layout），
+// 公開頁不呼叫 /api/auth/session，也就不會設 next-auth 的 cookie。見 docs/handoff/traffic-tail.md
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -32,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="zh-TW">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <SessionProvider>{children}</SessionProvider>
+        {children}
       </body>
     </html>
   );

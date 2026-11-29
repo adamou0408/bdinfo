@@ -4,6 +4,7 @@
 import cron from "node-cron";
 import prisma from "@/lib/prisma";
 import { purgeLeads } from "@/lib/lead-rules";
+import { purgeTraffic } from "@/services/traffic";
 
 export class SchedulerService {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -24,13 +25,16 @@ export class SchedulerService {
     return job;
   }
 
-  // Daily: delete expired leads and deletion requests (rules in src/lib/lead-rules.ts)
+  // Daily: delete expired leads and deletion requests (rules in src/lib/lead-rules.ts),
+  // page views past retention and old traffic salts (src/services/traffic.ts)
   scheduleDataExpiry() {
     const job = cron.schedule("0 3 * * *", async () => {
       console.log("[Scheduler] Purging expired leads...");
       try {
         const r = await purgeLeads(prisma);
         console.log(`[Scheduler] Deleted ${r.expired} expired leads, ${r.requested} per deletion request.`);
+        const t = await purgeTraffic(prisma);
+        console.log(`[Scheduler] Deleted ${t.pageViews} page views past retention, ${t.salts} old traffic salts.`);
       } catch (error) {
         console.error("[Scheduler] Data expiry check failed:", error);
       }
