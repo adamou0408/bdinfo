@@ -63,6 +63,32 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
 .steps-l{display:grid;grid-template-columns:repeat(6,1fr);font-size:.62rem;color:var(--muted);text-align:center;margin-top:-2px}
 .ln dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:.8rem}
 .ln dt{color:var(--muted)} .ln dd{margin:0;min-width:0}
+.flow{display:grid;gap:8px}
+.fhead,.frow{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));gap:0 22px;align-items:stretch}
+.fhead span{font-size:.74rem;color:var(--muted);font-weight:500;padding-left:2px}
+.frow{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.frow>.lab{font-weight:700;font-size:.85rem;align-self:center}
+.frow>.lab small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.col{display:flex;flex-direction:column;gap:4px;position:relative;justify-content:center}
+.col+.col::before{content:"→";position:absolute;left:-17px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem}
+.nd{border-radius:6px;padding:3px 7px;font-size:.78rem;line-height:1.35;border:1px solid}
+.nd em{font-style:normal;display:block;font-size:.7rem;opacity:.85}
+.nd.live{background:var(--ok-soft);border-color:var(--ok);color:var(--fg)}
+.nd.build{background:var(--run-soft);border-color:var(--run);color:var(--fg)}
+.nd.wait{background:var(--wait-soft);border-color:var(--wait);color:var(--fg)}
+.nd.paused{background:var(--off-soft);border-color:var(--off);color:var(--fg)}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.loop b{font-size:.85rem;margin-right:4px}
+.loop .nd{background:var(--surface);border-color:var(--line)}
+.loop i{font-style:normal;color:var(--muted)}
+@media (max-width:820px){
+  .fhead{display:none}
+  .frow{grid-template-columns:1fr;gap:4px}
+  .col{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;padding-left:44px}
+  .col::before,.col+.col::before{content:attr(data-h);position:absolute;left:0;top:4px;transform:none;font-size:.68rem;color:var(--muted)}
+  .col+.col{border-top:1px dashed var(--line);padding-top:4px}
+  .col+.col::before{top:8px}
+}
 </style>
 
 <div class="wrap">
@@ -99,27 +125,18 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
         <tr><td>觸及</td><td>粉專互動率</td><td class="v">—</td><td class="v">&gt;3%</td><td><span class="s s-wait">卡</span> Meta App（第 2 批）</td></tr>
         <tr><td>興趣</td><td>入口點擊率 文章→biz／團圓</td><td class="v">待量測</td><td class="v">2–5%</td><td><span class="s s-ok">已埋來源標記</span></td></tr>
         <tr><td>轉換</td><td>詢問轉換率</td><td class="v">待量測</td><td class="v">0.5–2%</td><td><span class="s s-ok">表單上線</span> 會記來源</td></tr>
-        <tr><td>轉換</td><td>詢問數／月</td><td class="v">0</td><td class="v">≥5</td><td><span class="s s-ok">上線</span> 11/29 起</td></tr>
-        <tr><td>回應</td><td>首次回覆時間</td><td class="v">—</td><td class="v">&lt;1 工作天</td><td><span class="s s-wait">卡</span> 寄件人 adam@（第 1 批）</td></tr>
-        <tr><td>洽談</td><td>洽談數（90 天）</td><td class="v">0</td><td class="v">≥3</td><td><span class="s s-ok">CRM 可記階段</span></td></tr>
-        <tr><td>成交</td><td>成交率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等洽談</span></td></tr>
-      </tbody></table></div></div>
-    <div class="card"><h3>漏斗二：團圓（累積核心）</h3><div class="tw"><table>
-      <thead><tr><th>階段</th><th>指標</th><th>現在</th><th>目標</th><th>狀態／卡點</th></tr></thead>
-      <tbody>
-        <tr><td>供給</td><td>活躍團主／廠商</td><td class="v">0／0</td><td class="v">各 ≥1</td><td><span class="s s-run">招募</span> 官網 3 篇文上線</td></tr>
-        <tr><td>觸及</td><td>開團頁訪客</td><td class="v">待量測</td><td class="v">—</td><td><span class="s s-run">建置中</span> 第一方計數</td></tr>
-        <tr><td>擴散</td><td>分享率</td><td class="v">待量測</td><td class="v">—</td><td><span class="s s-run">建置中</span> 分享按鈕</td></tr>
-        <tr><td>轉換</td><td>下單轉換率</td><td class="v">—</td><td class="v">2–5%</td><td><span class="s s-off">等第一團</span></td></tr>
-        <tr><td>成團</td><td>成團率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-run">建置中</span> 跨團總表</td></tr>
-        <tr><td>金額</td><td>GMV／平台費</td><td class="v">0／0</td><td class="v">—</td><td><span class="s s-wait">卡</span> 廠商綠界特店</td></tr>
-        <tr><td>回頭</td><td>消費者 90 天回購率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等第一團</span></td></tr>
-        <tr><td>回頭</td><td>團主回開率／廠商續合作</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等第一團</span></td></tr>
-      </tbody></table></div></div>
+        <tr><td>轉換</td><td>詢問數／月</td>  <h2>系統導讀 <small>每一列是一條線：使用者 → 入口 → 方案 → 資料 → 指標；節點寫的是現況</small></h2>
+  <div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>上線</span><span><i style="background:var(--run-soft);border-color:var(--run)"></i>建置中</span><span><i style="background:var(--wait-soft);border-color:var(--wait)"></i>卡在你</span><span><i style="background:var(--off-soft);border-color:var(--off)"></i>暫停／只回應訊號</span></div>
+  <div class="flow">
+    <div class="fhead"><span></span><span>使用者</span><span>入口</span><span>方案</span><span>資料</span><span>指標</span></div>
+    <div class="frow"><div class="lab">團圓<small>累積核心</small></div><div class="col" data-h="使用者"><div class="nd wait">團購主<em>0 位｜招募中</em></div><div class="nd wait">廠商<em>0 家｜卡：綠界特店</em></div><div class="nd paused">消費者<em>等第一團</em></div></div><div class="col" data-h="入口"><div class="nd live">官網團購文<em>3 篇上線</em></div><div class="nd wait">團圓 LINE<em>卡：建帳號</em></div><div class="nd build">開團頁分享<em>建置中</em></div></div><div class="col" data-h="方案"><div class="nd build">團圓平台<em>可示範｜infra 建置中</em></div></div><div class="col" data-h="資料"><div class="nd build">團圓 DB<em>計數建置中</em></div></div><div class="col" data-h="指標"><div class="nd build">漏斗二<em>訪客→分享→下單→成團→回購</em></div></div></div>
+    <div class="frow"><div class="lab">接案<small>傳產・中小企業</small></div><div class="col" data-h="使用者"><div class="nd live">傳產老闆<em>名單 7,102＋商工</em></div></div><div class="col" data-h="入口"><div class="nd live">biz<em>6 文＋表單</em></div><div class="nd wait">協進會信<em>卡：寄件人</em></div><div class="nd live">示範站導流<em>上線</em></div><div class="nd wait">粉專<em>卡：Meta App</em></div></div><div class="col" data-h="方案"><div class="nd live">網站・系統・ERP<em>上線</em></div></div><div class="col" data-h="資料"><div class="nd live">bdinfo CRM<em>上線</em></div></div><div class="col" data-h="指標"><div class="nd build">漏斗一<em>訪客→詢問→洽談→成交</em></div></div></div>
+    <div class="frow"><div class="lab">地政<small>合夥人主導</small></div><div class="col" data-h="使用者"><div class="nd paused">地政士・機關<em>合夥人主導</em></div></div><div class="col" data-h="入口"><div class="nd paused">合夥人轉介<em>口頭回報</em></div></div><div class="col" data-h="方案"><div class="nd live">印鑑比對<em>有收入｜地端</em></div></div><div class="col" data-h="資料"><div class="nd paused">事務所電腦<em>資料不出門</em></div></div><div class="col" data-h="指標"><div class="nd paused">只記結果<em>成交・到期日</em></div></div></div>
+    <div class="frow"><div class="lab">emo<small>只回應訊號</small></div><div class="col" data-h="使用者"><div class="nd paused">講師・人資<em>等名單 E1</em></div></div><div class="col" data-h="入口"><div class="nd live">講師合作包<em>已備好</em></div></div><div class="col" data-h="方案"><div class="nd live">心靈健身房<em>試點</em></div></div><div class="col" data-h="資料"><div class="nd live">emo D1<em>次數・匿名投稿</em></div></div><div class="col" data-h="指標"><div class="nd live">新題目<em>內容主題</em></div></div></div>
+    <div class="loop"><b>詔雲怎麼轉</b><span class="nd">指標</span><i>→</i><span class="nd">AI 主工作階段｜每日 09:23</span><i>→</i><span class="nd">子工作階段｜各 repo 合併上線</span><i>→</i><span class="nd">回到方案與入口</span><i>｜</i><span class="nd">要決定的事 → Adam 決策單</span><span class="nd">只有你能做的 → 4 批待辦</span><span class="nd">詢問 → AI 一對一回覆</span></div>
   </div>
 
-  <h2>系統導讀 <small>使用者 → 入口 → 方案 → 資料 → 詔雲；節點寫的是現況</small></h2>
-  <div class="legend"><span><i style="background:#c9ecd4"></i>上線</span><span><i style="background:#cfe0f7"></i>建置中</span><span><i style="background:#fbe3b5"></i>卡在你</span><span><i style="background:#e6e8ec"></i>暫停／只回應訊號</span></div>
+n><span><i style="background:#cfe0f7"></i>建置中</span><span><i style="background:#fbe3b5"></i>卡在你</span><span><i style="background:#e6e8ec"></i>暫停／只回應訊號</span></div>
   <div class="diagram"><pre class="mermaid">
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 18, "rankSpacing": 34, "padding": 6}}}%%
 flowchart LR
