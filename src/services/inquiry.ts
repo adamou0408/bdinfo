@@ -11,6 +11,7 @@ import prisma from "@/lib/prisma";
 import { decryptContactInfo, encryptContactInfo, lookupHash } from "@/lib/encryption";
 import { leadExpiryDate } from "@/lib/lead-rules";
 import { inquirySubmitSchema, type InquirySubmit } from "@/lib/validations";
+import { cleanPath, cleanUtm, referrerHost } from "@/services/traffic";
 
 export const INQUIRY_SOURCE = "網站詢問";
 export const INQUIRY_TAG = "source:網站詢問";
@@ -73,6 +74,18 @@ export async function submitInquiry(
 
   const saved = await store.save(input, ipHash, now);
   return { ok: true, status: 201, inquiryId: saved.inquiryId };
+}
+
+/** 表單帶來的來源歸因 → 清理成可以存的欄位（只留網域、路徑和 utm）。 */
+export function inquiryAttribution(a: InquirySubmit["attribution"]) {
+  const slug = a?.noteSlug && /^[a-z0-9-]{1,80}$/.test(a.noteSlug) ? a.noteSlug : null;
+  return {
+    landingPath: a ? cleanPath(a.landingPath) : null,
+    referrerHost: a ? referrerHost(a.referrer) : null,
+    utmSource: a ? cleanUtm(a.utmSource) : null,
+    utmCampaign: a ? cleanUtm(a.utmCampaign) : null,
+    noteSlug: slug,
+  };
 }
 
 /** 從反向代理（Render）的標頭取第一個 IP。 */
@@ -140,7 +153,12 @@ export const prismaInquiryStore: InquiryStore = {
       }
 
       const inquiry = await tx.inquiry.create({
-        data: { leadId: lead.id, payload: encryptContactInfo(payload as unknown as Record<string, unknown>), ipHash },
+        data: {
+          leadId: lead.id,
+          payload: encryptContactInfo(payload as unknown as Record<string, unknown>),
+          ipHash,
+          ...inquiryAttribution(input.attribution),
+        },
       });
       await tx.interaction.create({
         data: {

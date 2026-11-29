@@ -17,7 +17,17 @@ services:
     buildFilter:
       ignoredPaths:
         - docs/**
-        - "*.md"
+        # 只忽略根目錄和純文件資料夾的 .md；src/content/notes/*.md 是網站文章，改了要重新部署。
+        - README.md
+        - CHANGELOG.md
+        - MIGRATION.md
+        - CLAUDE.md
+        - specs/**
+        - intake/**
+        - personas/**
+        - reviews/**
+        - conflicts/**
+        - examples/**
         - .claude/**
         - framework/**
         - .req-framework/**

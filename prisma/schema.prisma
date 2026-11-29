@@ -207,10 +207,44 @@ model Inquiry {
   payload   String
   // 來源 IP 的 HMAC，只用來算每小時上限，不能還原成 IP
   ipHash    String?   @map("ip_hash")
+  // 來源歸因（docs/handoff/owned-traffic.md）：表單送出時一起送的，不含個資
+  landingPath  String? @map("landing_path")
+  referrerHost String? @map("referrer_host")
+  utmSource    String? @map("utm_source")
+  utmCampaign  String? @map("utm_campaign")
+  // 這次瀏覽最後讀過的文章（/notes/<slug>），沒讀過文章就是 null
+  noteSlug     String? @map("note_slug")
   handledAt DateTime? @map("handled_at")
   createdAt DateTime  @default(now()) @map("created_at")
 
   @@index([status, createdAt])
   @@index([ipHash, createdAt])
   @@map("inquiries")
+}
+
+// 第一方流量統計（docs/handoff/owned-traffic.md）。不放 cookie、不存 IP。
+// visitorHash = SHA-256(當日隨機鹽 + IP + User-Agent)；鹽每天換、隔天刪，所以不能跨日追蹤同一個人。
+model PageView {
+  id           String   @id @default(uuid())
+  day          String   // 台北時間日期 YYYY-MM-DD
+  path         String
+  referrerHost String?  @map("referrer_host")
+  utmSource    String?  @map("utm_source")
+  utmCampaign  String?  @map("utm_campaign")
+  device       String   // mobile | tablet | desktop
+  visitorHash  String   @map("visitor_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([day])
+  @@index([day, path])
+  @@map("page_views")
+}
+
+// 每日輪替的鹽。只保留今天的；舊的在下一次寫入時刪除。
+model TrafficSalt {
+  day       String   @id
+  salt      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("traffic_salts")
 }

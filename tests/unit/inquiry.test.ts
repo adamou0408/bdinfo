@@ -306,3 +306,25 @@ describe("POST /api/inquiries (public form)", () => {
     expect(db.lead.create).not.toHaveBeenCalled();
   });
 });
+
+describe("inquiry attribution", () => {
+  const { inquiryAttribution } = jest.requireActual("@/services/inquiry") as typeof import("@/services/inquiry");
+  it("keeps only host, path, utm and a valid note slug", () => {
+    expect(
+      inquiryAttribution({
+        landingPath: "/notes/line-group-orders?x=1",
+        referrer: "https://www.facebook.com/some/post?id=1",
+        utmSource: "Facebook",
+        utmCampaign: "w1p2",
+        noteSlug: "line-group-orders",
+      }),
+    ).toEqual({ landingPath: "/notes/line-group-orders", referrerHost: "facebook.com", utmSource: "facebook", utmCampaign: "w1p2", noteSlug: "line-group-orders" });
+    expect(inquiryAttribution({ noteSlug: "<x>", landingPath: "/dashboard" })).toMatchObject({ noteSlug: null, landingPath: null });
+    expect(inquiryAttribution(undefined)).toEqual({ landingPath: null, referrerHost: null, utmSource: null, utmCampaign: null, noteSlug: null });
+  });
+  it("accepts a form without attribution and drops a malformed one", async () => {
+    const store = fakeStore();
+    expect((await submitInquiry({ ...valid, attribution: "junk" }, "1.2.3.4", store)).ok).toBe(true);
+    expect((store.saved[0] as { attribution?: unknown }).attribution).toBeUndefined();
+  });
+});

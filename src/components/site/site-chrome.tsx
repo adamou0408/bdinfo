@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { COMPANY, CTA_ANCHOR, CTA_FALLBACK_LABEL, CTA_URL, type Work, type WorkStatus } from "@/content/site";
 import { Analytics } from "./analytics";
+import { PageViewBeacon } from "./page-view";
 import { InquiryForm } from "./inquiry-form";
 
 /** ctaHref: "#contact" on pages that have the form (CtaBand); "/#contact" elsewhere. */
@@ -15,6 +16,7 @@ export function SiteHeader({ ctaHref = CTA_ANCHOR }: { ctaHref?: string }) {
         <nav className="flex items-center gap-6 text-sm text-ink-700">
           <a href="/#services" className="hidden hover:text-brand-700 md:inline">服務</a>
           <a href="/portfolio" className="hidden hover:text-brand-700 md:inline">作品</a>
+          <a href="/notes" className="hover:text-brand-700">文章</a>
           <a href="/#process" className="hidden hover:text-brand-700 md:inline">合作流程</a>
           <a href="/#faq" className="hidden hover:text-brand-700 md:inline">常見問題</a>
           <a
@@ -33,6 +35,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
       <Analytics />
+      <PageViewBeacon />
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm text-ink-500 sm:grid-cols-2 sm:px-6">
         <div>
           <p className="font-semibold text-ink-900">{COMPANY.name}（{COMPANY.brand}）</p>
