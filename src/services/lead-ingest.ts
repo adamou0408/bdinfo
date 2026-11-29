@@ -16,12 +16,24 @@ export interface LeadStore {
   create(lead: LeadData): Promise<void>;
 }
 
+export function leadTags(lead: LeadData): string[] {
+  const tags = [
+    ...(lead.businessId ? [`ban:${lead.businessId}`] : []),
+    ...(lead.dedupeKey ? [lead.dedupeKey] : []),
+    ...(lead.tags ?? []),
+  ];
+  return Array.from(new Set(tags));
+}
+
 export const prismaLeadStore: LeadStore = {
   async exists(lead) {
     const found = await prisma.lead.findFirst({
       where: lead.businessId
         ? { OR: [{ tags: { has: `ban:${lead.businessId}` } }, { companyName: lead.companyName }] }
-        : { companyName: lead.companyName },
+        : lead.dedupeKey
+          ? // Office names repeat across cities, so match on the key only.
+            { tags: { has: lead.dedupeKey } }
+          : { companyName: lead.companyName },
       select: { id: true },
     });
     return Boolean(found);
@@ -36,7 +48,7 @@ export const prismaLeadStore: LeadStore = {
         source: lead.source,
         sourceUrl: lead.sourceUrl,
         digitalMaturity: lead.digitalMaturity,
-        tags: lead.businessId ? [`ban:${lead.businessId}`] : [],
+        tags: leadTags(lead),
       },
     });
   },
