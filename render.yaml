@@ -61,6 +61,18 @@ services:
         value: adam@aixmoment.com
       - key: ADMIN_INITIAL_PASSWORD
         sync: false
+      # Google／LINE 登入：只有清單內的 email 能進後台（逗號分隔，不分大小寫）
+      - key: ADMIN_EMAILS
+        value: adam@aixmoment.com
+      # OAuth 金鑰由 Adam 在 Render 畫面填（步驟見 docs/OWNER-TODO.md「Google 與 LINE 登入」）；沒填就只有帳密登入
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: LINE_LOGIN_CHANNEL_ID
+        sync: false
+      - key: LINE_LOGIN_CHANNEL_SECRET
+        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
       # Public (non-secret) IDs; NEXT_PUBLIC_* are baked in at build time, so changing one needs a rebuild.
