@@ -80,6 +80,12 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] 網站詢問：加表單直接進名單，**由 AI 先回覆**、約時間，報價前問 Adam。
 - [x] 合夥人：**不開後台帳號**，用試算表；AI 定期產名單給 Adam 轉交。
 
+## ✉️ 寄件地址改成 adam@aixmoment.com（約 5 分鐘，做完 AI 就開始代寄協進會的信）
+目前 Gmail 是 adam_ou@aixmoment.com，對外會看到姓氏。照下面設定後，AI 寄出的信寄件人會是 adam@aixmoment.com。
+- [ ] **M1 加別名**：開 https://admin.google.com → 左側 **目錄 → 使用者** → 點你自己（adam_ou）→ **使用者資訊 → 其他電子郵件地址（別名）** → 新增 `adam` → 儲存。（如果 adam@ 已經是別名或群組，跳過這步。）
+- [ ] **M2 設成預設寄件人**：開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
+- 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
+
 ## 社群（2026-11-29 決定）
 - [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
 - [x] **先不進別人的社團**，只經營自己的粉專。
