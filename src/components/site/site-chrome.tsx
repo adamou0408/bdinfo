@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { COMPANY, CTA_URL } from "@/content/site";
+import { Analytics } from "./analytics";
 
 export function SiteHeader() {
   return (
@@ -29,6 +30,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
+      <Analytics />
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm text-ink-500 sm:grid-cols-2 sm:px-6">
         <div>
           <p className="font-semibold text-ink-900">{COMPANY.name}（{COMPANY.brand}）</p>

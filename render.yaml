@@ -56,7 +56,12 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
+      # Public (non-secret) IDs; NEXT_PUBLIC_* are baked in at build time, so changing one needs a rebuild.
       - key: NEXT_PUBLIC_BOOKING_URL
+        sync: false
+      - key: NEXT_PUBLIC_GA_ID
+        sync: false
+      - key: NEXT_PUBLIC_CLARITY_ID
         sync: false
 
 databases:

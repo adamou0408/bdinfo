@@ -32,6 +32,12 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
+            <h2 className="text-lg font-semibold text-ink-900">網站流量分析</h2>
+            <p className="mt-2">
+              本網站使用 Google Analytics 與 Microsoft Clarity 統計瀏覽情形（例如造訪頁面、停留時間、點擊位置），用來改善網站內容。這些工具使用 Cookie，不會用來識別您的個人身分；您可以在瀏覽器設定中封鎖 Cookie。
+            </p>
+          </section>
+          <section>
             <h2 className="text-lg font-semibold text-ink-900">您的權利</h2>
             <p className="mt-2">您可以隨時要求查詢、更正、停止聯繫或刪除您的資料。我們會先以 email 確認您的身分，並在 15 天內回覆。</p>
             <div className="mt-4 flex flex-wrap gap-3">
