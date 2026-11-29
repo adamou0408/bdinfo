@@ -1,0 +1,161 @@
+<title>詔雲決策單</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: 一欄決策卡，每張卡一題、選項是大按鈕，選完即存；頂部顯示待選題數 */
+:root{
+  --bg:#f5f6f8; --surface:#fff; --fg:#16202b; --muted:#5d6876; --line:#dce1e7;
+  --accent:#00488d; --accent-soft:#e4eef9; --ok:#1f6b3a; --ok-soft:#e3f3e8; --wait:#8a5a00; --wait-soft:#fcf0d8;
+  --font-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --surface:#171e27; --fg:#e7ecf2; --muted:#9ba7b5; --line:#2b3542;
+  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --wait:#f1b75e; --wait-soft:#3a2b13; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#171e27; --fg:#e7ecf2; --muted:#9ba7b5; --line:#2b3542;
+  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --wait:#f1b75e; --wait-soft:#3a2b13; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.6rem;margin:0}
+.lede{color:var(--muted);margin:.3rem 0 1rem}
+.status{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:.92rem}
+.cards{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:1.08rem;margin:0 0 .3rem;text-wrap:balance}
+.card .why{color:var(--muted);font-size:.92rem;margin:0 0 .7rem}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt b{display:block}
+.opt span{color:var(--muted);font-size:.88rem}
+.opt .rec{font-size:.72rem;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:0 7px;margin-left:6px;font-weight:500}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default;opacity:.85}
+.state{margin-top:.6rem;font-size:.85rem;color:var(--muted)}
+.state.saved{color:var(--wait)}
+.state.done{color:var(--ok)}
+.note{margin-top:.5rem;width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+</style>
+
+<div class="wrap">
+  <h1>詔雲決策單</h1>
+  <p class="lede">只放會影響方向或風險的事。點一個選項就存好，AI 下次檢查（每天 09:23，或你在對話說一聲「決策單選好了」）就照你的選擇執行，執行完這裡會顯示結果。小事 AI 自己決定，不會出現在這裡。</p>
+  <div class="status" id="status">正在讀取你的選擇…</div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {id:"q-partner-sync", title:"合夥人的地政線進度，要不要回到系統？",
+   why:"合夥人用試算表跟進，AI 看不到洽談數，成交飛輪量不到地政線。",
+   options:[
+    {v:"biweekly", t:"每兩週你轉一次試算表給 AI，AI 匯回 CRM", d:"多花你約 2 分鐘／兩週", rec:true},
+    {v:"verbal", t:"不追蹤細節，只在成交或有大進展時你口頭告訴 AI", d:"你最省事，但看不到漏斗"},
+    {v:"account", t:"改給合夥人一個只能記錄的後台帳號", d:"推翻之前「不開帳號」的決定；合夥人要學一個新介面"}
+   ]},
+  {id:"q-agency-key", title:"印鑑比對機關版的授權私鑰在 repo 裡，怎麼處理？",
+   why:"repo 是私有的，但拿到 repo 的人就能自己簽授權。事務所版已改用另一把金鑰，不受影響。",
+   options:[
+    {v:"move-rotate-later", t:"現在移出 repo，等機關續約時再換新金鑰", d:"不影響已交付的機關", rec:true},
+    {v:"rotate-now", t:"現在就換新金鑰並移出 repo", d:"最安全；已交付的機關要提前換授權檔，你得聯絡對方"},
+    {v:"leave", t:"先不動", d:"風險持續存在"}
+   ]},
+  {id:"q-parenting-posts", title:"官網上 3 篇親子閱讀文章要不要下架？",
+   why:"官網定位是「把專業做成產品」，這 3 篇和定位無關。刪除後仍保留在 git，可以隨時還原。",
+   options:[
+    {v:"remove", t:"下架", d:"官網只留和定位相關的內容", rec:true},
+    {v:"keep-life", t:"保留，移到「生活」分類", d:"保留個人色彩"},
+    {v:"keep", t:"維持原樣", d:""}
+   ]},
+  {id:"q-effort", title:"AI 的開發心力怎麼分配？",
+   why:"目前大約：自有流量 40%、地政線交付 25%、接案網站 20%、emo 與漫畫書 15%。",
+   options:[
+    {v:"keep", t:"維持，哪條線先出現付費訊號就加碼那條", d:"兩個飛輪一起轉", rec:true},
+    {v:"traffic", t:"全力自有流量，其他只回應訊號", d:"累積最快，但地政線的交付準備會變慢"},
+    {v:"land", t:"全力地政線，其他只回應訊號", d:"最接近收入，但流量不會累積"}
+   ]},
+  {id:"q-seal-pr", title:"印鑑比對「事務所交付包」要不要合併進主程式？",
+   why:"包含單機安全預設、安裝說明、14 天試用授權、客服與隱私文件、條款草稿。Windows 腳本還沒在真的 Windows 上跑過。",
+   options:[
+    {v:"merge-now", t:"現在合併，第一家事務所前你在 Windows 實裝一次（F2）", d:"交付包先就位，有問題再修", rec:true},
+    {v:"after-test", t:"等你在 Windows 實裝通過再合併", d:"比較保守，但交付包會一直掛在分支上"}
+   ]}
+];
+
+const cards = document.getElementById("cards");
+const statusEl = document.getElementById("status");
+const els = {};
+
+function render(){
+  for(const q of QUESTIONS){
+    const card = document.createElement("section");
+    card.className = "card";
+    const h = document.createElement("h2"); h.textContent = q.title;
+    const w = document.createElement("p"); w.className = "why"; w.textContent = q.why;
+    const opts = document.createElement("div"); opts.className = "opts";
+    const btns = [];
+    for(const o of q.options){
+      const b = document.createElement("button");
+      b.className = "opt"; b.type = "button"; b.setAttribute("aria-pressed","false"); b.dataset.v = o.v;
+      const t = document.createElement("b"); t.textContent = o.t;
+      if(o.rec){ const r = document.createElement("span"); r.className = "rec"; r.textContent = "建議"; t.appendChild(r); }
+      b.appendChild(t);
+      if(o.d){ const d = document.createElement("span"); d.textContent = o.d; b.appendChild(d); }
+      b.addEventListener("click", () => choose(q, o));
+      opts.appendChild(b); btns.push(b);
+    }
+    const note = document.createElement("input");
+    note.className = "note"; note.id = "note-" + q.id; note.placeholder = "補充（選填，選完後輸入會一起存）";
+    note.addEventListener("change", () => saveNote(q));
+    const st = document.createElement("div"); st.className = "state"; st.textContent = "還沒選";
+    card.append(h, w, opts, note, st);
+    cards.appendChild(card);
+    els[q.id] = {btns, st, note};
+  }
+}
+render();
+
+let db = null, answers = {};
+
+function paint(){
+  let open = 0;
+  for(const q of QUESTIONS){
+    const a = answers[q.id], e = els[q.id];
+    e.btns.forEach(b => b.setAttribute("aria-pressed", String(!!a && a.choice === b.dataset.v)));
+    if(!a){ open++; e.st.className = "state"; e.st.textContent = "還沒選"; continue; }
+    if(document.activeElement !== e.note && typeof a.note === "string") e.note.value = a.note;
+    if(a.done){ e.st.className = "state done"; e.st.textContent = "AI 已執行：" + (a.result || "完成"); e.btns.forEach(b => b.disabled = true); }
+    else { e.st.className = "state saved"; e.st.textContent = "已存，等 AI 執行（可以改選）"; }
+  }
+  statusEl.textContent = open === 0 ? "全部選好了。AI 下次檢查會照你的選擇執行。" : "還有 " + open + " 題沒選。";
+}
+
+async function choose(q, o){
+  if(!db){ statusEl.textContent = "現在連不到儲存空間，選擇沒有存下來。請稍後再開一次這頁。"; return; }
+  const prev = answers[q.id];
+  if(prev && prev.done) return;
+  const data = {choice:o.v, label:o.t, note: els[q.id].note.value || "", at:new Date().toISOString(), done:false};
+  answers[q.id] = data; paint();
+  try { await db.doc("answers/" + q.id).set(data); }
+  catch(err){ statusEl.textContent = "存檔失敗（" + (err && err.code || "未知原因") + "），請再點一次。"; }
+}
+
+async function saveNote(q){
+  const a = answers[q.id];
+  if(!db || !a || a.done) return;
+  try { await db.doc("answers/" + q.id).update({note: els[q.id].note.value || ""}); } catch(err){}
+}
+
+(async () => {
+  try { db = await claude.use("db"); } catch(e){ db = null; }
+  if(!db){ statusEl.textContent = "這個畫面現在不能存選擇（可能沒有登入）。可以直接在對話裡告訴 AI。"; return; }
+  const timer = setTimeout(() => { statusEl.textContent = "暫時讀不到已存的選擇，畫面可能不是最新的。"; }, 10000);
+  db.collection("answers").onSnapshot(snap => {
+    if(!snap.metadata || !snap.metadata.fromCache) clearTimeout(timer);
+    const next = {};
+    snap.docs.forEach(d => { next[d.id] = d.data(); });
+    answers = next; paint();
+  }, err => { clearTimeout(timer); statusEl.textContent = "讀取選擇時出錯（" + (err && err.code || "") + "）。"; });
+})();
+</script>

@@ -1,6 +1,7 @@
 # 🙋 Adam 待辦清單（AI 會持續維護）
 
 > **先看全地圖**：分四批的待辦、各產品線現況、待討論的取捨 → https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18 （原始檔 docs/flywheel/map.html，AI 每日更新）。Adam 2026-11-29：待辦先累積，到時一次處理。
+> **要你拍板的事** → 決策單 https://claude.ai/artifact/FpQxbPbSeGoLLoMKtQKQZE ，點選即存，AI 照選擇執行。小事 AI 自己決定。
 
 > AI 主導推進，這份清單只放**只有你能做**的事。完成後打勾，或直接在對話中說「X 做好了」，AI 就會接手後續。
 > **所有金鑰都不要貼在對話裡**。AI 會跳出安全表單向你索取，或者你直接填到部署主機的環境變數。
