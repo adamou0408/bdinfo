@@ -28,6 +28,6 @@
 | 主1-建18 | session_01W8bP5HqrNhfvQKum7Fa8fC | 主1 | 建置：biz 共用詢問與流量入口（跨站 track／詢問、CORS 白名單） | claude/shared-intake | 完成，adamou0408/bdinfo#12 合併並部署（f6c7ac2），已封存 |
 | 主1-建19 | session_01W8bP5JghjceBLyqfQWX8yM | 主1 | 建置：印鑑比對私鑰移出＋地政機關小額採購包（aixmoment/sealcompare） | claude/<子工作階段自訂> | 進行中 |
 | 主1-建20 | session_01W8bP5M9tA4Agg9YFyguLQE | 主1 | 建置：官網接上 biz 流量與詢問 | aixmoment/aixmoment.github.io | 進行中 |
-| 主1-建21 | session_01W8bP5HwFK24d876dRNHYbA | 主1 | 建置：estate 接上 biz 流量 | adamou0408/estate | 進行中 |
+| 主1-建21 | session_01W8bP5HwFK24d876dRNHYbA | 主1 | 建置：estate 接上 biz 流量 | adamou0408/estate | 子工作階段被安全檢查擋下（改隱私規則需 Adam 本人同意），已封存；Adam 在主1 同意後由主1 完成 adamou0408/estate#4（21af906） |
 | 主1-建22 | session_01W8bP5L5GKHHC3S29ND1Z2X | 主1 | 建置：parking 接上 biz 流量（示範表單不改） | adamou0408/parking | 進行中 |
 | 主1-建23 | session_01W8bP5GNgxSLqeyVvMkVgex | 主1 | 建置：emo 接上 biz 流量（不送練習內容） | adamou0408/emo | 進行中 |
