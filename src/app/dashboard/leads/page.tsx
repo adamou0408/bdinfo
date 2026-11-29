@@ -6,6 +6,8 @@
 import { useSession } from "next-auth/react";
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { STAGE_LABELS, STAGE_COLORS, SOURCE_LABELS } from "@/lib/lead-labels";
 
 interface Lead {
   id: string;
@@ -19,23 +21,13 @@ interface Lead {
   createdAt: string;
 }
 
-const stageLabels: Record<string, string> = {
-  discovered: "發現",
-  contacted: "已接觸",
-  communicating: "溝通中",
-  proposed: "已提案",
-  closed_won: "成交",
-  closed_lost: "未成交",
-};
+const stageLabels = STAGE_LABELS;
+const stageColors = STAGE_COLORS;
 
-const stageColors: Record<string, string> = {
-  discovered: "bg-gray-100 text-gray-700",
-  contacted: "bg-blue-100 text-blue-700",
-  communicating: "bg-yellow-100 text-yellow-700",
-  proposed: "bg-purple-100 text-purple-700",
-  closed_won: "bg-green-100 text-green-700",
-  closed_lost: "bg-red-100 text-red-700",
-};
+interface FacetOption {
+  value: string;
+  count: number;
+}
 
 export default function LeadsPage() {
   const { status } = useSession();
@@ -46,6 +38,11 @@ export default function LeadsPage() {
   const [search, setSearch] = useState("");
   const [industryFilter, setIndustryFilter] = useState("");
   const [stageFilter, setStageFilter] = useState("");
+  const [cityFilter, setCityFilter] = useState("");
+  const [facets, setFacets] = useState<{ industries: FacetOption[]; cities: FacetOption[] }>({
+    industries: [],
+    cities: [],
+  });
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -56,6 +53,7 @@ export default function LeadsPage() {
     if (search) params.set("search", search);
     if (industryFilter) params.set("industry", industryFilter);
     if (stageFilter) params.set("pipeline_stage", stageFilter);
+    if (cityFilter) params.set("city", cityFilter);
 
     const res = await fetch(`/api/leads?${params}`);
     if (res.ok) {
@@ -63,18 +61,27 @@ export default function LeadsPage() {
       setLeads(data.data);
       setTotal(data.pagination.total);
     }
-  }, [page, search, industryFilter, stageFilter]);
+  }, [page, search, industryFilter, stageFilter, cityFilter]);
 
   useEffect(() => {
     if (status === "authenticated") fetchLeads();
   }, [status, fetchLeads]);
+
+  // 篩選選項來自資料庫實際的值（/api/leads/facets），不寫死在畫面上。
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    fetch("/api/leads/facets")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setFacets(d))
+      .catch(() => {});
+  }, [status]);
 
   if (status !== "authenticated") return null;
 
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap gap-3 justify-between items-center">
           <div className="flex items-center gap-4">
             <button onClick={() => router.push("/dashboard")} className="text-gray-500 hover:text-gray-700">
               ← 返回
@@ -89,7 +96,7 @@ export default function LeadsPage() {
 
       <main className="max-w-7xl mx-auto px-4 py-6">
         <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             <input
               type="text"
               placeholder="搜尋企業名稱..."
@@ -98,17 +105,29 @@ export default function LeadsPage() {
               className="px-3 py-2 border border-gray-300 rounded-md"
             />
             <select
+              aria-label="產業"
               value={industryFilter}
               onChange={(e) => { setIndustryFilter(e.target.value); setPage(1); }}
               className="px-3 py-2 border border-gray-300 rounded-md"
             >
               <option value="">所有產業</option>
-              <option value="製造業">製造業</option>
-              <option value="農業">農業</option>
-              <option value="營建業">營建業</option>
-              <option value="物流業">物流業</option>
+              {facets.industries.map((o) => (
+                <option key={o.value} value={o.value}>{o.value}（{o.count}）</option>
+              ))}
             </select>
             <select
+              aria-label="縣市"
+              value={cityFilter}
+              onChange={(e) => { setCityFilter(e.target.value); setPage(1); }}
+              className="px-3 py-2 border border-gray-300 rounded-md"
+            >
+              <option value="">所有縣市</option>
+              {facets.cities.map((o) => (
+                <option key={o.value} value={o.value}>{o.value}（{o.count}）</option>
+              ))}
+            </select>
+            <select
+              aria-label="階段"
               value={stageFilter}
               onChange={(e) => { setStageFilter(e.target.value); setPage(1); }}
               className="px-3 py-2 border border-gray-300 rounded-md"
@@ -122,8 +141,8 @@ export default function LeadsPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-          <table className="w-full">
+        <div className="bg-white rounded-lg shadow-sm overflow-x-auto">
+          <table className="w-full min-w-[640px]">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">企業名稱</th>
@@ -141,10 +160,14 @@ export default function LeadsPage() {
                   onClick={() => router.push(`/dashboard/leads/${lead.id}`)}
                   className="hover:bg-gray-50 cursor-pointer"
                 >
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{lead.companyName}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
+                    <Link href={`/dashboard/leads/${lead.id}`} className="hover:underline" onClick={(e) => e.stopPropagation()}>
+                      {lead.companyName}
+                    </Link>
+                  </td>
                   <td className="px-4 py-3 text-sm text-gray-500">{lead.industry || "-"}</td>
                   <td className="px-4 py-3 text-sm text-gray-500">{lead.scale || "-"}</td>
-                  <td className="px-4 py-3 text-sm text-gray-500">{lead.source}</td>
+                  <td className="px-4 py-3 text-sm text-gray-500">{SOURCE_LABELS[lead.source] ?? lead.source}</td>
                   <td className="px-4 py-3">
                     <span className={`px-2 py-1 rounded-full text-xs ${stageColors[lead.pipelineStage] || ""}`}>
                       {stageLabels[lead.pipelineStage] || lead.pipelineStage}

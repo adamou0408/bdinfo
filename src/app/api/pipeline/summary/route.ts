@@ -4,6 +4,7 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth-guard";
 import prisma from "@/lib/prisma";
+import { followUpWhere } from "@/lib/lead-rules";
 
 export async function GET() {
   const { error } = await requireAuth(["admin", "market_developer"]);
@@ -27,21 +28,14 @@ export async function GET() {
     stages[group.pipelineStage] = group._count.id;
   }
 
-  const sevenDaysAgo = new Date();
-  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-
-  const followUpNeeded = await prisma.lead.count({
-    where: {
-      pipelineStage: { notIn: ["closed_won", "closed_lost"] },
-      OR: [
-        { lastInteractionAt: null },
-        { lastInteractionAt: { lt: sevenDaysAgo } },
-      ],
-    },
-  });
+  const [followUpNeeded, lastIngest] = await Promise.all([
+    prisma.lead.count({ where: followUpWhere() }),
+    prisma.ingestRun.findFirst({ orderBy: { startedAt: "desc" } }),
+  ]);
 
   return NextResponse.json({
     stages,
     follow_up_needed: followUpNeeded,
+    last_ingest: lastIngest,
   });
 }

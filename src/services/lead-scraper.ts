@@ -1,7 +1,7 @@
 // Spec: specs/market-development-tool/spec.md — US-MD-001
 // Task: specs/market-development-tool/tasks.md — Task 4
 
-import { LandAgentDataSource } from "@/services/land-agent-source";
+import { LandAgentDataSource, cityOf } from "@/services/land-agent-source";
 export { LandAgentDataSource };
 
 export interface LeadData {
@@ -21,7 +21,28 @@ export interface LeadData {
 }
 
 export interface DataSource {
+  /** Shown in the dashboard's "上次匯入" report. */
+  name?: string;
+  /** Set by fetchLeads when (part of) the fetch failed; sources still resolve so one bad source never blocks the rest. */
+  lastError?: string;
   fetchLeads(): Promise<LeadData[]>;
+}
+
+/** A source that must remember something between runs (e.g. a pagination offset). Persisted by lead-ingest. */
+export interface StatefulSource extends DataSource {
+  stateKey: string;
+  loadState(value: unknown): void;
+  saveState(): unknown;
+}
+
+export function isStatefulSource(s: DataSource): s is StatefulSource {
+  return typeof (s as StatefulSource).stateKey === "string";
+}
+
+export interface SourceReport {
+  name: string;
+  fetched: number;
+  error?: string;
 }
 
 export type FetchLike = (url: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
@@ -85,6 +106,7 @@ export function estimateDigitalMaturity(capital: number, setupYear: number | nul
 export function mapGcisRecord(rec: GcisCompanyRecord, industry: string): LeadData {
   const capital = rec.Paid_In_Capital_Amount || rec.Capital_Stock_Amount || 0;
   const setupYear = rocYear(rec.Company_Setup_Date);
+  const city = rec.Company_Location ? cityOf(rec.Company_Location) : "";
   return {
     companyName: rec.Company_Name,
     industry,
@@ -95,14 +117,24 @@ export function mapGcisRecord(rec: GcisCompanyRecord, industry: string): LeadDat
     sourceUrl: `${GCIS_KEYWORD_API}?$format=json&$filter=Business_Accounting_NO eq ${rec.Business_Accounting_NO}`,
     digitalMaturity: estimateDigitalMaturity(capital, setupYear),
     businessId: rec.Business_Accounting_NO,
+    ...(city ? { tags: [`city:${city}`] } : {}),
   };
 }
 
 /**
  * 商工登記資料來源 — 經濟部商工登記公示資料 open data API (free, official).
  * Queries active companies (Company_Status 01) whose name contains each keyword.
+ *
+ * Each keyword keeps its own `$skip` offset between runs (persisted by lead-ingest via StatefulSource),
+ * so every daily run reads the next page instead of the same first 50 companies. When a page comes back
+ * short (end of results) the offset wraps to 0, picking up companies registered since the last pass.
  */
-export class GovBusinessDataSource implements DataSource {
+export class GovBusinessDataSource implements StatefulSource {
+  name = "商工登記";
+  stateKey = "gcis.offsets";
+  lastError?: string;
+  private offsets: Record<string, number> = {};
+
   constructor(
     private keywords: Record<string, string> = DEFAULT_GCIS_KEYWORDS,
     private perKeyword = 50,
@@ -110,30 +142,49 @@ export class GovBusinessDataSource implements DataSource {
     private delayMs = 500,
   ) {}
 
+  loadState(value: unknown): void {
+    this.offsets = {};
+    if (value && typeof value === "object") {
+      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+        if (typeof v === "number" && Number.isInteger(v) && v >= 0) this.offsets[k] = v;
+      }
+    }
+  }
+
+  saveState(): Record<string, number> {
+    return { ...this.offsets };
+  }
+
   async fetchLeads(): Promise<LeadData[]> {
     const leads: LeadData[] = [];
+    const errors: string[] = [];
     for (const [keyword, industry] of Object.entries(this.keywords)) {
+      const skip = this.offsets[keyword] ?? 0;
       const filter = `Company_Name like ${keyword} and Company_Status eq 01`;
-      const url = `${GCIS_KEYWORD_API}?$format=json&$filter=${encodeURIComponent(filter)}&$skip=0&$top=${this.perKeyword}`;
+      const url = `${GCIS_KEYWORD_API}?$format=json&$filter=${encodeURIComponent(filter)}&$skip=${skip}&$top=${this.perKeyword}`;
       try {
         const res = await this.fetcher(url);
         if (!res.ok) {
+          // Keep the offset so tomorrow retries the same page.
+          errors.push(`${keyword}: HTTP ${res.status}`);
           console.error(`[GCIS] keyword ${keyword} failed: HTTP ${res.status}`);
-          continue;
-        }
-        const body = await res.json();
-        if (Array.isArray(body)) {
-          for (const rec of body as GcisCompanyRecord[]) {
+        } else {
+          const body = await res.json();
+          const records = Array.isArray(body) ? (body as GcisCompanyRecord[]) : [];
+          for (const rec of records) {
             if (rec?.Company_Name && rec.Business_Accounting_NO) {
               leads.push(mapGcisRecord(rec, industry));
             }
           }
+          this.offsets[keyword] = records.length < this.perKeyword ? 0 : skip + records.length;
         }
       } catch (err) {
+        errors.push(`${keyword}: ${err instanceof Error ? err.message : String(err)}`);
         console.error(`[GCIS] keyword ${keyword} error:`, err);
       }
       if (this.delayMs > 0) await new Promise((r) => setTimeout(r, this.delayMs));
     }
+    this.lastError = errors.length ? errors.join("; ") : undefined;
     return leads;
   }
 }
@@ -142,6 +193,7 @@ export class GovBusinessDataSource implements DataSource {
  * 政府招標資料來源 — SAMPLE DATA ONLY (enabled with LEAD_SAMPLE_DATA=true).
  */
 export class GovTenderDataSource implements DataSource {
+  name = "招標（範例）";
   async fetchLeads(): Promise<LeadData[]> {
     // Placeholder: real implementation will call 政府電子採購網 API
     return [
@@ -169,6 +221,7 @@ export class GovTenderDataSource implements DataSource {
  * 新聞報導資料來源 — SAMPLE DATA ONLY (enabled with LEAD_SAMPLE_DATA=true).
  */
 export class NewsDataSource implements DataSource {
+  name = "新聞（範例）";
   async fetchLeads(): Promise<LeadData[]> {
     // Placeholder: real implementation will scrape/aggregate news sources
     return [
@@ -195,7 +248,9 @@ export class NewsDataSource implements DataSource {
 const DIGITAL_MATURITY_ORDER = ["low", "medium", "high"];
 
 export class LeadScraperService {
-  private sources: DataSource[];
+  readonly sources: DataSource[];
+  /** Per-source outcome of the most recent scrapeAll(). */
+  lastReport: SourceReport[] = [];
 
   constructor(sources: DataSource[]) {
     this.sources = sources;
@@ -212,6 +267,14 @@ export class LeadScraperService {
     const settled = await Promise.allSettled(
       this.sources.map((source) => source.fetchLeads()),
     );
+    this.lastReport = settled.map((r, i) => {
+      const source = this.sources[i];
+      const name = source.name ?? `source${i + 1}`;
+      if (r.status === "rejected") {
+        return { name, fetched: 0, error: r.reason instanceof Error ? r.reason.message : String(r.reason) };
+      }
+      return { name, fetched: r.value.length, ...(source.lastError ? { error: source.lastError } : {}) };
+    });
     const allResults = settled.map((r) => (r.status === "fulfilled" ? r.value : []));
 
     const merged = new Map<string, LeadData>();

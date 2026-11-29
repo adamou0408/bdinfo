@@ -7,20 +7,59 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { STAGE_LABELS } from "@/lib/lead-labels";
+import { FOLLOW_UP_DAYS } from "@/lib/lead-rules";
+
+interface IngestRun {
+  trigger: string;
+  status: "ok" | "partial" | "failed";
+  fetched: number;
+  created: number;
+  skipped: number;
+  sources: { name: string; fetched: number; error?: string }[] | null;
+  error: string | null;
+  startedAt: string;
+}
 
 interface PipelineSummary {
   stages: Record<string, number>;
   follow_up_needed: number;
+  last_ingest: IngestRun | null;
 }
 
-const stageLabels: Record<string, string> = {
-  discovered: "發現",
-  contacted: "已接觸",
-  communicating: "溝通中",
-  proposed: "已提案",
-  closed_won: "成交",
-  closed_lost: "未成交",
+const stageLabels = STAGE_LABELS;
+
+const INGEST_STATUS: Record<IngestRun["status"], { label: string; cls: string }> = {
+  ok: { label: "成功", cls: "bg-green-50 border-green-200 text-green-900" },
+  partial: { label: "部分來源失敗", cls: "bg-yellow-50 border-yellow-200 text-yellow-900" },
+  failed: { label: "失敗", cls: "bg-red-50 border-red-200 text-red-900" },
 };
+
+function LastIngest({ run }: { run: IngestRun | null }) {
+  if (!run) {
+    return (
+      <div className="bg-white border rounded-lg p-4 text-sm text-gray-500">
+        上次匯入：還沒有紀錄（排程每天 02:00 執行）
+      </div>
+    );
+  }
+  const s = INGEST_STATUS[run.status] ?? INGEST_STATUS.failed;
+  const failed = (run.sources ?? []).filter((x) => x.error);
+  return (
+    <div className={`border rounded-lg p-4 text-sm ${s.cls}`}>
+      <p>
+        上次匯入：{new Date(run.startedAt).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short" })}・
+        <strong>{s.label}</strong>・新增 <strong>{run.created}</strong> 筆（抓到 {run.fetched}、已存在 {run.skipped}）
+      </p>
+      {run.error && <p className="mt-1 break-words">錯誤：{run.error}</p>}
+      {failed.map((x) => (
+        <p key={x.name} className="mt-1 break-words">
+          {x.name}：{x.error}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 export default function DashboardPage() {
   const { data: session, status } = useSession();
@@ -91,13 +130,16 @@ export default function DashboardPage() {
           )}
         </div>
 
-        {pipeline && pipeline.follow_up_needed > 0 && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <p className="text-yellow-800">
-              ⚠️ 有 <strong>{pipeline.follow_up_needed}</strong> 位客戶需要跟進
-            </p>
-          </div>
-        )}
+        <div className="space-y-4">
+          {pipeline && pipeline.follow_up_needed > 0 && (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <p className="text-yellow-800">
+                有 <strong>{pipeline.follow_up_needed}</strong> 位已接觸的客戶超過 {FOLLOW_UP_DAYS} 天沒有往來，需要跟進
+              </p>
+            </div>
+          )}
+          {pipeline && <LastIngest run={pipeline.last_ingest} />}
+        </div>
       </main>
     </div>
   );
