@@ -24,4 +24,4 @@
 | 主1-建14 | session_01W8bP5JDwQMWW35yASfMMZD | 主1 | 建置：示範站導流（estate、parking、emo，只開 PR） | 各 repo claude/demo-links | 子工作階段做完 emo（adamou0408/emo#3）；estate、parking 它沒權限，由主1 直接做（adamou0408/estate#2、adamou0408/parking#3）。三個 PR 等決策單「合併政策」；封存（2026-11-29） |
 | 主1-建15 | session_01W8bP5K5wipAQ4iBZugNqDD | 主1 | 建置：團圓可分享開團頁與累積資料（yuanxin，照 /goal 流程） | adamou0408/yuanxin: claude/tuan-share-and-data | 進行中（2026-11-29 開） |
 | 主1-建16 | session_01W8bP5K5aeMnw6RjWkctin2 | 主1 | 建置：官網給團購主與廠商的內容（aixmoment.github.io） | aixmoment/aixmoment.github.io: claude/tuan-content | 完成，aixmoment/aixmoment.github.io#7 合併上線（3 篇團購文章），封存（2026-11-29） |
-| 主1-建17 | session_01W8bP5HJeAHPVHfu2B5xk1c | 主1 | 建置：地政「線上申辦前的文件檢查」文章草稿＋示範頁（biz，草稿不上線，合夥人審過才上） | claude/<子工作階段自訂> | 進行中 |
+| 主1-建17 | session_01W8bP5HJeAHPVHfu2B5xk1c | 主1 | 建置：地政「線上申辦前的文件檢查」文章草稿＋示範頁（biz，草稿不上線，合夥人審過才上） | claude/land-online-precheck | 完成，adamou0408/bdinfo#11 合併（a46b94c0），已封存；子工作階段在 main 的 sessions.md 誤記為「主1-建15」，下次合併時以本列為準 |
