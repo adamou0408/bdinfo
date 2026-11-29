@@ -23,7 +23,7 @@
 |---|---|---|---|
 | 1 | Render 部署（🔒 後台密碼）。實際網址 `bizinfo-j3z8.onrender.com`（`bizinfo.onrender.com` 已被別人用走） | **現在** | ☑ 2026-11-29 |
 | 2 | Cloudflare DNS：biz → bizinfo-j3z8.onrender.com（DNS only），Render 已驗證、HTTPS 正常 | **現在** | ☑ 2026-11-29 |
-| 3 | 第一次登入、刪初始密碼、備份 ENCRYPTION_KEY | **現在** | ☐ |
+| 3 | 第一次登入、刪初始密碼、備份 ENCRYPTION_KEY | **現在** | ☑ 2026-11-29 |
 | 4 | Anthropic API Key 🔒（記得設每月花費上限） | 這週 | ☐ |
 | 5 | Cal.com 預約連結 🌐 | 這週 | ☐ |
 | 6 | GA4 評估 ID 🌐 | 這週 | ☐ |
