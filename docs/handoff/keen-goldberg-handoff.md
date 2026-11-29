@@ -65,7 +65,7 @@
 5. aixmoment.com 主站加一個連到 biz 的連結（在 `aixmoment/aixmoment.github.io` repo）。
 
 ## 還沒解決、要留意的事
-- **機密**：data-nexus 和 mrpps 裡的群聯（負責人任職公司）內容、sealcompare 的專利交底書、vlm 的標案文件、pplrelation 的戶籍謄本樣本，**絕不能**放上公開網站。這個 repo 是 public。
+- **機密**：data-nexus 和 mrpps 裡涉及負責人任職公司的內容（公司名稱也不能寫出來）、sealcompare 的專利交底書、vlm 的標案文件、pplrelation 的戶籍謄本樣本，**絕不能**放上公開網站。這個 repo 是 public。
 - 成效數字和客戶證言還沒有（OWNER-TODO C1）；Logo 和形象照也還沒有（C2）。
 - `Dockerfile` 預期的是 standalone 輸出，但 `next.config.mjs` 沒有設定 `output: "standalone"`。Render 用的是 Node runtime，沒有受影響；要改用 Docker 部署時再修。
 - `render.yaml` 的方案名稱（starter、basic-256mb）參照 yuanxin 的寫法。第一次同步前，要在 Render 畫面上確認名稱和費用。
