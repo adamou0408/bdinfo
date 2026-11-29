@@ -17,6 +17,7 @@ import {
   INQUIRY_TAG,
   clientIp,
   emailTag,
+  phoneTag,
   prismaInquiryStore,
   submitInquiry,
   type InquiryStore,
@@ -103,7 +104,7 @@ describe("submitInquiry: 防垃圾", () => {
 
 describe("prismaInquiryStore.save: 寫入 CRM", () => {
   const now = new Date("2026-11-29T10:00:00Z");
-  const input = { name: "王小姐", email: "wang@example.com", company: "測試公司A", message: "想改善對帳", website: "" };
+  const input = { name: "王小姐", email: "wang@example.com", phone: "", company: "測試公司A", industry: "", message: "想改善對帳", website: "" };
 
   beforeEach(() => {
     db.inquiry.create.mockResolvedValue({ id: "inq-1" });
@@ -326,5 +327,78 @@ describe("inquiry attribution", () => {
     const store = fakeStore();
     expect((await submitInquiry({ ...valid, attribution: "junk" }, "1.2.3.4", store)).ok).toBe(true);
     expect((store.saved[0] as { attribution?: unknown }).attribution).toBeUndefined();
+  });
+});
+
+describe("2026-11-29 精簡表單：contact／行業，舊格式向下相容", () => {
+  it("old cross-site format { name, email, company, message } still succeeds (no industry, no phone)", async () => {
+    const store = fakeStore();
+    const out = await submitInquiry({ name: "林先生", email: "lin@example.com", company: "某公司", message: "想把報價單改成線上" }, "1.2.3.4", store);
+    expect(out.ok).toBe(true);
+    expect(store.saved[0]).toMatchObject({ email: "lin@example.com", phone: "", industry: "", company: "某公司" });
+  });
+
+  it("old format with unknown extra fields is not rejected", async () => {
+    const store = fakeStore();
+    const out = await submitInquiry({ ...valid, budget: "?", source_site: "aixmoment.com", extra: 1 }, "1.2.3.4", store);
+    expect(out.ok).toBe(true);
+  });
+
+  it("new form: contact with @ → email; without → phone; industry kept", async () => {
+    const a = fakeStore();
+    await submitInquiry({ name: "王小姐", contact: "Wang@Example.com", industry: "餐飲", message: "對帳太慢" }, null, a);
+    expect(a.saved[0]).toMatchObject({ email: "wang@example.com", phone: "", industry: "餐飲" });
+    const b = fakeStore();
+    await submitInquiry({ name: "王小姐", contact: "0912-345-678", industry: "餐飲", message: "對帳太慢" }, null, b);
+    expect(b.saved[0]).toMatchObject({ email: "", phone: "0912-345-678" });
+  });
+
+  it("needs email or phone; errors land on contact for the new form, on email for the old format", async () => {
+    const out = await submitInquiry({ name: "王小姐", contact: "", message: "對帳太慢" }, null, fakeStore());
+    expect(out.ok).toBe(false);
+    if (!out.ok && out.status === 400) expect(Object.keys(out.errors)).toEqual(["email"]);
+    const bad = await submitInquiry({ name: "王小姐", contact: "abc", message: "對帳太慢" }, null, fakeStore());
+    if (!bad.ok && bad.status === 400) expect(Object.keys(bad.errors)).toEqual(["contact"]);
+    else throw new Error("expected 400");
+    const old = await submitInquiry({ name: "王小姐", email: "", message: "對帳太慢" }, null, fakeStore());
+    if (!old.ok && old.status === 400) expect(old.errors.email).toBe("請留 email 或電話其中一個");
+    else throw new Error("expected 400");
+  });
+
+  it("phone-only inquiry: lead tagged by phone hash, phone encrypted, industry on the lead", async () => {
+    db.inquiry.create.mockResolvedValue({ id: "inq-1" });
+    db.interaction.create.mockResolvedValue({ id: "int-1" });
+    db.lead.findFirst.mockResolvedValue(null);
+    db.lead.create.mockResolvedValue({ id: "lead-new", tags: [] });
+    await prismaInquiryStore.save(
+      { name: "陳先生", email: "", phone: "0912 345 678", company: "", industry: "製造", message: "排程", website: "" },
+      null,
+      new Date(),
+    );
+    const data = db.lead.create.mock.calls[0][0].data;
+    expect(data.tags).toEqual([phoneTag("0912-345-678"), INQUIRY_TAG]);
+    expect(data.industry).toBe("製造");
+    expect(data.contactInfo).not.toContain("0912");
+    expect(decryptContactInfo(data.contactInfo)).toEqual({ phone: "0912 345 678", contactName: "陳先生" });
+    const inq = decryptContactInfo(db.inquiry.create.mock.calls[0][0].data.payload);
+    expect(inq).toEqual({ name: "陳先生", phone: "0912 345 678", industry: "製造", message: "排程" });
+  });
+
+  it("POST /api/inquiries cross-site with the old format from aixmoment.com → 201", async () => {
+    db.inquiry.count.mockResolvedValue(0);
+    db.lead.findFirst.mockResolvedValue(null);
+    db.lead.create.mockResolvedValue({ id: "lead-new", tags: [] });
+    db.inquiry.create.mockResolvedValue({ id: "inq-1" });
+    db.interaction.create.mockResolvedValue({ id: "int-1" });
+    const res = await POST(
+      new NextRequest("https://biz.aixmoment.com/api/inquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: "https://aixmoment.com", host: "biz.aixmoment.com" },
+        body: JSON.stringify({ name: "林先生", email: "lin@example.com", company: "", message: "想把報價單改成線上", website: "" }),
+      }),
+    );
+    expect(res.status).toBe(201);
+    expect(res.headers.get("access-control-allow-origin")).toBe("https://aixmoment.com");
+    expect(db.inquiry.create.mock.calls[0][0].data.sourceSite).toBe("aixmoment.com");
   });
 });

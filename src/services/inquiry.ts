@@ -10,7 +10,7 @@ import { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { decryptContactInfo, encryptContactInfo, lookupHash } from "@/lib/encryption";
 import { leadExpiryDate } from "@/lib/lead-rules";
-import { inquirySubmitSchema, type InquirySubmit } from "@/lib/validations";
+import { inquirySubmitSchema, normalizeInquiryBody, type InquirySubmit } from "@/lib/validations";
 import { cleanPath, cleanUtm, referrerHost } from "@/services/traffic";
 import { PRIMARY_SITE } from "@/lib/sites";
 
@@ -21,12 +21,19 @@ export const INQUIRY_HOURLY_LIMIT = 5;
 
 export interface InquiryPayload {
   name: string;
-  email: string;
+  /** 2026-11-29 起 email 與電話擇一；舊資料一定有 email。 */
+  email?: string;
+  phone?: string;
   company?: string;
+  industry?: string;
   message: string;
 }
 
+const CONTACT_ERROR = "請填有效的 email 或電話（例如 name@example.com 或 0912-345-678）";
+
 export const emailTag = (email: string) => `emailh:${lookupHash(email.trim().toLowerCase())}`;
+/** 電話只比對數字（09xx-xxx-xxx 與 09xxxxxxxx 視為同一支）。 */
+export const phoneTag = (phone: string) => `phoneh:${lookupHash(phone.replace(/\D/g, ""))}`;
 
 /** 最小的資料庫介面，讓送出邏輯不接資料庫也能測。 */
 export interface InquiryStore {
@@ -52,13 +59,16 @@ export async function submitInquiry(
   const website = (body as { website?: unknown } | null)?.website;
   if (typeof website === "string" && website.trim() !== "") return { ok: true, status: 201, inquiryId: null };
 
-  const parsed = inquirySubmitSchema.safeParse(body ?? {});
+  // 新表單只送一個 contact 欄位；錯誤也回在 contact 上，舊格式（email／phone）照原欄位回。
+  const { body: normalized, usedContact } = normalizeInquiryBody(body);
+  const parsed = inquirySubmitSchema.safeParse(normalized);
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
-      const key = String(issue.path[0] ?? "form");
+      let key = String(issue.path[0] ?? "form");
+      if (usedContact && (key === "email" || key === "phone")) key = "contact";
       if (key === "website") continue;
-      errors[key] ??= issue.message;
+      errors[key] ??= key === "contact" ? CONTACT_ERROR : issue.message;
     }
     if (Object.keys(errors).length > 0) return { ok: false, status: 400, errors };
   }
@@ -104,17 +114,30 @@ export const prismaInquiryStore: InquiryStore = {
   },
 
   async save(input, ipHash, now, sourceSite = PRIMARY_SITE) {
-    const tag = emailTag(input.email);
+    const tags = [input.email ? emailTag(input.email) : null, input.phone ? phoneTag(input.phone) : null].filter(
+      (t): t is string => t !== null,
+    );
     const payload: InquiryPayload = {
       name: input.name,
-      email: input.email,
+      ...(input.email ? { email: input.email } : {}),
+      ...(input.phone ? { phone: input.phone } : {}),
       ...(input.company ? { company: input.company } : {}),
+      ...(input.industry ? { industry: input.industry } : {}),
       message: input.message,
+    };
+    const newContact: Record<string, unknown> = {
+      ...(input.email ? { email: input.email } : {}),
+      ...(input.phone ? { phone: input.phone } : {}),
+      contactName: input.name,
     };
 
     return prisma.$transaction(async (tx) => {
-      // 先用 email 找；沒有再用公司名稱完全相同找（例如已從商工登記匯入的公司）。
-      let lead = await tx.lead.findFirst({ where: { tags: { has: tag } } });
+      // 先用 email、再用電話找；沒有再用公司名稱完全相同找（例如已從商工登記匯入的公司）。
+      let lead = null;
+      for (const tag of tags) {
+        lead = await tx.lead.findFirst({ where: { tags: { has: tag } } });
+        if (lead) break;
+      }
       if (!lead && input.company) {
         lead = await tx.lead.findFirst({ where: { companyName: input.company } });
       }
@@ -130,12 +153,13 @@ export const prismaInquiryStore: InquiryStore = {
           }
         }
         // 只補空的欄位，不覆蓋既有資料。
-        contact = { ...contact, email: contact.email ?? input.email, contactName: contact.contactName ?? input.name };
+        for (const [k, v] of Object.entries(newContact)) contact[k] ??= v;
         lead = await tx.lead.update({
           where: { id: lead.id },
           data: {
             contactInfo: encryptContactInfo(contact),
-            tags: Array.from(new Set([...lead.tags, tag, INQUIRY_TAG])),
+            ...(!lead.industry && input.industry ? { industry: input.industry } : {}),
+            tags: Array.from(new Set([...lead.tags, ...tags, INQUIRY_TAG])),
             lastInteractionAt: now,
             expiresAt: leadExpiryDate(now),
           },
@@ -145,8 +169,9 @@ export const prismaInquiryStore: InquiryStore = {
           data: {
             companyName: input.company || `${input.name}（個人）`,
             source: INQUIRY_SOURCE,
-            contactInfo: encryptContactInfo({ email: input.email, contactName: input.name }),
-            tags: [tag, INQUIRY_TAG],
+            ...(input.industry ? { industry: input.industry } : {}),
+            contactInfo: encryptContactInfo(newContact),
+            tags: [...tags, INQUIRY_TAG],
             // 對方主動留下聯絡方式，等於已經告知過蒐集目的（表單下方的個資說明）。
             privacyNoticeSent: true,
             lastInteractionAt: now,
@@ -190,7 +215,9 @@ export interface InquiryView {
   lead: { id: string; companyName: string; pipelineStage: string; source: string };
   name: string | null;
   email: string | null;
+  phone: string | null;
   company: string | null;
+  industry: string | null;
   message: string | null;
 }
 
@@ -221,7 +248,9 @@ export async function listInquiries(
       lead: r.lead,
       name: p.name ?? null,
       email: p.email ?? null,
+      phone: p.phone ?? null,
       company: p.company ?? null,
+      industry: p.industry ?? null,
       message: p.message ?? null,
     };
   });
