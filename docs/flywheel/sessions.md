@@ -14,3 +14,4 @@
 | 主1-審2 | session_01W8bP5LMhYVJRC69q7ppgva | 主1 | 審視：地政線四產品可賣程度 | claude/festive-gauss-41mzig-review-land | 完成 78ec288b，主1 驗收合併、封存（2026-11-29） |
 | 主1-建6 | session_01W8bP5GtSrm1Wgxbxy7pu3N | 主1 | 建置：印鑑比對示範影片（sealcompare repo） | aixmoment/sealcompare: claude/demo-video | 進行中（2026-11-29 開） |
 | 主1-建7 | session_01W8bP5M9qgTkxygqPRAQXYf | 主1 | 建置：印鑑比對事務所交付最小配套（sealcompare repo） | aixmoment/sealcompare: claude/firm-delivery | 進行中（2026-11-29 開） |
+| 主1-建8 | session_01W8bP5LEFKLy9LPnuJJSLfm | 主1 | 建置：修 biz 審視找到的缺陷 | claude/festive-gauss-41mzig-biz-fixes | 進行中（2026-11-29 開） |
