@@ -1,0 +1,289 @@
+<title>詔雲運作模式</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 一欄閱讀，頂部總覽圖，下面每個元素一張「從哪來 → 到哪去」卡，圖可橫向捲動 */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5b6675; --line:#d9dee5;
+  --accent:#00488d; --accent-soft:#e3edf8; --warn:#9a5b00; --warn-soft:#fdf1dc; --ok:#1f6b3a; --ok-soft:#e2f3e8;
+  --font-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --surface:#161d27; --fg:#e6ebf1; --muted:#9aa6b5; --line:#2a3442;
+  --accent:#6fb1ff; --accent-soft:#1a2b40; --warn:#f0b35a; --warn-soft:#3a2b14; --ok:#7bd69b; --ok-soft:#173322; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#161d27; --fg:#e6ebf1; --muted:#9aa6b5; --line:#2a3442;
+  --accent:#6fb1ff; --accent-soft:#1a2b40; --warn:#f0b35a; --warn-soft:#3a2b14; --ok:#7bd69b; --ok-soft:#173322; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.75rem;margin:0 0 .25rem;text-wrap:balance}
+h2{font-size:1.25rem;margin:2.5rem 0 .75rem;text-wrap:balance}
+h3{font-size:1.05rem;margin:0 0 .5rem}
+p{margin:.4rem 0;max-width:68ch}
+.lede{color:var(--muted)}
+.eyebrow{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin:.75rem 0}
+.diagram pre.mermaid{margin:0;background:transparent;min-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card .diagram{border:0;padding:0;margin:.5rem 0}
+.card .diagram pre.mermaid{min-width:480px}
+.rows{display:grid;grid-template-columns:5.5em 1fr;gap:4px 12px;font-size:.92rem;margin-top:.5rem}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;min-width:0}
+code,.mono{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+.pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;margin-right:4px}
+.pill.gap{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:.75rem 0}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">biz ▸ 主1 · 2026-11-29</div>
+  <h1>詔雲運作模式</h1>
+  <p class="lede">誰觸發什麼、每樣東西從哪裡來、最後去哪裡。原則是「拉式」：只有真實訊號（你、合夥人、買方、審視找到的缺口）才會開工，任何東西都要有來源檔案和結束方式。</p>
+
+  <h2>一、總覽：誰在做什麼</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph 人
+    A[Adam<br/>回答選擇題<br/>做待辦]
+    P[合夥人<br/>地政線銷售]
+  end
+  subgraph AI
+    M[主工作階段 主N<br/>選題・驗收・合併<br/>對外聯絡]
+    C[子工作階段<br/>一次只做一件事]
+    T[(每日 09:23<br/>飛輪檢查)]
+  end
+  subgraph 系統
+    G[GitHub<br/>分支・PR・main]
+    R[Render<br/>biz.aixmoment.com]
+    DB[(CRM 名單<br/>詢問・互動)]
+    GM[Gmail<br/>adam@]
+  end
+  X[市場<br/>協進會・詢問者・事務所]
+
+  A -- 決定・完成待辦 --> M
+  M -- 選擇題・待辦 --> A
+  T --> M
+  M -- 開工 --> C
+  C -- 回報 --> M
+  C -- 推分支 --> G
+  M -- PR 合併 --> G
+  G -- 自動部署 --> R
+  R --- DB
+  M -- 讀詢問 --> R
+  M -- 一對一信件 --> GM --> X
+  X -- 網站表單 --> R
+  X -- 回信 --> GM
+  M -- 名單 CSV・資料包 --> A -- 轉交 --> P
+  P -- 拜訪 --> X
+  </pre></div>
+
+  <h2>二、飛輪：一圈怎麼轉</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  S{有訊號嗎?<br/>Adam 回覆／合夥人回報<br/>詢問進來／審視缺口} -- 沒有 --> Z[記一筆就結束<br/>不打擾 Adam]
+  S -- 有 --> Q[第一性原理＋五步驟<br/>選一件最接近成交的事]
+  Q -- 需要 Adam 決定 --> AQ[選擇題 ≤4 題]
+  AQ --> Q
+  Q --> B[開子工作階段<br/>同時最多 3 個]
+  B --> V[主工作階段獨立驗證<br/>型別・測試・建置・截圖]
+  V -- 不過 --> B
+  V -- 過 --> D[PR 合併 main<br/>Render 部署<br/>確認 health version]
+  D --> K[量測<br/>名單數・詢問數・洽談數]
+  K --> S
+  </pre></div>
+
+  <h2>三、每個元素的生命週期</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>工作階段</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 進行中: 主工作階段 create_session
+  進行中 --> 已回報: send_message 給父
+  已回報 --> 驗收中
+  驗收中 --> 進行中: 退回
+  驗收中 --> 已合併: 通過
+  已合併 --> 已封存: archive_session
+  已封存 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>從哪來</dt><dd>只有主工作階段能開，對應一個訊號</dd>
+        <dt>登記在</dt><dd><code>docs/flywheel/sessions.md</code></dd>
+        <dt>怎麼結束</dt><dd>驗收後封存；主工作階段超過 60 萬 tokens 寫交接、開「主 N+1」、移交排程</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>程式改動（分支 → 上線）</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 子分支: 子工作階段 push
+  子分支 --> 主分支: 主工作階段 merge
+  主分支 --> PR: 驗證通過
+  PR --> main: AI 合併（Adam 已授權）
+  main --> 部署中: Render 自動
+  部署中 --> 上線: health version 相符
+  上線 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>從哪來</dt><dd>子工作階段的分支 <code>claude/festive-gauss-41mzig-*</code></dd>
+        <dt>守門</dt><dd>tsc、jest、build、畫面截圖；資料庫只用新增式 migration</dd>
+        <dt>例外</dt><dd>其他 repo（sealcompare、hule）只開 PR，合併前問 Adam</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>名單（CRM）</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 發現: 商工 API 每日 02:00<br/>地政士開業資料（六都）<br/>網站詢問
+  發現 --> 已接觸
+  已接觸 --> 溝通中
+  溝通中 --> 已提案
+  已提案 --> 成交
+  已提案 --> 未成交
+  發現 --> 刪除: 2 年無往來<br/>或本人申請
+  未成交 --> 刪除: 2 年無往來
+  成交 --> [*]
+  刪除 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>從哪來</dt><dd>只有三個來源，都是政府公開資料或對方自己留下</dd>
+        <dt>去重</dt><dd>統編，或名稱＋地址</dd>
+        <dt>怎麼結束</dt><dd>每日 03:00 清除過期；成交客戶保留</dd>
+      </dl>
+      <p><span class="pill gap">缺口</span>合夥人用試算表跟進，進度不會自動回到 CRM</p>
+    </div>
+
+    <div class="card">
+      <h3>網站詢問</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 新詢問: 網站表單<br/>（擋機器人＋頻率上限）
+  新詢問 --> 已回覆: 每日 09:23 AI 用 Gmail 回<br/>約 30 分鐘盤點
+  已回覆 --> 已處理: POST handled<br/>記互動到名單
+  已處理 --> 要報價: 對方要價格
+  要報價 --> Adam決定: 選擇題
+  已處理 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>從哪來</dt><dd>只有網站表單，同時建立或併入一筆名單</dd>
+        <dt>承諾</dt><dd>1 個工作天內回覆</dd>
+      </dl>
+      <p><span class="pill gap">缺口</span>詢問接口金鑰還不能用（401），修好前 AI 讀不到</p>
+    </div>
+
+    <div class="card">
+      <h3>對外聯絡</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 草擬: 接觸計畫或詢問
+  草擬 --> 已寄出: Gmail 一對一<br/>信末註明 AI 協助
+  已寄出 --> 有回信
+  已寄出 --> 無回音: 最多跟進 2 次
+  有回信 --> 要報價或簽約: 問 Adam
+  有回信 --> 停止聯絡: 對方拒絕
+  無回音 --> [*]
+  停止聯絡 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>紀錄</dt><dd><code>docs/outreach/contact-log.md</code>（只記組織與日期）</dd>
+        <dt>地政線</dt><dd>事務所由合夥人接觸，AI 不直接聯絡</dd>
+      </dl>
+      <p><span class="pill gap">缺口</span>寄件人仍是 adam_ou@，Gmail 預設寄件人改好前不寄</p>
+    </div>
+
+    <div class="card">
+      <h3>Adam 的待辦</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 待辦: 只有 AI 做不到的事<br/>（帳號・金鑰・決定・付款）
+  待辦 --> 完成: Adam 回「好了」
+  完成 --> 驗證: AI 實際檢查
+  驗證 --> 待辦: 沒生效
+  驗證 --> 打勾: 生效
+  打勾 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>唯一清單</dt><dd><code>docs/OWNER-TODO.md</code>，最上面是「這週只做這 3 件」</dd>
+        <dt>寫法</dt><dd>網址、按哪裡、填什麼、幾分鐘；決定一律選擇題</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>線上資源與金鑰</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 申請: Adam 照步驟開帳號
+  申請 --> 設定: 金鑰只貼 Render<br/>或安全表單
+  設定 --> 使用中: 登記 resources.md
+  使用中 --> 使用中: 每日健康檢查
+  使用中 --> 輪替: 外洩或到期
+  輪替 --> 使用中
+  使用中 --> 停用: 不再需要
+  停用 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>登記在</dt><dd><code>docs/flywheel/resources.md</code>（只記名稱，不記值）</dd>
+        <dt>不可以</dt><dd>金鑰出現在對話、git、文件裡</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>產品審視</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 審視: 每週一次<br/>選最接近成交的產品
+  審視 --> 報告: 目標・動線・該有沒有的・建議
+  報告 --> 修正: AI 能做的
+  報告 --> 選擇題: 要 Adam 決定的
+  修正 --> [*]: 合併上線
+  選擇題 --> [*]
+      </pre></div>
+      <dl class="rows">
+        <dt>存在</dt><dd><code>docs/product-review/日期-產品.md</code></dd>
+      </dl>
+    </div>
+
+  </div>
+
+  <h2>四、每樣東西的唯一來源</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>東西</th><th>唯一來源</th><th>誰寫</th><th>誰讀</th></tr></thead>
+    <tbody>
+      <tr><td>長期目標、飛輪規則</td><td><code>docs/flywheel/GOAL.md</code></td><td>主工作階段（Adam 決定後）</td><td>每個工作階段開工先讀</td></tr>
+      <tr><td>Adam 要做的事</td><td><code>docs/OWNER-TODO.md</code></td><td>主工作階段</td><td>Adam</td></tr>
+      <tr><td>工作階段與父子關係</td><td><code>docs/flywheel/sessions.md</code></td><td>主工作階段</td><td>下一任主工作階段</td></tr>
+      <tr><td>網址、主機、金鑰名稱、費用</td><td><code>docs/flywheel/resources.md</code></td><td>主工作階段</td><td>每日檢查</td></tr>
+      <tr><td>交接</td><td><code>docs/handoff/*.md</code></td><td>做完事的工作階段</td><td>接手的工作階段</td></tr>
+      <tr><td>作品與能不能公開</td><td><code>docs/portfolio-overview.md</code></td><td>主工作階段</td><td>寫文案、對外聯絡前</td></tr>
+      <tr><td>名單、詢問、互動</td><td>正式站 PostgreSQL</td><td>匯入排程、網站表單、後台</td><td>AI（詢問接口）、Adam（後台）</td></tr>
+      <tr><td>對外聯絡紀錄</td><td><code>docs/outreach/contact-log.md</code></td><td>寄信的工作階段</td><td>每日檢查、跟進</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>五、目前卡住或還沒接起來的地方</h2>
+  <div class="note">這些是圖上標「缺口」的地方，也是下一步要決定的。</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>缺口</th><th>影響</th><th>解法</th></tr></thead>
+    <tbody>
+      <tr><td>詢問接口金鑰回 401</td><td>AI 讀不到網站詢問，1 個工作天回覆的承諾做不到</td><td>Adam 確認 Render 有 <code>INTAKE_API_TOKEN</code> 後重貼（3 分鐘）</td></tr>
+      <tr><td>寄件人是 adam_ou@</td><td>協進會的信寄不出</td><td>Gmail 預設寄件人改 adam@（2 分鐘）</td></tr>
+      <tr><td>合夥人進度在試算表</td><td>CRM 看不到地政線進度，飛輪量不到洽談數</td><td>每兩週 AI 請 Adam 轉一次試算表，AI 匯回 CRM（待討論）</td></tr>
+      <tr><td>粉專發文要 Adam 登入的帳號</td><td>社群暫時不能發</td><td>本機工作階段代排程，或設定 Meta App</td></tr>
+      <tr><td>Gmail 回信不會自動叫醒 AI</td><td>回信最晚隔天 09:23 才看到</td><td>先接受；量大再加即時通知</td></tr>
+      <tr><td>sealcompare、hule 的 PR 未合併</td><td>事務所交付包、金鑰移出版控還沒進 main</td><td>Adam 回一句同意合併</td></tr>
+    </tbody>
+  </table></div>
+</div>
