@@ -53,39 +53,34 @@ tr:last-child td{border-bottom:0}
   <h2>一、總覽：誰在做什麼</h2>
   <div class="diagram"><pre class="mermaid">
 flowchart LR
-  subgraph 人
-    A[Adam<br/>回答選擇題<br/>做待辦]
-    P[合夥人<br/>地政線銷售]
-  end
-  subgraph AI
-    M[主工作階段 主N<br/>選題・驗收・合併<br/>對外聯絡]
-    C[子工作階段<br/>一次只做一件事]
-    T[(每日 09:23<br/>飛輪檢查)]
-  end
-  subgraph 系統
-    G[GitHub<br/>分支・PR・main]
-    R[Render<br/>biz.aixmoment.com]
-    DB[(CRM 名單<br/>詢問・互動)]
-    GM[Gmail<br/>adam@]
-  end
-  X[市場<br/>協進會・詢問者・事務所]
-
-  A -- 決定・完成待辦 --> M
-  M -- 選擇題・待辦 --> A
-  T --> M
-  M -- 開工 --> C
-  C -- 回報 --> M
-  C -- 推分支 --> G
-  M -- PR 合併 --> G
-  G -- 自動部署 --> R
-  R --- DB
-  M -- 讀詢問 --> R
-  M -- 一對一信件 --> GM --> X
-  X -- 網站表單 --> R
-  X -- 回信 --> GM
-  M -- 名單 CSV・資料包 --> A -- 轉交 --> P
-  P -- 拜訪 --> X
-  </pre></div>
+  A["Adam<br/>回答選擇題、做待辦"]
+  P["合夥人<br/>地政線銷售"]
+  M["主工作階段<br/>選題、驗收、合併、對外聯絡"]
+  C["子工作階段<br/>一次只做一件事"]
+  T["每日 09:23<br/>飛輪檢查"]
+  G["GitHub<br/>分支、PR、main"]
+  R["Render<br/>biz.aixmoment.com"]
+  DB["CRM<br/>名單、詢問、互動"]
+  GM["Gmail<br/>adam@"]
+  X["市場<br/>協進會、詢問者、事務所"]
+  A -->|決定、完成待辦| M
+  M -->|選擇題、待辦| A
+  T -->|喚醒| M
+  M -->|開工| C
+  C -->|回報| M
+  C -->|推分支| G
+  M -->|合併 PR| G
+  G -->|自動部署| R
+  R --> DB
+  M -->|讀新詢問| R
+  M -->|一對一信件| GM
+  GM -->|寄出| X
+  X -->|網站表單| R
+  X -->|回信| GM
+  M -->|名單、資料包| A
+  A -->|轉交| P
+  P -->|拜訪| X
+</pre></div>
 
   <h2>二、飛輪：一圈怎麼轉</h2>
   <div class="diagram"><pre class="mermaid">
@@ -284,6 +279,37 @@ stateDiagram-v2
       <tr><td>粉專發文要 Adam 登入的帳號</td><td>社群暫時不能發</td><td>本機工作階段代排程，或設定 Meta App</td></tr>
       <tr><td>Gmail 回信不會自動叫醒 AI</td><td>回信最晚隔天 09:23 才看到</td><td>先接受；量大再加即時通知</td></tr>
       <tr><td>sealcompare、hule 的 PR 未合併</td><td>事務所交付包、金鑰移出版控還沒進 main</td><td>Adam 回一句同意合併</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>六、新專案（repo）怎麼接進這個流程</h2>
+  <p>新的產品或接案專案，照下面的生命週期和規則開，就能直接被飛輪管理。完整規則與 CLAUDE.md 範本在 <code>docs/flywheel/new-project.md</code>。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  I["想法或案子<br/>Adam 一句話"] --> Q{"五步驟<br/>值得做嗎"}
+  Q -->|不做| N["記在作品總覽<br/>標暫緩"]
+  Q -->|做| REG["登記<br/>作品總覽＋待辦"]
+  REG --> NEW["開 repo<br/>放入規則檔"]
+  NEW --> DEV["子工作階段開發<br/>分支、PR、驗證"]
+  DEV --> DEMO["可示範<br/>虛構資料示範站"]
+  DEMO --> LIVE["上線<br/>網址登記資源表"]
+  LIVE --> REV["每週審視輪到它"]
+  REV --> DEV
+  LIVE --> PAY["有收入"]
+  LIVE --> STOP["停用<br/>關站、封存 repo、資源表標停用"]
+  </pre></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>規則</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td>1. 先登記，再開 repo</td><td>在 <code>docs/portfolio-overview.md</code> 加一列：產品線、給誰用、能不能公開、怎麼賺錢。沒有登記的專案，飛輪不會管它。</td></tr>
+      <tr><td>2. repo 預設私有</td><td>公開要 Adam 選擇題同意。</td></tr>
+      <tr><td>3. 根目錄放 CLAUDE.md</td><td>照範本寫：這是什麼、驗證指令（型別、測試、建置）、部署位置、機密規則、要接回 bdinfo 的待辦與資源表。</td></tr>
+      <tr><td>4. 待辦與資源只有一份</td><td>所有 Adam 要做的事寫在 bdinfo 的 <code>docs/OWNER-TODO.md</code>；所有網址、金鑰名稱、費用寫在 bdinfo 的 <code>docs/flywheel/resources.md</code>。各 repo 不另開清單。</td></tr>
+      <tr><td>5. 開發只走子工作階段</td><td>由主工作階段開出（父子關係自動記錄），分支 <code>claude/&lt;主題&gt;</code>，完成寫 <code>docs/handoff/&lt;主題&gt;.md</code> 並回報。</td></tr>
+      <tr><td>6. 合併規則寫明</td><td>每個 repo 在 CLAUDE.md 寫「AI 可自行合併」或「合併前問 Adam」。預設是後者。</td></tr>
+      <tr><td>7. 機密</td><td><code>.env</code> 不進版控；金鑰只放部署主機或安全表單；示範資料一律虛構；不寫客戶、機關、競品、任職公司名稱。</td></tr>
+      <tr><td>8. 可被檢查</td><td>上線的服務要有一個健康檢查網址（例如 <code>/api/health</code> 回傳版本），登記在資源表，每日檢查會看。</td></tr>
+      <tr><td>9. 結束要明確</td><td>停用時關站、在資源表標停用、撤銷金鑰、封存 repo，並在作品總覽改狀態。</td></tr>
     </tbody>
   </table></div>
 </div>
