@@ -3,12 +3,13 @@
 
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter, CaseCard, CtaBand } from "@/components/site/site-chrome";
-import { COMPANY, CTA_URL, PAINS, SERVICES, FEATURED_CASES, PROCESS, FAQ } from "@/content/site";
+import { COMPANY, CTA_URL, PAINS, SERVICES, FEATURED_CASES, PROCESS, FAQ, SITE_URL } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "傳統產業系統升級與 AI 導入｜詔雲科技 aixmoment",
   description:
     "替製造、食品、物流、營建與代書事務所做流程系統化、AI 文件辨識與資料整合。可地端部署，先盤點再報價。",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "傳統產業系統升級與 AI 導入｜詔雲科技",
     description: "把 Excel、紙本、LINE 群組撐不下去的流程，變成一套好用的系統。",
@@ -21,7 +22,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: `${COMPANY.name} ${COMPANY.brand}`,
-  url: COMPANY.site,
+  url: SITE_URL,
   email: COMPANY.email,
   taxID: COMPANY.taxId,
   areaServed: "TW",
@@ -71,6 +72,7 @@ export default function Home() {
             </a>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-500">
+            <li>✓ 系統已導入政府機關使用</li>
             <li>✓ 公司登記統編 {COMPANY.taxId}</li>
             <li>✓ 資料可完全留在公司內網</li>
             <li>✓ 固定範圍報價，分段交付</li>

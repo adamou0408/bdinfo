@@ -10,6 +10,9 @@ export const COMPANY = {
   site: "https://aixmoment.com",
 };
 
+/** Public origin of this site (canonical URLs, sitemap). */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://biz.aixmoment.com";
+
 /** Single call-to-action target. Swap for a Cal.com link once B7 in OWNER-TODO is done. */
 export const CTA_URL =
   process.env.NEXT_PUBLIC_BOOKING_URL ||
@@ -34,7 +37,7 @@ export const SERVICES = [
   {
     title: "流程系統化",
     body: "把報價、訂單、出貨、採購、案件進度收進同一套系統，老闆用手機就能簽核和看報表。",
-    tags: ["ERP／CRM", "案件管理", "手機簽核"],
+    tags: ["ERP／CRM", "案件管理", "團購通路", "手機簽核"],
   },
   {
     title: "AI 文件與影像辨識",
@@ -60,6 +63,15 @@ export interface FeaturedCase {
 
 export const FEATURED_CASES: FeaturedCase[] = [
   {
+    title: "印鑑比對系統",
+    industry: "政府機關／用印核對",
+    challenge: "人工核對印鑑耗時又容易看走眼，客戶要求系統完全離線運作。",
+    approach:
+      "自動偵測印鑑位置並去除紙張背景，支援多印鑑與 PDF 全頁比對，產出差異熱圖，並內建離線授權機制。",
+    outcome: "已銷售導入政府機關，在內網離線運作；以 Docker 交付，有端到端自動化測試把關。",
+    tech: ["影像處理", "FastAPI", "離線授權"],
+  },
+  {
     title: "代書事務所案件管理系統",
     industry: "地政士／不動產",
     challenge: "買賣過戶要同時追流程進度、履保與代償金流、內部交辦，資料原本散落在各處。",
@@ -78,15 +90,6 @@ export const FEATURED_CASES: FeaturedCase[] = [
     tech: ["地端 VLM", "規則引擎", "Next.js"],
   },
   {
-    title: "印鑑比對系統",
-    industry: "用印核對",
-    challenge: "人工核對印鑑耗時又容易看走眼，客戶要求系統完全離線運作。",
-    approach:
-      "自動偵測印鑑位置並去除紙張背景，支援多印鑑與 PDF 全頁比對，產出差異熱圖，並內建離線授權機制。",
-    outcome: "以 Docker 交付，有端到端自動化測試把關。",
-    tech: ["影像處理", "FastAPI", "離線授權"],
-  },
-  {
     title: "中小企業四合一營運系統（示範站）",
     industry: "貿易／批發／製造",
     challenge: "報價、訂單、出貨、收款在 Excel、LINE、紙本之間來回轉。",
@@ -94,6 +97,16 @@ export const FEATURED_CASES: FeaturedCase[] = [
     outcome: "示範站可以直接操作（資料皆為虛構）。",
     link: { href: "https://tuan.aixmoment.com/erp", label: "開啟示範站" },
     tech: ["Next.js", "PostgreSQL", "LINE 整合"],
+  },
+  {
+    title: "產地與食品廠的網紅團購通路（示範站）",
+    industry: "食品／產地直送",
+    challenge: "網紅團購訂單量大，接單、出貨、開發票和分潤對帳都靠人工整理試算表。",
+    approach:
+      "團主負責推薦開團、拿分潤，不經手貨款；廠商仍是賣家，自己收款、出貨、開發票。消費者用 LINE 下單，系統自動計算分潤和對帳。",
+    outcome: "示範站可以直接操作（資料皆為虛構）。",
+    link: { href: "https://tuan.aixmoment.com", label: "開啟示範站" },
+    tech: ["Next.js", "LINE 登入", "綠界金流"],
   },
   {
     title: "開放資料房市觀測儀表板",

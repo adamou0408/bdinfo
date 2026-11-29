@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SessionProvider } from "@/components/session-provider";
+import { SITE_URL } from "@/content/site";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -18,6 +19,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "詔雲科技 aixmoment｜傳統產業系統升級與 AI 導入",
   description: "替製造、食品、物流、營建與代書事務所做流程系統化、AI 文件辨識與資料整合。",
 };

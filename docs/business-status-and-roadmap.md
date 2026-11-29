@@ -83,7 +83,8 @@ spec 標示 `done`，但實際檢查程式碼後，很多功能只有骨架，�
 | P2 | 政府決標資料源＋「近期得標」買方訊號標籤 | 名單品質提升 |
 | P2 | FB 粉專／IG／Threads 真實發布＋互動數據回收 | 對應成功指標 #2（需要 App Review，週期長，所以要提早申請） |
 | P3 | 補助時程提醒、報價單 PDF | 銷售切入點 |
-| P3 | 部署（Docker 已有）＋監控 | 上線 |
+| ⏳ P0.5 | 部署到 biz.aixmoment.com（Render Blueprint 已備妥、本機驗證過，等你確認 A2） | 上線才開始累積流量 |
+| P3 | aixmoment.com 主站加一個連結到 biz（在 aixmoment.github.io repo） | 讓主站流量導過來 |
 
 ## 🙋 需要你的事
 > 已經移到 **`docs/OWNER-TODO.md`**，之後以那份為準。以下是當時的原文：
