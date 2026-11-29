@@ -62,7 +62,8 @@ flowchart LR
   R["Render<br/>biz.aixmoment.com"]
   DB["CRM<br/>名單、詢問、互動"]
   GM["Gmail<br/>adam@"]
-  X["市場<br/>協進會、詢問者、事務所"]
+  X["市場<br/>協進會、詢問者、事務所、粉專讀者"]
+  FB["Aixmoment 粉專<br/>每週 3 篇"]
   A -->|決定、完成待辦| M
   M -->|選擇題、待辦| A
   T -->|喚醒| M
@@ -80,6 +81,9 @@ flowchart LR
   M -->|名單、資料包| A
   A -->|轉交| P
   P -->|拜訪| X
+  M -->|草稿、排程、回留言| FB
+  FB -->|貼文| X
+  X -->|留言、私訊| FB
 </pre></div>
 
   <h2>二、飛輪：一圈怎麼轉</h2>
@@ -236,6 +240,30 @@ stateDiagram-v2
     </div>
 
     <div class="card">
+      <h3>社群貼文（Aixmoment 粉專）</h3>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> 草稿: 每兩週 AI 寫 6 篇<br/>依 docs/outreach/social/plan.md
+  草稿 --> 檢查: 禁用詞、事實、單一行動<br/>結尾註明 AI 協助撰寫
+  檢查 --> 草稿: 不過
+  檢查 --> 已排程: Business Suite 或 Meta API
+  已排程 --> 已發布
+  已發布 --> 互動: 留言、私訊
+  互動 --> 已回覆: AI 每日回覆
+  互動 --> 詢問: 想合作的人
+  詢問 --> [*]: 進名單或網站詢問
+  已發布 --> 量測: 每週 3 個數字
+  量測 --> [*]: 回饋下一批主題
+      </pre></div>
+      <dl class="rows">
+        <dt>從哪來</dt><dd>只有內容計畫與作品總覽裡的事實，不捏造客戶與數字</dd>
+        <dt>規則</dt><dd>只經營自己的粉專，不進別人的社團；地政相關只講實務，不推產品</dd>
+        <dt>怎麼結束</dt><dd>連續 4 週沒有實質留言與詢問，就停下來用選擇題問 Adam 要不要換主題或平台</dd>
+      </dl>
+      <p><span class="pill gap">缺口</span>排程需要 Adam 已登入的 FB：要先開本機工作階段，或設定 Meta App</p>
+    </div>
+
+    <div class="card">
       <h3>產品審視</h3>
       <div class="diagram"><pre class="mermaid">
 stateDiagram-v2
@@ -264,6 +292,7 @@ stateDiagram-v2
       <tr><td>交接</td><td><code>docs/handoff/*.md</code></td><td>做完事的工作階段</td><td>接手的工作階段</td></tr>
       <tr><td>作品與能不能公開</td><td><code>docs/portfolio-overview.md</code></td><td>主工作階段</td><td>寫文案、對外聯絡前</td></tr>
       <tr><td>名單、詢問、互動</td><td>正式站 PostgreSQL</td><td>匯入排程、網站表單、後台</td><td>AI（詢問接口）、Adam（後台）</td></tr>
+      <tr><td>社群內容計畫與貼文</td><td><code>docs/outreach/social/plan.md</code></td><td>主工作階段</td><td>排程、每週量測</td></tr>
       <tr><td>對外聯絡紀錄</td><td><code>docs/outreach/contact-log.md</code></td><td>寄信的工作階段</td><td>每日檢查、跟進</td></tr>
     </tbody>
   </table></div>
