@@ -16,4 +16,4 @@
 | 主1-建7 | session_01W8bP5M9qgTkxygqPRAQXYf | 主1 | 建置：印鑑比對事務所交付最小配套（sealcompare repo） | aixmoment/sealcompare: claude/firm-delivery | 進行中（2026-11-29 開） |
 | 主1-建8 | session_01W8bP5LEFKLy9LPnuJJSLfm | 主1 | 建置：修 biz 審視找到的缺陷 | claude/festive-gauss-41mzig-biz-fixes | 完成 3e6e8fd9，主1 驗證（tsc、70 測試、build、看截圖）後合併上線、封存（2026-11-29） |
 | 主1-建9 | session_01W8bP5JhLBiGz9XLmDEm9pd | 主1 | 建置：網站詢問表單與 AI 回覆接口 | claude/festive-gauss-41mzig-inquiry | 完成 05deb57a，主1 驗證後合併上線、封存（2026-11-29） |
-| 主1-建10 | session_01W8bP5KsDHKQY3nUP4qxNc8 | 主1 | 建置：後台 Google 與 LINE 登入 | claude/festive-gauss-41mzig-oauth | 進行中（2026-11-29 開） |
+| 主1-建10 | session_01W8bP5KsDHKQY3nUP4qxNc8 | 主1 | 建置：後台 Google 與 LINE 登入 | claude/festive-gauss-41mzig-oauth | 完成 0721b890，主1 驗證後合併上線、封存（2026-11-29） |

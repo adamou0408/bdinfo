@@ -11,3 +11,4 @@ test.db
 /src/generated/prisma
 .next/
 out/
+*.tsbuildinfo

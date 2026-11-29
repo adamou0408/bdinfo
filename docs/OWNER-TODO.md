@@ -23,7 +23,7 @@
 - [ ] **A8 aixmoment.com 主站**：要不要加一個連到 biz 的連結？`src/posts/` 裡那 3 篇親子閱讀文章要不要下架？
 - [ ] **A9 團圓的定位**：要在 biz 網站上當成一項「產品」來推，還是只當案例？
 
-- [ ] **A10 一個私有 repo 的服務金鑰進了版控**：請到該服務網站撤銷、重新產生（細節 AI 已在對話中說明，這裡不寫出來）。完成後告訴 AI，AI 會把檔案移出版控。
+- [ ] **A10 一個私有 repo 的服務金鑰進了版控**：AI 已開 PR 把檔案移出版控（aixmoment/hule#2，未合併：要先確認 Cloudflare 建置不依賴那個檔案）。你只要撤銷舊金鑰、重新產生。請到該服務網站撤銷、重新產生（細節 AI 已在對話中說明，這裡不寫出來）。完成後告訴 AI，AI 會把檔案移出版控。
 - [x] **A11 有沒有付費客戶？**（2026-11-29 回覆）印鑑比對有一筆政府機關收入，是透過認識的地政士轉介，收入和朋友分；這位朋友**同時是合夥人和轉介人**。其他作品沒有。金額不對外公開。
 - [x] **A13 「專利申請中」**：可以寫（2026-11-29）。已加到 biz 網站的印鑑比對案例。
 
@@ -70,7 +70,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
   1. 開 https://developers.line.biz/console/ ，用你的 LINE 帳號登入 → **Create a new provider**，名稱 `詔雲科技`。
   2. 在這個 provider 下 **Create a new channel → LINE Login** → 地區 Taiwan、名稱 `詔雲科技`、說明「詔雲科技網站登入」、App types 勾 **Web app**、email 填 adam@aixmoment.com → 建立。
   3. **LINE Login** 分頁 → Callback URL 填 `https://biz.aixmoment.com/api/auth/callback/line` → 存檔。
-  4. **Basic settings** 分頁 → **OpenID Connect → Email address permission → Apply**（勾同意、上傳一張網站隱私頁截圖，AI 會先幫你準備好）。
+  4. **Basic settings** 分頁 → **OpenID Connect → Email address permission → Apply**（勾同意、上傳一張網站隱私頁截圖：用 `docs/design-review/oauth/privacy-login-section-390.png`，或部署後手機開 https://biz.aixmoment.com/privacy#login 截圖；說明見 `docs/handoff/oauth.md`）。
   5. 同一頁複製 **Channel ID** 和 **Channel secret**，到 Render `bizinfo` → Environment 新增 `LINE_LOGIN_CHANNEL_ID`、`LINE_LOGIN_CHANNEL_SECRET` → Save Changes。
   6. 頁面上方把 channel 狀態從 **Developing** 切成 **Published**。回 AI「LINE 好了」。
 
