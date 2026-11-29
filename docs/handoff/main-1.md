@@ -29,5 +29,5 @@ q-biz-price（biz 公開起價）、q-acq-first（第一個獲客活動，建議
 
 ## 交接後主2 要做
 1. ArtifactComments watch 重新訂閱三個頁面（handoff-protocol.md）。
-2. 每日排程 trig_01B4aNYXT7fKmmhwzz2ufXpJ 已由主1 改指向主2；確認一次。
+2. 每日排程改為 trig_01FybZ8TLokKuhf3xmLTYRed（指向主2，台北 09:23）；舊的 trig_01B4aNYXT7fKmmhwzz2ufXpJ 已停用。
 3. 在 sessions.md 登記自己；用 send_message 告訴 yuanxin 子工作階段新的父工作階段 id。

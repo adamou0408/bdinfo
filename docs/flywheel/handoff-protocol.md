@@ -34,4 +34,4 @@
 - 決策單 https://claude.ai/artifact/FpQxbPbSeGoLLoMKtQKQZE （Adam 按送出就叫醒主工作階段）
 - 全地圖 https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18
 - 運作模式 https://claude.ai/artifact/RQpddKvDPtMjM17BRkRmWS
-每日排程（trig_01B4aNYXT7fKmmhwzz2ufXpJ）也要改指向新的工作階段。
+每日排程（目前 trig_01FybZ8TLokKuhf3xmLTYRed）也要轉到新的工作階段：排程不能改指向，要新建一個指向新工作階段的排程，再停用舊的。
