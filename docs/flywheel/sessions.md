@@ -12,7 +12,7 @@
 | 主1-建5 | session_01W8bP5KzPPPBr95sD4CYsy5 | 主1 | 建置：給合夥人的地政線資料包 | claude/festive-gauss-41mzig-land-pack | 完成 0eec654d，主1 驗證（53 測試）後合併、封存（2026-11-29） |
 | 主1-審1 | session_01W8bP5LvwYQZ3HdhUBmQeur | 主1 | 審視：bdinfo 與 biz 網站 | claude/festive-gauss-41mzig-review-biz | 完成 9a6c3d9a，主1 驗收合併、封存（2026-11-29） |
 | 主1-審2 | session_01W8bP5LMhYVJRC69q7ppgva | 主1 | 審視：地政線四產品可賣程度 | claude/festive-gauss-41mzig-review-land | 完成 78ec288b，主1 驗收合併、封存（2026-11-29） |
-| 主1-建6 | session_01W8bP5GtSrm1Wgxbxy7pu3N | 主1 | 建置：印鑑比對示範影片（sealcompare repo） | aixmoment/sealcompare: claude/demo-video | 進行中（2026-11-29 開） |
+| 主1-建6 | session_01W8bP5GtSrm1Wgxbxy7pu3N | 主1 | 建置：印鑑比對示範影片（sealcompare repo） | aixmoment/sealcompare: claude/demo-video | 完成 fbc101a（影片 2:04、4.6MB），已交給 Adam，封存（2026-11-29） |
 | 主1-建7 | session_01W8bP5M9qgTkxygqPRAQXYf | 主1 | 建置：印鑑比對事務所交付最小配套（sealcompare repo） | aixmoment/sealcompare: claude/firm-delivery | 完成 17f1b32，開 PR aixmoment/sealcompare#1 待 Adam 同意合併，封存（2026-11-29） |
 | 主1-建8 | session_01W8bP5LEFKLy9LPnuJJSLfm | 主1 | 建置：修 biz 審視找到的缺陷 | claude/festive-gauss-41mzig-biz-fixes | 完成 3e6e8fd9，主1 驗證（tsc、70 測試、build、看截圖）後合併上線、封存（2026-11-29） |
 | 主1-建9 | session_01W8bP5JhLBiGz9XLmDEm9pd | 主1 | 建置：網站詢問表單與 AI 回覆接口 | claude/festive-gauss-41mzig-inquiry | 完成 05deb57a，主1 驗證後合併上線、封存（2026-11-29） |
