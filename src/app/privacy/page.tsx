@@ -47,6 +47,12 @@ export default function PrivacyPage() {
               最後一次往來（沒有往來過的，從取得日起算）滿 {LEAD_RETENTION_YEARS} 年，資料會在每日清除時刪除；您提出刪除申請後，也會在下一次每日清除時刪除。已成為客戶的資料依合約另行保存。
             </p>
           </section>
+          <section id="login" className="scroll-mt-24">
+            <h2 className="text-lg font-semibold text-ink-900">管理後台登入（Google／LINE）</h2>
+            <p className="mt-2">
+              本網站的管理後台只開放{COMPANY.name}授權的人員登入，可以用 Google 或 LINE 帳號登入。登入時我們向 Google 或 LINE 取得您的 email、名稱和帳號識別碼。email 僅用於確認登入者的身分，比對是否為授權人員；不會用於行銷、不會寄送廣告，也不會提供給第三方。未授權的 email 會被拒絕登入，我們不保存它。
+            </p>
+          </section>
           <section>
             <h2 className="text-lg font-semibold text-ink-900">網站流量分析</h2>
             {analyticsTools.length > 0 ? (

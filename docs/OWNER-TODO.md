@@ -70,7 +70,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
   1. 開 https://developers.line.biz/console/ ，用你的 LINE 帳號登入 → **Create a new provider**，名稱 `詔雲科技`。
   2. 在這個 provider 下 **Create a new channel → LINE Login** → 地區 Taiwan、名稱 `詔雲科技`、說明「詔雲科技網站登入」、App types 勾 **Web app**、email 填 adam@aixmoment.com → 建立。
   3. **LINE Login** 分頁 → Callback URL 填 `https://biz.aixmoment.com/api/auth/callback/line` → 存檔。
-  4. **Basic settings** 分頁 → **OpenID Connect → Email address permission → Apply**（勾同意、上傳一張網站隱私頁截圖，AI 會先幫你準備好）。
+  4. **Basic settings** 分頁 → **OpenID Connect → Email address permission → Apply**（勾同意、上傳一張網站隱私頁截圖：用 `docs/design-review/oauth/privacy-login-section-390.png`，或部署後手機開 https://biz.aixmoment.com/privacy#login 截圖；說明見 `docs/handoff/oauth.md`）。
   5. 同一頁複製 **Channel ID** 和 **Channel secret**，到 Render `bizinfo` → Environment 新增 `LINE_LOGIN_CHANNEL_ID`、`LINE_LOGIN_CHANNEL_SECRET` → Save Changes。
   6. 頁面上方把 channel 狀態從 **Developing** 切成 **Published**。回 AI「LINE 好了」。
 
