@@ -21,7 +21,7 @@
 
 | 段 | 項目 | 什麼時候 | 狀態 |
 |---|---|---|---|
-| 1 | Render 部署（🔒 後台密碼）。⚠️ **要先在 Render 綁信用卡**：starter＋basic-256mb 是付費方案（2026-11-29 走到綁卡畫面，先暫緩） | **現在** | ☐ |
+| 1 | Render 部署（🔒 後台密碼）。實際網址 `bizinfo-j3z8.onrender.com`（`bizinfo.onrender.com` 已被別人用走） | **現在** | ☑ 2026-11-29 |
 | 2 | Cloudflare DNS：biz → bizinfo.onrender.com | **現在** | ☐ |
 | 3 | 第一次登入、刪初始密碼、備份 ENCRYPTION_KEY | **現在** | ☐ |
 | 4 | Anthropic API Key 🔒（記得設每月花費上限） | 這週 | ☐ |
