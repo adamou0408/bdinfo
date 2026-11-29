@@ -51,73 +51,131 @@ export const SERVICES = [
   },
 ];
 
-export interface FeaturedCase {
+/** 現況只用三種說法，對應 docs/portfolio-overview.md 的成熟度。 */
+export type WorkStatus = "已上線" | "可示範" | "原型";
+
+export interface Work {
   title: string;
-  industry: string;
-  challenge: string;
-  approach: string;
-  outcome: string;
+  /** 一句話：這個作品做什麼。 */
+  what: string;
+  status: WorkStatus;
+  /** 現況補充，只寫事實；沒有就不寫。 */
+  note?: string;
   link?: { href: string; label: string };
-  tech: string[];
+  tech?: string[];
 }
 
-export const FEATURED_CASES: FeaturedCase[] = [
+export interface ProductLine {
+  id: string;
+  title: string;
+  /** 這條線服務誰。 */
+  audience: string;
+  works: Work[];
+}
+
+// 順序即呈現順序：地政／代書線有實際收入，排第一（Adam 2026-11-29 決定）。
+// 只放 docs/portfolio-overview.md 總覽表裡的作品；自用投資研究、股票訊號、
+// 內部簽核平台、text2data 與正職相關專案不放。
+export const PRODUCT_LINES: ProductLine[] = [
   {
-    title: "印鑑比對系統",
-    industry: "政府機關／用印核對",
-    challenge: "人工核對印鑑耗時又容易看走眼，客戶要求系統完全離線運作。",
-    approach:
-      "自動偵測印鑑位置並去除紙張背景，支援多印鑑與 PDF 全頁比對，產出差異熱圖，並內建離線授權機制。",
-    outcome: "已銷售導入政府機關，在內網離線運作；以 Docker 交付，有端到端自動化測試把關。",
-    tech: ["影像處理", "FastAPI", "離線授權"],
+    id: "land",
+    title: "地政／代書",
+    audience: "地政士事務所、地政相關機關",
+    works: [
+      {
+        title: "印鑑比對系統",
+        what: "PDF 每一頁的印章自動和印鑑圖比對，標出位置並產出差異熱圖，支援多印鑑。",
+        status: "已上線",
+        note: "已銷售導入政府機關，在內網離線運作，以年度離線授權交付。核心比對方法專利申請中。",
+        tech: ["影像處理", "離線授權", "Docker"],
+      },
+      {
+        title: "代書事務所案件管理",
+        what: "以案件為中心管理買賣過戶進度、履保與代償金流、內部交辦；客戶可以唯讀查詢進度。",
+        status: "可示範",
+        note: "核心模組已在測試區和正式區驗證，支援 Docker 部署。",
+        tech: ["NestJS", "PostgreSQL", "Next.js"],
+      },
+      {
+        title: "登記文件 AI 辨識與勾稽",
+        what: "掃描文件自動分類、抽欄位，再用規則做跨文件一致性與稅額算術檢查。",
+        status: "可示範",
+        note: "全程可在內網離線執行，附驗證樣本集，可以重複測試。",
+        tech: ["地端 VLM", "規則引擎"],
+      },
+      {
+        title: "繼承系統表",
+        what: "輸入親屬關係，自動算出繼承順位和應繼分。",
+        status: "原型",
+      },
+    ],
   },
   {
-    title: "代書事務所案件管理系統",
-    industry: "地政士／不動產",
-    challenge: "買賣過戶要同時追流程進度、履保與代償金流、內部交辦，資料原本散落在各處。",
-    approach:
-      "以「案件」為中心設計資料結構與權限，客戶可以唯讀查詢進度；依實際使用情境寫成自動化情境測試，其中包含防詐的安全檢查。",
-    outcome: "核心模組已完成，並在測試區和正式區驗證通過；支援 Docker 一鍵部署。",
-    tech: ["NestJS", "PostgreSQL", "Next.js"],
+    id: "web-data",
+    title: "傳產網站與數據",
+    audience: "需要官網、招商頁或數據儀表板的傳統產業",
+    works: [
+      {
+        title: "停車場招商網站",
+        what: "傳統產業官網範本，示範一個傳產品牌對外該有的門面。",
+        status: "已上線",
+        note: "示範站使用虛構品牌。",
+        link: { href: "https://parking.aixmoment.com", label: "開啟示範站" },
+      },
+      {
+        title: "開放資料房市觀測站",
+        what: "整理實價登錄等政府開放資料，算出各鄉鎮市區的房市指標，自動標出市場訊號。",
+        status: "已上線",
+        link: { href: "https://estate.aixmoment.com", label: "開啟儀表板" },
+        tech: ["Astro", "開放資料", "Cloudflare"],
+      },
+    ],
   },
   {
-    title: "不動產登記文件 AI 辨識與勾稽",
-    industry: "地政／文件審查",
-    challenge: "一疊掃描文件要人工分類、抄寫，再逐筆核對數字，而且資料不能上雲。",
-    approach:
-      "用地端視覺語言模型抽取欄位，再交給確定性的規則引擎，做跨文件一致性與稅額算術檢查，連少讀一位數的錯誤都能攔下來。",
-    outcome: "全程可在內網離線執行，附驗證樣本集，可以重複測試。",
-    tech: ["地端 VLM", "規則引擎", "Next.js"],
+    id: "smb",
+    title: "中小企業產品",
+    audience: "貿易、批發、食品、製造等中小企業",
+    works: [
+      {
+        title: "團購通路平台",
+        what: "團主開團推薦、廠商自己收款出貨開發票，消費者用 LINE 下單，系統計算分潤和對帳。",
+        status: "可示範",
+        note: "示範站資料皆為虛構。",
+        link: { href: "https://tuan.aixmoment.com", label: "開啟示範站" },
+        tech: ["Next.js", "LINE 登入", "綠界金流"],
+      },
+      {
+        title: "中小企業營運系統",
+        what: "ERP、CRM 與手機簽核放在同一套系統，內建負責人、業務、倉管、會計四種角色。",
+        status: "可示範",
+        note: "示範站資料皆為虛構。",
+        link: { href: "https://tuan.aixmoment.com/erp", label: "開啟示範站" },
+        tech: ["Next.js", "PostgreSQL", "LINE 整合"],
+      },
+    ],
   },
   {
-    title: "中小企業四合一營運系統（示範站）",
-    industry: "貿易／批發／製造",
-    challenge: "報價、訂單、出貨、收款在 Excel、LINE、紙本之間來回轉。",
-    approach: "ERP、CRM、供應鏈與內部簽核放在同一套系統，內建負責人、業務、倉管、會計四種角色。",
-    outcome: "示範站可以直接操作（資料皆為虛構）。",
-    link: { href: "https://tuan.aixmoment.com/erp", label: "開啟示範站" },
-    tech: ["Next.js", "PostgreSQL", "LINE 整合"],
-  },
-  {
-    title: "產地與食品廠的網紅團購通路（示範站）",
-    industry: "食品／產地直送",
-    challenge: "網紅團購訂單量大，接單、出貨、開發票和分潤對帳都靠人工整理試算表。",
-    approach:
-      "團主負責推薦開團、拿分潤，不經手貨款；廠商仍是賣家，自己收款、出貨、開發票。消費者用 LINE 下單，系統自動計算分潤和對帳。",
-    outcome: "示範站可以直接操作（資料皆為虛構）。",
-    link: { href: "https://tuan.aixmoment.com", label: "開啟示範站" },
-    tech: ["Next.js", "LINE 登入", "綠界金流"],
-  },
-  {
-    title: "開放資料房市觀測儀表板",
-    industry: "不動產",
-    challenge: "實價登錄等政府開放資料量大又零散，很難直接拿來判斷。",
-    approach: "整理 22 個縣市、360 多個鄉鎮市區的資料，自動標出五種市場訊號。",
-    outcome: "已公開上線，可以直接瀏覽。",
-    link: { href: "https://estate.aixmoment.com", label: "開啟儀表板" },
-    tech: ["Astro", "開放資料", "Cloudflare"],
+    id: "ai",
+    title: "AI 應用",
+    audience: "想先試小規模 AI 應用的團隊",
+    works: [
+      {
+        title: "心靈健身房",
+        what: "跟 AI 先練一次難開口的職場對話，再去和真人談。",
+        status: "已上線",
+        note: "試點中，採邀請制。",
+        link: { href: "https://emo.aixmoment.com", label: "開啟網站" },
+      },
+      {
+        title: "收納 App",
+        what: "拍照建立物品清單，AI 依物品給收納建議。",
+        status: "原型",
+      },
+    ],
   },
 ];
+
+export const ALL_WORKS: Work[] = PRODUCT_LINES.flatMap((l) => l.works);
 
 export const PROCESS = [
   { step: "01", title: "30 分鐘流程盤點", body: "視訊聊聊現在怎麼做、卡在哪裡。不適合做系統的，我們會直接說。" },

@@ -28,7 +28,7 @@
 截圖：`after-home.png`、`after-home-mobile.png`、`after-portfolio.png`
 
 ### 刻意排除、不公開的內容（機密）
-- data-nexus 整個 repo，以及 mrpps 中寫到群聯的部分：客戶內部專案。
+- data-nexus 整個 repo，以及 mrpps 中涉及任職公司的部分：不公開。
 - sealcompare 的專利交底書。
 - vlm 的標案需求書和測試照片。
 - pplrelation 的戶籍謄本樣本。

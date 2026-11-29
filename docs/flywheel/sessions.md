@@ -1,0 +1,12 @@
+# 工作階段登記表
+
+| 代號 | 工作階段 ID | 父工作階段 | 角色 | 分支 | 狀態 |
+|---|---|---|---|---|---|
+| 主0 | session_01W8bP5JkTCd9t4KKKnVir54 | — | 原始工作階段：商業模式調研、上線準備 | claude/keen-goldberg-r2uuvp | 已交接，停止接新工作（2026-11-29） |
+| 主1 | session_01W8bP5H3jTk4rD9A9KWFyuU | 主0（交接） | 主工作階段：盤點全部 repo、建立飛輪 | claude/festive-gauss-41mzig | 進行中 |
+| 主1-建1 | session_01W8bP5Kn7hiit1ee8XgaYea | 主1 | 建置：地政士事務所名單來源 | claude/festive-gauss-41mzig-land-leads | 完成 9a80a5c1，主1 獨立驗證（tsc、42 測試）後合併、封存（2026-11-29） |
+| 主1-建2 | session_01W8bP5JUnsmE1NGgS8WS2PZ | 主1 | 建置：作品頁依產品線分組 | claude/festive-gauss-41mzig-portfolio-lines | 完成 899189fc，主1 已驗收合併、封存（2026-11-29） |
+| 主1-研1 | session_01W8bP5LaYD1SggfJawZGp3G | 主1 | 研究：emo 與 book 的推廣路徑 | claude/festive-gauss-41mzig-emo-book | 完成 4b1a0658，主1 驗收合併、封存（2026-11-29） |
+| 主1-建3 | session_01W8bP5HhvP1JmBdNGVrQBP3 | 主1 | 建置：漫畫書投稿包與國藝會草稿 | claude/festive-gauss-41mzig-book-submit | 完成 13b276fa，主1 驗收合併、封存（2026-11-29） |
+| 主1-建4 | session_01W8bP5Hq9xAZ8WuHSupuGnP | 主1 | 建置：emo 講師合作包 | claude/festive-gauss-41mzig-emo-partner | 完成 3c699fbf，主1 驗收合併、封存（2026-11-29） |
+| 主1-建5 | session_01W8bP5KzPPPBr95sD4CYsy5 | 主1 | 建置：給合夥人的地政線資料包 | claude/festive-gauss-41mzig-land-pack | 完成 0eec654d，主1 驗證（53 測試）後合併、封存（2026-11-29） |

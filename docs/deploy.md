@@ -31,7 +31,7 @@
      - `ADMIN_INITIAL_PASSWORD`：後台登入密碼，至少 12 個字元。
      - `ANTHROPIC_API_KEY`：AI 寫貼文用，可以之後再填。
      - `NEXT_PUBLIC_BOOKING_URL`：預約連結，可以先留空，按鈕會先開 email。
-3. Cloudflare → aixmoment.com → DNS → 新增 CNAME：`biz` → `bizinfo.onrender.com`，設成 **DNS only（灰色雲朵）**，做法和 tuan 一樣。
+3. Cloudflare → aixmoment.com → DNS → 新增 CNAME：`biz` → `bizinfo-j3z8.onrender.com`，設成 **DNS only（灰色雲朵）**，做法和 tuan 一樣。
 4. 部署完成後：
    - 用 adam@aixmoment.com 加上剛才設定的密碼登入 `/login`。
    - 回 Render 刪掉 `ADMIN_INITIAL_PASSWORD`。
