@@ -51,10 +51,22 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:.8rem}
 .chip b{font-weight:500}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.ln{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--off);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ln.k-ok{border-left-color:var(--ok)} .ln.k-run{border-left-color:var(--run)} .ln.k-wait{border-left-color:var(--wait)}
+.ln-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ln-h b{font-size:.9rem}
+.ln .w{color:var(--muted);font-size:.76rem;margin:0}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:2px 0}
+.steps i{height:6px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+.steps-l{display:grid;grid-template-columns:repeat(6,1fr);font-size:.62rem;color:var(--muted);text-align:center;margin-top:-2px}
+.ln dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:.8rem}
+.ln dt{color:var(--muted)} .ln dd{margin:0;min-width:0}
 </style>
 
 <div class="wrap">
-  <div class="top"><h1>詔雲全地圖</h1><span class="meta">更新 2026-11-29 15:55（台北）· AI 每日 09:23 更新 · 指標定義 docs/flywheel/metrics.md</span></div>
+  <div class="top"><h1>詔雲全地圖</h1><span class="meta">更新 2026-11-29 17:20（台北）· AI 每日 09:23 更新 · 指標定義 docs/flywheel/metrics.md</span></div>
   <p class="purpose">目的：讓作品帶來付費客戶，你每週只花幾分鐘。主軸「把專業做成產品」的工作室，團圓是累積核心，AI 全力做自有流量。量不到的寫「待量測」和卡在哪，不估數字。</p>
 
   <div class="north">
@@ -66,7 +78,20 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
     <div class="n"><b>約 10 分</b><span>你本週花的時間｜護欄 &lt; 60 分</span></div>
   </div>
 
-  <div class="grid2" style="margin-top:10px">
+  <h2>每條產品線走到哪 <small>進度條：構想 → 原型 → 可示範 → 上線 → 有詢問 → 有收入</small></h2>
+  <div class="lines">
+    <div class="ln k-run"><div class="ln-h"><b>團圓（累積核心）</b><span class="s s-run">建置中</span></div><p class="w">網紅團購主平台；圓心 ERP 同一套程式</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>開團頁可分享 → 不休眠主機＋資料庫 → 累積資料 → 團主／廠商說明頁</dd><dt>卡在</dt><dd>LINE 官方帳號（第 2 批）；廠商綠界特店</dd><dt>下一步</dt><dd>第一個真實開團</dd></dl></div>
+    <div class="ln k-run"><div class="ln-h"><b>自有流量（主力）</b><span class="s s-run">建置中</span></div><p class="w">biz 文章區、官網、粉專、示範站導流</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>每週 1 篇文章；官網 3 篇團購文已上線</dd><dt>卡在</dt><dd>讀流量的金鑰（第 1 批）；粉專要 Meta App（第 2 批）</dd><dt>下一步</dt><dd>週訪客有數字、每週 3 篇貼文</dd></dl></div>
+    <div class="ln k-ok"><div class="ln-h"><b>接案網站 biz</b><span class="s s-ok">上線</span></div><p class="w">biz.aixmoment.com＋名單＋CRM</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>等詢問進來就代回覆</dd><dt>卡在</dt><dd>Gmail 寄件人改 adam@（第 1 批）</dd><dt>下一步</dt><dd>第一則詢問在 1 個工作天內回覆</dd></dl></div>
+    <div class="ln k-ok"><div class="ln-h"><b>地政／代書</b><span class="s s-ok">有收入</span></div><p class="w">印鑑比對（主力）、圖轉文、詔代書、繼承表（暫停）</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>—（合夥人主導）</dd><dt>卡在</dt><dd>資料包轉合夥人（L1）；交付包等 Windows 實裝（F2）</dd><dt>下一步</dt><dd>第一家事務所 14 天試用</dd></dl></div>
+    <div class="ln k-wait"><div class="ln-h"><b>傳產與協會</b><span class="s s-wait">信已寫好</span></div><p class="w">工業區協進會、輔導團</p><div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>第一批 3 封信</dd><dt>卡在</dt><dd>Gmail 寄件人（第 1 批）</dd><dt>下一步</dt><dd>協會回覆或給說明會時段</dd></dl></div>
+    <div class="ln k-ok"><div class="ln-h"><b>AI 應用</b><span class="s s-ok">上線試點</span></div><p class="w">心靈健身房 emo（試點）</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>—（只回應訊號）</dd><dt>卡在</dt><dd>講師名單（E1）</dd><dt>下一步</dt><dd>第一個講師班</dd></dl></div>
+    <div class="ln k-wait"><div class="ln-h"><b>內容</b><span class="s s-wait">投稿包好了</span></div><p class="w">兒童系統設計漫畫書</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>—</dd><dt>卡在</dt><dd>你寄出 3 家出版社（E2）</dd><dt>下一步</dt><dd>出版社回音（約 1 個月）</dd></dl></div>
+    <div class="ln k-off"><div class="ln-h"><b>其他作品</b><span class="s s-off">作品集</span></div><p class="w">parking、estate、hule、airticket、門診地圖、收納 App</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>導流連結回 biz（已上線）</dd><dt>卡在</dt><dd>hule 權杖與合併（第 1 批）</dd><dt>下一步</dt><dd>有訊號才動</dd></dl></div>
+  </div>
+
+  <h2>兩條漏斗 <small>流量 → 轉換 → 回頭</small></h2>
+  <div class="grid2">
     <div class="card"><h3>漏斗一：自有流量 → 成交</h3><div class="tw"><table>
       <thead><tr><th>階段</th><th>指標</th><th>現在</th><th>目標</th><th>狀態／卡點</th></tr></thead>
       <tbody>
