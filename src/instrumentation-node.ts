@@ -7,7 +7,7 @@ import { InsightAnalyzerService } from "@/services/insight-analyzer";
 
 if (process.env.ENABLE_SCHEDULER === "true") {
   scheduler.scheduleDailyLeadUpdate(async () => {
-    const r = await ingestLeads();
+    const r = await ingestLeads(undefined, undefined, undefined, "scheduler");
     console.log(`[Scheduler] Leads fetched=${r.fetched} created=${r.created} skipped=${r.skipped}`);
   });
   scheduler.scheduleDataExpiry();

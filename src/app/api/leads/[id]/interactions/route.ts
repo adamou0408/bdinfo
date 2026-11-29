@@ -6,6 +6,7 @@ import prisma from "@/lib/prisma";
 import { interactionCreateSchema } from "@/lib/validations";
 import { requireAuth, getUserId } from "@/lib/auth-guard";
 import { logAudit } from "@/lib/audit";
+import { leadExpiryDate } from "@/lib/lead-rules";
 
 export async function POST(
   request: NextRequest,
@@ -27,8 +28,7 @@ export async function POST(
 
     const userId = getUserId(session!);
     const now = new Date();
-    const expiresAt = new Date(now);
-    expiresAt.setMonth(expiresAt.getMonth() + 12);
+    const expiresAt = leadExpiryDate(now);
 
     // Create the interaction and update the lead in a transaction
     const [interaction] = await prisma.$transaction([

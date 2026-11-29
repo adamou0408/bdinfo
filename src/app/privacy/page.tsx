@@ -3,6 +3,8 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/site/site-chrome";
 import { COMPANY } from "@/content/site";
+import { LEAD_RETENTION_YEARS } from "@/lib/lead-rules";
+import { ANALYTICS_TOOLS } from "@/components/site/analytics";
 
 export const metadata: Metadata = {
   title: "隱私權與個資查詢｜詔雲科技 aixmoment",
@@ -13,6 +15,8 @@ const mail = (subject: string) =>
   `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}`;
 
 export default function PrivacyPage() {
+  // 和 <Analytics /> 用同一個判斷：有設定 ID 的工具才會載入，也才寫進這一頁。
+  const analyticsTools = ANALYTICS_TOOLS;
   return (
     <div className="min-h-screen bg-white text-ink-900">
       <SiteHeader />
@@ -20,22 +24,40 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-bold tracking-tight">隱私權與個資查詢</h1>
         <div className="mt-8 space-y-8 leading-relaxed text-ink-700">
           <section>
-            <h2 className="text-lg font-semibold text-ink-900">我們蒐集什麼</h2>
+            <h2 className="text-lg font-semibold text-ink-900">我們蒐集什麼、從哪裡來</h2>
             <p className="mt-2">
-              {COMPANY.name}（統一編號 {COMPANY.taxId}）會從經濟部商工登記公示資料等公開來源，蒐集企業名稱、登記地址、資本額與設立日期，用來了解哪些企業可能需要系統升級服務。我們不會從公開資料中保存負責人姓名。若您主動與我們聯絡，我們也會保存您提供的聯絡方式和往來紀錄。
+              {COMPANY.name}（統一編號 {COMPANY.taxId}）從下列政府公開資料蒐集企業與事務所的基本資料，用來了解哪些企業可能需要系統升級服務：
             </p>
+            <ul className="mt-2 list-disc space-y-2 pl-5">
+              <li>
+                經濟部商工登記公示資料：公司名稱、登記地址、資本額、設立日期。我們不保存負責人姓名。
+              </li>
+              <li>
+                內政部地政司「地政士開業資料」（政府資料開放平臺資料集 25111，依政府資料開放授權條款第 1 版利用）：事務所名稱、事務所地址、傳真、所屬公會。事務所名稱含有地政士姓名時，也包含該姓名；我們不保存執照字號、身分證字號或住家地址。
+              </li>
+            </ul>
+            <p className="mt-2">若您主動與我們聯絡，我們也會保存您提供的聯絡方式和往來紀錄。</p>
           </section>
           <section>
             <h2 className="text-lg font-semibold text-ink-900">怎麼使用、保存多久</h2>
             <p className="mt-2">
-              資料只用於業務聯繫與服務提供，不會出售或提供給第三方。聯絡資訊會加密保存；超過 12 個月沒有往來的資料會定期清除。
+              資料只用於業務聯繫與服務提供，由{COMPANY.name}與銷售合作夥伴在臺灣境內使用，不會出售或提供給其他第三方。聯絡資訊會加密保存。
+            </p>
+            <p className="mt-2">
+              最後一次往來（沒有往來過的，從取得日起算）滿 {LEAD_RETENTION_YEARS} 年，資料會在每日清除時刪除；您提出刪除申請後，也會在下一次每日清除時刪除。已成為客戶的資料依合約另行保存。
             </p>
           </section>
           <section>
             <h2 className="text-lg font-semibold text-ink-900">網站流量分析</h2>
-            <p className="mt-2">
-              本網站使用 Google Analytics 與 Microsoft Clarity 統計瀏覽情形（例如造訪頁面、停留時間、點擊位置），用來改善網站內容。這些工具使用 Cookie，不會用來識別您的個人身分；您可以在瀏覽器設定中封鎖 Cookie。
-            </p>
+            {analyticsTools.length > 0 ? (
+              <p className="mt-2">
+                本網站使用 {analyticsTools.join(" 與 ")} 統計瀏覽情形（例如造訪頁面、停留時間、點擊位置），用來改善網站內容。這些工具使用 Cookie，不會用來識別您的個人身分；您可以在瀏覽器設定中封鎖 Cookie。
+              </p>
+            ) : (
+              <p className="mt-2">
+                本網站目前沒有使用任何流量分析工具或追蹤 Cookie。之後如果啟用，會先更新這一段，寫明使用的工具與用途。
+              </p>
+            )}
           </section>
           <section>
             <h2 className="text-lg font-semibold text-ink-900">您的權利</h2>

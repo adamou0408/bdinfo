@@ -22,12 +22,16 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const query = leadQuerySchema.parse(Object.fromEntries(searchParams));
 
-    const { page, limit, industry, pipeline_stage, search, sort_by } = query;
+    const { page, limit, industry, city, pipeline_stage, search, sort_by } = query;
 
     // Build Prisma where clause
     const where: Record<string, unknown> = {};
     if (industry) {
       where.industry = industry;
+    }
+    if (city) {
+      // 縣市存在 tags（"city:臺中市"），見 land-agent-source.ts 與 lead-scraper.ts mapGcisRecord。
+      where.tags = { has: `city:${city}` };
     }
     if (pipeline_stage) {
       where.pipelineStage = pipeline_stage;
