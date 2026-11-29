@@ -2,8 +2,8 @@
 // The internal tool lives under /dashboard.
 
 import type { Metadata } from "next";
-import { SiteHeader, SiteFooter, CaseCard, CtaBand } from "@/components/site/site-chrome";
-import { COMPANY, CTA_URL, PAINS, SERVICES, FEATURED_CASES, PROCESS, FAQ, SITE_URL } from "@/content/site";
+import { SiteHeader, SiteFooter, StatusBadge, CtaBand } from "@/components/site/site-chrome";
+import { COMPANY, CTA_URL, PAINS, SERVICES, PRODUCT_LINES, PROCESS, FAQ, SITE_URL } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "傳統產業系統升級與 AI 導入｜詔雲科技 aixmoment",
@@ -113,18 +113,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Cases */}
+      {/* Works, grouped by product line */}
       <section id="cases" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">實際作品</h2>
-            <p className="mt-2 text-ink-500">只寫做過的事和目前的狀態，不放灌水的數字。</p>
+            <p className="mt-2 text-ink-500">依產品線整理，只寫做過的事和目前的狀態。</p>
           </div>
           <a href="/portfolio" className="text-sm font-medium text-brand-700 hover:underline">看全部作品 →</a>
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {FEATURED_CASES.slice(0, 3).map((c) => (
-            <CaseCard key={c.title} c={c} />
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {PRODUCT_LINES.map((line) => (
+            <div key={line.id} className="rounded-xl border border-slate-200 p-6">
+              <h3 className="text-lg font-semibold text-brand-700">{line.title}</h3>
+              <p className="mt-1 text-sm text-ink-500">{line.audience}</p>
+              <ul className="mt-4 divide-y divide-slate-100">
+                {line.works.map((w) => (
+                  <li key={w.title} className="flex items-start justify-between gap-3 py-3">
+                    <div>
+                      <p className="font-medium text-ink-900">{w.title}</p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-ink-700">{w.what}</p>
+                    </div>
+                    <StatusBadge status={w.status} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </section>
