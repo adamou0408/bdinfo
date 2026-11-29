@@ -9,4 +9,4 @@
 | 主1-研1 | session_01W8bP5LaYD1SggfJawZGp3G | 主1 | 研究：emo 與 book 的推廣路徑 | claude/festive-gauss-41mzig-emo-book | 完成 4b1a0658，主1 驗收合併、封存（2026-11-29） |
 | 主1-建3 | session_01W8bP5HhvP1JmBdNGVrQBP3 | 主1 | 建置：漫畫書投稿包與國藝會草稿 | claude/festive-gauss-41mzig-book-submit | 完成 13b276fa，主1 驗收合併、封存（2026-11-29） |
 | 主1-建4 | session_01W8bP5Hq9xAZ8WuHSupuGnP | 主1 | 建置：emo 講師合作包 | claude/festive-gauss-41mzig-emo-partner | 完成 3c699fbf，主1 驗收合併、封存（2026-11-29） |
-| 主1-建5 | session_01W8bP5KzPPPBr95sD4CYsy5 | 主1 | 建置：給合夥人的地政線資料包 | claude/festive-gauss-41mzig-land-pack | 進行中（2026-11-29 開） |
+| 主1-建5 | session_01W8bP5KzPPPBr95sD4CYsy5 | 主1 | 建置：給合夥人的地政線資料包 | claude/festive-gauss-41mzig-land-pack | 完成 0eec654d，主1 驗證（53 測試）後合併、封存（2026-11-29） |
