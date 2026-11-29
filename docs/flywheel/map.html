@@ -1,0 +1,131 @@
+<title>詔雲全地圖</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 頂部一句現況＋三個數字；下面三塊：你的批次待辦、全地圖（產品線×狀態）、待討論的取捨。手機一欄 */
+:root{
+  --bg:#f5f6f8; --surface:#fff; --fg:#16202b; --muted:#5d6876; --line:#dce1e7;
+  --accent:#00488d; --accent-soft:#e4eef9;
+  --ok:#1f6b3a; --ok-soft:#e3f3e8; --wait:#8a5a00; --wait-soft:#fcf0d8; --block:#a1261f; --block-soft:#fbe5e3;
+  --font-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --surface:#171e27; --fg:#e7ecf2; --muted:#9ba7b5; --line:#2b3542;
+  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --wait:#f1b75e; --wait-soft:#3a2b13; --block:#ff8f86; --block-soft:#3b1c1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#171e27; --fg:#e7ecf2; --muted:#9ba7b5; --line:#2b3542;
+  --accent:#72b4ff; --accent-soft:#1b2c41; --ok:#7fd8a0; --ok-soft:#163222; --wait:#f1b75e; --wait-soft:#3a2b13; --block:#ff8f86; --block-soft:#3b1c1a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.7rem;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:2.2rem 0 .3rem;text-wrap:balance}
+h3{font-size:1rem;margin:0 0 .4rem}
+p{margin:.3rem 0;max-width:70ch}
+.muted{color:var(--muted)}
+.meta{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1rem 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.85rem}
+.batches{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.batch{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.batch header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:.4rem}
+.batch .time{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.batch ul{margin:0;padding-left:1.1em}
+.batch li{margin:.35rem 0}
+.batch li small{display:block;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-wait{background:var(--wait-soft);color:var(--wait)}
+.t-block{background:var(--block-soft);color:var(--block)}
+.t-run{background:var(--accent-soft);color:var(--accent)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:760px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.line{font-weight:700;white-space:nowrap}
+.tradeoffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tr .rec{color:var(--accent);font-weight:500}
+code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+</style>
+
+<div class="wrap">
+  <div class="meta">更新 2026-11-29 14:50（台北）· AI 每日 09:23 檢查後更新</div>
+  <h1>詔雲全地圖</h1>
+  <p class="muted">一頁看完：你什麼時候坐下來處理哪一批、每條產品線走到哪、有哪些取捨要一起討論。細節在 bdinfo 的 <code>docs/OWNER-TODO.md</code>。</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>1</b><span>有收入的產品（印鑑比對）</span></div>
+    <div class="kpi"><b>7,102</b><span>六都地政士事務所名單</span></div>
+    <div class="kpi"><b>0</b><span>網站詢問（表單今天剛上線）</span></div>
+    <div class="kpi"><b>17</b><span>已接上飛輪的 repo</span></div>
+  </div>
+
+  <h2>你的待辦：分四批，一次處理一批</h2>
+  <p class="muted">按解鎖的東西排序。每批做完回 AI 一句「第 X 批好了」，AI 會逐項驗證並接手後續。</p>
+  <div class="batches">
+    <section class="batch">
+      <header><h3>第 1 批：設定開關</h3><span class="time">約 15 分鐘・手機或電腦</span></header>
+      <ul>
+        <li>Gmail 預設寄件人改 adam@ <span class="tag t-block">卡住協進會的信</span><small>mail.google.com 設定 → 帳戶 → 以這個地址寄送郵件 → 設為預設值</small></li>
+        <li>重貼 INTAKE_API_TOKEN <span class="tag t-block">卡住 AI 回網站詢問</span><small>Render → bizinfo → Environment；沒有就 Blueprint → Manual Sync；回 AI 後重開表單</small></li>
+        <li>bdinfo、mrpps 改私有 <span class="tag t-wait">資安</span><small>GitHub 各 repo Settings → Danger Zone → Make private</small></li>
+        <li>撤換 hule 的 Supabase 權杖 <span class="tag t-wait">資安</span><small>Supabase → Account → Access Tokens → 撤銷舊的、建新的放本機 .env</small></li>
+      </ul>
+    </section>
+    <section class="batch">
+      <header><h3>第 2 批：帳號串接</h3><span class="time">約 50 分鐘・電腦，建議 AI 帶瀏覽器</span></header>
+      <ul>
+        <li>Meta App（S4） <span class="tag t-block">卡住粉專自動發文</span><small>之後每週 3 篇不用你碰</small></li>
+        <li>Google 登入（G1）<small>Google Cloud 建 OAuth 用戶端，金鑰貼 Render</small></li>
+        <li>LINE 登入（G2）<small>LINE Developers 建 Login channel，申請 email 權限</small></li>
+        <li>開法：桌面版開本機 Code 工作階段，貼一句請它照 OWNER-TODO 做，你只輸入密碼與驗證碼</li>
+      </ul>
+    </section>
+    <section class="batch">
+      <header><h3>第 3 批：人與內容</h3><span class="time">約 40 分鐘</span></header>
+      <ul>
+        <li>把名單 CSV、一頁說明、示範影片與旁白私下轉給合夥人（L1） <span class="tag t-block">卡住地政線</span></li>
+        <li>告訴 AI 1～3 位講師或人資（E1） <span class="tag t-block">卡住 emo</span><small>直接在對話說，不進 repo</small></li>
+        <li>補兩句作者簡介＋AI 使用說明，寄出 3 家出版社（E2）<small>照 docs/outreach/book/README.md</small></li>
+        <li>填印鑑比對客服回應時間與年度授權價（F3）</li>
+      </ul>
+    </section>
+    <section class="batch">
+      <header><h3>第 4 批：等時機</h3><span class="time">有日期或有客戶時</span></header>
+      <ul>
+        <li>建事務所授權金鑰庫並備份（F1，10 分鐘）＋ Windows 實裝一次（F2，60 分鐘）<small>第一家事務所答應試用前</small></li>
+        <li>條款與個資委託草稿給律師看（F4）<small>第一家簽約前</small></li>
+        <li>國藝會：12 月打電話（E3）、2027-01 上旬送件（E4）</li>
+        <li>詔代書自架主機開機（L4）<small>有人要看詔代書時</small></li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>全地圖：每條產品線走到哪</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>產品線</th><th>作品</th><th>現況</th><th>AI 正在做</th><th>卡在</th><th>下一個里程碑</th></tr></thead>
+    <tbody>
+      <tr><td class="line">地政／代書</td><td>印鑑比對（主力）、詔代書、圖轉文、繼承表（暫停）</td><td><span class="tag t-ok">有收入</span> 1 個機關；事務所交付包已備好</td><td>—</td><td>合夥人拿到資料包（L1）；交付包 PR 等你同意合併</td><td>第一家事務所 14 天試用</td></tr>
+      <tr><td class="line">自有流量（主力）</td><td>biz 文章區、Aixmoment 粉專、官網導流</td><td><span class="tag t-run">建置中</span></td><td>文章區＋首批 6 篇＋流量統計（官網導流已上線）</td><td>粉專要 Meta App（第 2 批）</td><td>每週 1 篇文章＋3 篇貼文開始累積</td></tr>
+      <tr><td class="line">接案網站 biz</td><td>biz.aixmoment.com＋CRM</td><td><span class="tag t-ok">上線</span> 詢問表單、名單、後台</td><td>—</td><td>AI 讀詢問的金鑰（第 1 批）</td><td>第一則網站詢問被 AI 在 1 個工作天內回覆</td></tr>
+      <tr><td class="line">傳產與協會</td><td>工業區協進會、輔導團</td><td><span class="tag t-wait">信已寫好</span> 第一批 3 封</td><td>—</td><td>Gmail 寄件人（第 1 批）</td><td>第一個協會回覆或給說明會時段</td></tr>
+      <tr><td class="line">AI 應用</td><td>心靈健身房 emo</td><td><span class="tag t-ok">上線試點</span> 講師合作包已備好</td><td>—</td><td>講師名單（E1）</td><td>第一個講師班</td></tr>
+      <tr><td class="line">內容</td><td>兒童系統設計漫畫書</td><td><span class="tag t-wait">投稿包已備好</span></td><td>—</td><td>你寄出（E2）</td><td>出版社回音（約 1 個月）</td></tr>
+      <tr><td class="line">中小企業產品</td><td>團圓、圓心</td><td><span class="tag t-ok">可示範</span></td><td>—</td><td>沒有訊號，先不動</td><td>有人問 ERP 或團購時</td></tr>
+      <tr><td class="line">其他作品</td><td>parking、estate、hule、airticket、門診地圖、收納 App</td><td>作品集用</td><td>—</td><td>—</td><td>導流連結回 biz</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>已拍板（2026-11-29 決策單）</h2>
+  <div class="tradeoffs">
+    <div class="tr"><h3>開發心力</h3><p class="rec">全力自有流量；其他線只回應訊號。</p></div>
+    <div class="tr"><h3>合夥人進度</h3><p class="rec">不追蹤細節，成交或大進展時你口頭告訴 AI。</p></div>
+    <div class="tr"><h3>機關版金鑰</h3><p class="rec">先不動。</p></div>
+    <div class="tr"><h3>官網親子文章</h3><p class="rec">已下架。</p></div>
+    <div class="tr"><h3>事務所交付包</h3><p class="rec">等你 Windows 實裝通過再合併。</p></div>
+  </div>
+</div>

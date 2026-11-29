@@ -62,15 +62,24 @@ export default function PrivacyPage() {
               本網站的管理後台只開放{COMPANY.name}授權的人員登入，可以用 Google 或 LINE 帳號登入。登入時我們向 Google 或 LINE 取得您的 email、名稱和帳號識別碼。email 僅用於確認登入者的身分，比對是否為授權人員；不會用於行銷、不會寄送廣告，也不會提供給第三方。未授權的 email 會被拒絕登入，我們不保存它。
             </p>
           </section>
-          <section>
-            <h2 className="text-lg font-semibold text-ink-900">網站流量分析</h2>
-            {analyticsTools.length > 0 ? (
+          <section id="traffic" className="scroll-mt-20">
+            <h2 className="text-lg font-semibold text-ink-900">網站流量統計</h2>
+            <p className="mt-2">
+              為了知道哪些文章有人看、讀者從哪裡來，本網站用自己的伺服器記錄一筆很簡單的瀏覽紀錄：看了哪一頁、從哪個網站連過來（只記網域，例如 facebook.com）、連結上的 utm_source／utm_campaign 參數、日期，以及裝置大類（手機、平板或電腦）。管理後台和登入頁不記錄。
+            </p>
+            <ul className="mt-2 list-disc space-y-2 pl-5">
+              <li>這項統計不使用 Cookie，也不載入第三方的追蹤程式。</li>
+              <li>
+                不保存 IP。為了計算「當天有幾位不同的訪客」，我們把 IP 和瀏覽器資訊加上一組每天更換的隨機值，換算成無法還原的代碼；隨機值隔天就刪除，所以無法跨日辨認同一個人，也無法用來識別您的身分。
+              </li>
+              <li>明顯的搜尋引擎爬蟲與自動程式不列入統計。瀏覽器開啟「不要追蹤」（Do Not Track 或 Global Privacy Control）時，我們不送出這筆紀錄。</li>
+              <li>
+                瀏覽期間，網頁會在您的瀏覽器分頁暫存（sessionStorage，關閉分頁就消失）這次進站的頁面、來源網域、utm 參數和最後讀過的文章。只有當您送出詢問表單時，這幾項才會和詢問一起送出，讓我們知道哪篇文章帶來詢問。
+              </li>
+            </ul>
+            {analyticsTools.length > 0 && (
               <p className="mt-2">
-                本網站使用 {analyticsTools.join(" 與 ")} 統計瀏覽情形（例如造訪頁面、停留時間、點擊位置），用來改善網站內容。這些工具使用 Cookie，不會用來識別您的個人身分；您可以在瀏覽器設定中封鎖 Cookie。
-              </p>
-            ) : (
-              <p className="mt-2">
-                本網站目前沒有使用任何流量分析工具或追蹤 Cookie。之後如果啟用，會先更新這一段，寫明使用的工具與用途。
+                另外，本網站也使用 {analyticsTools.join(" 與 ")} 統計瀏覽情形（例如造訪頁面、停留時間、點擊位置），用來改善網站內容。這些工具使用 Cookie，不會用來識別您的個人身分；您可以在瀏覽器設定中封鎖 Cookie。
               </p>
             )}
           </section>

@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter, StatusBadge, CtaBand } from "@/components/site/site-chrome";
+import { getAllNotes } from "@/content/notes";
 import { COMPANY, CTA_ANCHOR, PAINS, SERVICES, PRODUCT_LINES, PROCESS, FAQ, SITE_URL } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ const faqLd = {
 };
 
 export default function Home() {
+  const latestNotes = getAllNotes().slice(0, 3);
   return (
     <div className="min-h-screen bg-white text-ink-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -157,6 +159,28 @@ export default function Home() {
             ))}
           </ol>
         </div>
+      </section>
+
+      {/* Notes: 標題只是導覽，這一段唯一的行動是「看全部文章」 */}
+      <section id="notes" className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">實務筆記</h2>
+            <p className="mt-2 text-ink-500">不用先買軟體就能做的小規則，和我們做系統時整理的檢查方法。</p>
+          </div>
+          <a href="/notes" className="text-sm font-medium text-brand-700 hover:underline">看全部文章 →</a>
+        </div>
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          {latestNotes.map((n) => (
+            <li key={n.slug} className="rounded-xl border border-slate-200 p-6">
+              <p className="text-xs font-medium text-brand-500">{n.lineLabel}</p>
+              <h3 className="mt-2 font-semibold leading-snug text-ink-900">
+                <a href={`/notes/${n.slug}`} className="hover:text-brand-700">{n.title}</a>
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-700">{n.description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* FAQ */}

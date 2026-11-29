@@ -1,5 +1,8 @@
 # 🙋 Adam 待辦清單（AI 會持續維護）
 
+> **先看全地圖**：分四批的待辦、各產品線現況、待討論的取捨 → https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18 （原始檔 docs/flywheel/map.html，AI 每日更新）。Adam 2026-11-29：待辦先累積，到時一次處理。
+> **要你拍板的事** → 決策單 https://claude.ai/artifact/FpQxbPbSeGoLLoMKtQKQZE ，點選即存，AI 照選擇執行。小事 AI 自己決定。
+
 > AI 主導推進，這份清單只放**只有你能做**的事。完成後打勾，或直接在對話中說「X 做好了」，AI 就會接手後續。
 > **所有金鑰都不要貼在對話裡**。AI 會跳出安全表單向你索取，或者你直接填到部署主機的環境變數。
 
@@ -20,7 +23,7 @@
   - [ ] 做好了請告訴 AI。
 - [x] **A6 LINE 官方帳號**（2026-11-29：沿用團圓）：另外開一個「詔雲科技」帳號，還是沿用團圓那邊的？AI 建議**分開**。
 - [ ] **A7 AI 每月預算上限**：例如 Anthropic API 每月 NT$ 多少。
-- [ ] **A8 aixmoment.com 主站**：要不要加一個連到 biz 的連結？`src/posts/` 裡那 3 篇親子閱讀文章要不要下架？
+- [x] **A8 aixmoment.com 主站**（2026-11-29：Adam 把官網納入 AI 可修改、可自行合併的範圍；AI 正在加導流到 biz 的連結）。仍待決定：`src/posts/` 裡 3 篇親子閱讀文章要不要下架（刪文前 AI 會用選擇題問）。
 - [ ] **A9 團圓的定位**：要在 biz 網站上當成一項「產品」來推，還是只當案例？
 
 - [ ] **A10 一個私有 repo 的服務金鑰進了版控**：AI 已開 PR 把檔案移出版控（aixmoment/hule#2，未合併：要先確認 Cloudflare 建置不依賴那個檔案）。你只要撤銷舊金鑰、重新產生。請到該服務網站撤銷、重新產生（細節 AI 已在對話中說明，這裡不寫出來）。完成後告訴 AI，AI 會把檔案移出版控。
@@ -35,12 +38,19 @@
 - **多條產品線並進**，不只推地政線。AI 依 `docs/portfolio-overview.md` 安排順序，但地政／代書線因為有實際收入，仍排在最前面。
 - 需要 Adam 決定的事，AI 一律用選項提問，一次最多 4 題並附建議；小事 AI 自己照預設做。
 
+## 印鑑比對交付事務所前（AI 已備好文件與腳本，見 sealcompare repo `docs/firm/`、PR aixmoment/sealcompare#1）
+- [ ] **F1（10 分鐘）建事務所授權金鑰庫並備份**：在 sealcompare 資料夾執行 `pip install cryptography pydantic`，再執行 `python scripts/firm/firm_license.py init-keys --keystore ~/sealcompare-keys/firm-license-keys.json`；整個 `sealcompare-keys` 資料夾複製到加密隨身碟，不要放雲端、不要 commit。
+- [ ] **F2（60 分鐘，第一家事務所之前；決策單：交付包等這步通過才合併 aixmoment/sealcompare#1）**：在你自己一台 Windows 電腦照 `docs/firm/INSTALL.md` 裝一次（AI 沒辦法在雲端測 Windows 腳本），有錯把訊息貼給 AI。
+- [ ] **F3（5 分鐘）**：填 `docs/firm/SUPPORT.md` 回應時間、`docs/firm/QUOTE.md` 年度授權金額。
+- [ ] **F4**：`docs/firm/TERMS.md`、`DPA.md` 給律師看（第一家簽約前）。
+- [x] **F5**（2026-11-29 決策單）：機關版授權金鑰**先不動**。
+
 ## 地政士名單（2026-11-29 決定）
 - [x] 範圍：先放**六都**。
 - [x] 接觸方式：**由合夥人主導銷售**，透過合夥人或公會介紹；AI 只提供資訊（候選名單、介紹用的一頁說明），不主動聯絡任何事務所。
 
 - 給合夥人的資料包已完成：`docs/outreach/land/`（四產品一頁說明、挑選第一批的準則、個資告知範本）。六都共 7,102 間事務所。AI 已照預設填：價格寫「依規模報價」、個資保存最長 2 年、聯絡信箱 adam@aixmoment.com。
-- [ ] **L1（約 5 分鐘）把資料包交給合夥人**：把 `docs/outreach/land/product-onepager.md` 和個資告知轉給他。名單 CSV 含事務所地址，**要用時告訴 AI「給我六都名單」**，AI 產生後告訴你怎麼私下傳給他（不要貼在群組）。
+- [ ] **L1（約 5 分鐘）把資料包交給合夥人**：示範影片與旁白稿 AI 已在對話中給你（2026-11-29），一起轉給他。：把 `docs/outreach/land/product-onepager.md` 和個資告知轉給他。名單 CSV 含事務所地址，**要用時告訴 AI「給我六都名單」**，AI 產生後告訴你怎麼私下傳給他（不要貼在群組）。
 - 大量郵寄前再請律師看個資告知；第一批 20～30 間透過人脈接觸時不用。
 
 ## emo 與漫畫書（2026-11-29 決定）
@@ -88,6 +98,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
 
 ## 社群（2026-11-29 決定）
+- [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
+- [ ] **S4 Meta App 設定（約 30 分鐘，建議和 G1、G2 同一次坐下來做，用本機工作階段讓 AI 帶瀏覽器）**：步驟見 `docs/outreach/social/plan.md` 2.3 節第 2、3 步（沿用 Aixmoment 粉專，所以第 1 步建粉專跳過）。權杖與 App Secret 只填 Render，不貼對話。
 - [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
 - [x] **先不進別人的社團**，只經營自己的粉專。
 - [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
