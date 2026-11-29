@@ -104,7 +104,7 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
 
   <h2>每條產品線走到哪 <small>進度條：構想 → 原型 → 可示範 → 上線 → 有詢問 → 有收入</small></h2>
   <div class="lines">
-    <div class="ln k-run"><div class="ln-h"><b>團圓（累積核心）</b><span class="s s-run">建置中</span></div><p class="w">網紅團購主平台；圓心 ERP 同一套程式</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>開團頁可分享 → 不休眠主機＋資料庫 → 累積資料 → 團主／廠商說明頁</dd><dt>卡在</dt><dd>LINE 官方帳號（第 2 批）；廠商綠界特店</dd><dt>下一步</dt><dd>第一個真實開團</dd></dl></div>
+    <div class="ln k-run"><div class="ln-h"><b>團圓（累積核心）</b><span class="s s-run">建置中</span></div><p class="w">網紅團購主平台；圓心 ERP 同一套程式</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd><s>開團頁可分享</s>（已上線）→ 不休眠主機＋資料庫（等你第 2 批）→ 累積資料 → 團主／廠商說明頁</dd><dt>卡在</dt><dd>LINE 官方帳號（第 2 批）；廠商綠界特店</dd><dt>下一步</dt><dd>第一個真實開團</dd></dl></div>
     <div class="ln k-run"><div class="ln-h"><b>自有流量（主力）</b><span class="s s-run">建置中</span></div><p class="w">biz 文章區、官網、粉專、示範站導流</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>每週 1 篇文章；官網 3 篇團購文已上線</dd><dt>卡在</dt><dd>讀流量的金鑰（第 1 批）；粉專要 Meta App（第 2 批）</dd><dt>下一步</dt><dd>週訪客有數字、每週 3 篇貼文</dd></dl></div>
     <div class="ln k-ok"><div class="ln-h"><b>接案網站 biz</b><span class="s s-ok">上線</span></div><p class="w">biz.aixmoment.com＋名單＋CRM</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>等詢問進來就代回覆</dd><dt>卡在</dt><dd>Gmail 寄件人改 adam@（第 1 批）</dd><dt>下一步</dt><dd>第一則詢問在 1 個工作天內回覆</dd></dl></div>
     <div class="ln k-ok"><div class="ln-h"><b>地政／代書</b><span class="s s-ok">有收入</span></div><p class="w">印鑑比對（主力）、圖轉文、詔代書、繼承表（暫停）</p><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="steps-l"><span>構想</span><span>原型</span><span>可示範</span><span>上線</span><span>有詢問</span><span>有收入</span></div><dl><dt>AI 在做</dt><dd>—（合夥人主導）</dd><dt>卡在</dt><dd>資料包轉合夥人（L1）；交付包等 Windows 實裝（F2）</dd><dt>下一步</dt><dd>第一家事務所 14 天試用</dd></dl></div>
@@ -168,11 +168,12 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
       <li>Gmail 預設寄件人改 adam@ <span class="s s-wait">卡協進會信</span></li>
       <li>重貼 INTAKE_API_TOKEN <span class="s s-wait">卡流量與詢問數字</span><br><small>Render → bizinfo → Environment</small></li>
       <li>bdinfo、mrpps 改私有</li>
-      <li>撤換 hule 權杖，備份 .env 後合併 hule#2</li></ul></div>
+      <li>撤換 hule 權杖，備份 .env 後合併 hule#2</li>
+      <li>手機開團圓示範站任一開團頁，按「分享到 LINE」：有沒有開 LINE、預覽有沒有圖 <small>（2 分）</small></li></ul></div>
     <div class="card batch"><h3>第 2 批 帳號串接 <span class="t">50 分・電腦</span></h3><ul>
       <li>團圓 LINE 官方帳號 <span class="s s-wait">卡團主與廠商詢問</span></li>
       <li>Meta App <span class="s s-wait">卡粉專</span></li>
-      <li>團圓 infra 第一步（Render＋共用資料庫）<br><small>步驟由團圓工作階段寫好後放這裡</small></li>
+      <li>團圓 infra 第一步 <span class="s s-wait">卡團圓上線</span><br><small>20–30 分，手機可。照 yuanxin <code>docs/handoff/p1-production-infra.md</code>：① Render 左上 workspace 同時看得到 tuanyuan 與 bizinfo-db → 走 A（共用資料庫主機，在 tuanyuan Shell 跑一行建帳號），否則走 B（新開 tuanyuan-db，每月 6 美元）② 確認 tuan.aixmoment.com/api/health 顯示 "database":"postgres" ③ 回「走 A／B 做完」，不要貼網址或密碼</small></li>
       <li>Google、LINE 登入</li></ul></div>
     <div class="card batch"><h3>第 3 批 人與內容 <span class="t">40 分</span></h3><ul>
       <li>名單、說明、影片轉合夥人（L1）</li>
