@@ -32,14 +32,14 @@
    - `ANTHROPIC_API_KEY`、`NEXT_PUBLIC_BOOKING_URL`、`NEXT_PUBLIC_GA_ID`、`NEXT_PUBLIC_CLARITY_ID`：**先留空**，後面幾段再填。
 6. 畫面會顯示方案和費用（網站 starter、資料庫 basic）。確認可以接受後，按 **Apply** 或 **Deploy Blueprint**。
 7. 等 5～10 分鐘，直到服務頁上方顯示 **Live**。
-8. 用瀏覽器打開 `https://bizinfo.onrender.com/api/health`，看到 `{"ok":true,...}` 就成功了。
+8. 用瀏覽器打開 `https://bizinfo-j3z8.onrender.com/api/health`，看到 `{"ok":true,...}` 就成功了。
 
 ## 第 2 段：綁定網址 biz.aixmoment.com（約 5 分鐘＋等待生效）
 1. 打開 https://dash.cloudflare.com → 點 **aixmoment.com** → 左側 **DNS** → **Records** → **Add record**。
 2. 依序填：
    - Type：`CNAME`
    - Name：`biz`
-   - Target：`bizinfo.onrender.com`
+   - Target：`bizinfo-j3z8.onrender.com`
    - **Proxy status：點成灰色雲朵（DNS only）**。這步很重要，橘色雲朵的話 Render 發不了 HTTPS 憑證。
 3. 按 **Save**。
 4. 回到 Render → `bizinfo` → **Settings** → **Custom Domains**，等 `biz.aixmoment.com` 顯示已驗證，通常幾分鐘到 1 小時。

@@ -6,8 +6,8 @@
 ## 網址與主機
 | 資源 | 用途 | 位置 | 狀態 | 費用 |
 |---|---|---|---|---|
-| biz.aixmoment.com | 接案網站＋CRM | Render 新加坡（web `bizinfo`＋PostgreSQL `bizinfo-db`） | ☐ 未部署（等 OWNER-TODO B1–B3） | starter 方案，第一次同步時在 Render 畫面確認 |
-| DNS `biz` CNAME | 指向 bizinfo.onrender.com | Cloudflare（DNS only） | ☐ 未設定 | 免費 |
+| biz.aixmoment.com | 接案網站＋CRM | Render 新加坡（web `bizinfo` srv-dc5qrvs9v7es73bl49k0，Render 網址 bizinfo-j3z8.onrender.com；PostgreSQL `bizinfo-db`） | ✅ 上線 2026-11-29（health 正常）；自動部署來源是 **main** | starter 方案，第一次同步時在 Render 畫面確認 |
+| DNS `biz` CNAME | 指向 bizinfo-j3z8.onrender.com | Cloudflare（DNS only） | ✅ 2026-11-29，Render 已驗證 | 免費 |
 | aixmoment.com | 主站（創作者） | Cloudflare Pages，repo aixmoment/aixmoment.github.io | ✅ 上線 | 免費 |
 | 示範站 | parking、estate、tuan、emo、/hule | Cloudflare Pages／Render | ✅ 上線（tuan 在 Render 免費方案，會休眠） | 免費 |
 
@@ -20,8 +20,8 @@
 ## 帳號與金鑰（只記名稱）
 | 名稱 | 放在哪裡 | 狀態 | 備註 |
 |---|---|---|---|
-| ADMIN_INITIAL_PASSWORD | Render 環境變數 | ☐ | 第一次登入後刪除 |
-| ENCRYPTION_KEY | Render 自動產生 | ☐ | Adam 要備份到密碼管理器 |
+| ADMIN_INITIAL_PASSWORD | Render 環境變數 | ✅ 已刪除 | |
+| ENCRYPTION_KEY | Render 自動產生 | ✅ Adam 已備份 | |
 | ANTHROPIC_API_KEY | Render 環境變數 | ☐ | 要設每月花費上限 |
 | GA4／Clarity／Cal.com ID | Render 環境變數 | ☐ | 公開 ID |
 | LINE_CHANNEL_SECRET／ACCESS_TOKEN | Render 環境變數 | ☐ | 做 LINE 串接時 |

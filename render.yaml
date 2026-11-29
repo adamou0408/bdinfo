@@ -25,7 +25,7 @@ services:
     # migrate deploy → create first admin if the DB is empty → next start
     startCommand: bash scripts/start.sh
     healthCheckPath: /api/health
-    # DNS: Cloudflare CNAME biz → bizinfo.onrender.com, "DNS only" (grey cloud), same as tuan.aixmoment.com
+    # DNS: Cloudflare CNAME biz → bizinfo-j3z8.onrender.com, "DNS only" (grey cloud), same as tuan.aixmoment.com
     domains:
       - biz.aixmoment.com
     envVars:
