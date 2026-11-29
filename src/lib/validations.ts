@@ -60,3 +60,22 @@ export const dataDeletionSchema = z.object({
   email: z.string().email(),
   verification_code: z.string().min(6).max(6),
 });
+
+// 網站詢問表單：3 個必填（稱呼、email、想解決的事）＋選填公司。website 是給機器人填的陷阱欄位。
+export const inquirySubmitSchema = z.object({
+  name: z.string().trim().min(1, "請填寫稱呼").max(50, "稱呼最多 50 字"),
+  email: z.string().trim().toLowerCase().email("email 格式不正確").max(200),
+  company: z.string().trim().max(100, "公司名稱最多 100 字").optional().default(""),
+  message: z.string().trim().min(5, "請多寫一點想解決的事").max(2000, "最多 2000 字"),
+  website: z.string().optional().default(""),
+});
+
+export type InquirySubmit = z.infer<typeof inquirySubmitSchema>;
+
+// AI 處理完一筆詢問後回報：記一筆互動。
+export const inquiryHandledSchema = z.object({
+  summary: z.string().trim().min(1).max(4000),
+  type: z.enum(["note", "message", "meeting", "proposal", "call", "social_engagement"]).default("message"),
+  channel: z.string().trim().max(50).default("email"),
+  result: z.string().trim().max(1000).optional(),
+});

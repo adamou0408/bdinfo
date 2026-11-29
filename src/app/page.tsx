@@ -3,7 +3,7 @@
 
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter, StatusBadge, CtaBand } from "@/components/site/site-chrome";
-import { COMPANY, CTA_URL, PAINS, SERVICES, PRODUCT_LINES, PROCESS, FAQ, SITE_URL } from "@/content/site";
+import { COMPANY, CTA_ANCHOR, PAINS, SERVICES, PRODUCT_LINES, PROCESS, FAQ, SITE_URL } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "傳統產業系統升級與 AI 導入｜詔雲科技 aixmoment",
@@ -59,7 +59,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={CTA_URL}
+              href={CTA_ANCHOR}
               className="rounded-md bg-brand-700 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-900"
             >
               預約 30 分鐘流程盤點
