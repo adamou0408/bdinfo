@@ -6,7 +6,7 @@
 ## 網址與主機
 | 資源 | 用途 | 位置 | 狀態 | 費用 |
 |---|---|---|---|---|
-| biz.aixmoment.com | 接案網站＋CRM | Render 新加坡（web `bizinfo` srv-dc5qrvs9v7es73bl49k0，Render 網址 bizinfo-j3z8.onrender.com；PostgreSQL `bizinfo-db`） | ✅ 上線 2026-11-29（health 正常）；自動部署來源是 **main** | starter 方案，第一次同步時在 Render 畫面確認 |
+| biz.aixmoment.com | 接案網站＋CRM | Render 新加坡（web `bizinfo` srv-dc5qrvs9v7es73bl49k0，Render 網址 bizinfo-j3z8.onrender.com；PostgreSQL `bizinfo-db`） | ✅ 上線 2026-11-29（health 正常，版本 a081375）；自動部署來源是 **main**；公開頁無 cookie（已驗證） | starter 方案，第一次同步時在 Render 畫面確認 |
 | DNS `biz` CNAME | 指向 bizinfo-j3z8.onrender.com | Cloudflare（DNS only） | ✅ 2026-11-29，Render 已驗證 | 免費 |
 | aixmoment.com | 主站（創作者） | Cloudflare Pages，repo aixmoment/aixmoment.github.io | ✅ 上線 | 免費 |
 | 示範站 | parking、estate、tuan、emo | Cloudflare Pages／Render | ✅ 2026-11-29 皆回 200（tuan 在 Render 免費方案，會休眠） | 免費 |
