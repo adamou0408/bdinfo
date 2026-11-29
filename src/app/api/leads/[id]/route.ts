@@ -7,6 +7,8 @@ import { leadUpdateSchema } from "@/lib/validations";
 import { requireAuth, getUserId } from "@/lib/auth-guard";
 import { decryptContactInfo } from "@/lib/encryption";
 import { logAudit } from "@/lib/audit";
+import { leadExpiryDate } from "@/lib/lead-rules";
+import { STAGE_LABELS } from "@/lib/lead-labels";
 
 export async function GET(
   request: NextRequest,
@@ -91,23 +93,33 @@ export async function PATCH(
       updateData.scale = validated.scale;
     }
 
-    // If pipeline_stage transitions to "contacted" for the first time,
-    // set a reminder to send privacy notice
-    if (
-      validated.pipeline_stage === "contacted" &&
-      existingLead.pipelineStage === "discovered" &&
-      !existingLead.privacyNoticeSent
-    ) {
-      updateData.privacyNoticeSent = false; // Flag stays false as a reminder to send it
+    const stageChanged =
+      validated.pipeline_stage !== undefined && validated.pipeline_stage !== existingLead.pipelineStage;
+    const userId = getUserId(session!);
+
+    // 改階段本身就是一次往來：留一筆紀錄、更新最後往來時間與保存期限（src/lib/lead-rules.ts）。
+    let updatedLead;
+    if (stageChanged) {
+      const now = new Date();
+      updateData.lastInteractionAt = now;
+      updateData.expiresAt = leadExpiryDate(now);
+      [updatedLead] = await prisma.$transaction([
+        prisma.lead.update({ where: { id }, data: updateData, omit: { contactInfo: true } }),
+        prisma.interaction.create({
+          data: {
+            leadId: id,
+            type: "note",
+            summary: `階段：${STAGE_LABELS[existingLead.pipelineStage]} → ${STAGE_LABELS[validated.pipeline_stage!]}`,
+            createdBy: userId,
+          },
+        }),
+      ]);
+    } else {
+      updatedLead = await prisma.lead.update({ where: { id }, data: updateData, omit: { contactInfo: true } });
     }
 
-    const updatedLead = await prisma.lead.update({
-      where: { id },
-      data: updateData,
-    });
-
     await logAudit({
-      userId: getUserId(session!),
+      userId,
       action: "update_lead",
       resourceType: "lead",
       resourceId: id,

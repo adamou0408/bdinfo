@@ -3,6 +3,7 @@
 
 import cron from "node-cron";
 import prisma from "@/lib/prisma";
+import { purgeLeads } from "@/lib/lead-rules";
 
 export class SchedulerService {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,33 +24,13 @@ export class SchedulerService {
     return job;
   }
 
-  // Daily: Clean expired data (12 months no interaction) — CONFLICT-002
+  // Daily: delete expired leads and deletion requests (rules in src/lib/lead-rules.ts)
   scheduleDataExpiry() {
     const job = cron.schedule("0 3 * * *", async () => {
-      console.log("[Scheduler] Checking expired data...");
+      console.log("[Scheduler] Purging expired leads...");
       try {
-        const twelveMonthsAgo = new Date();
-        twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 12);
-
-        const expired = await prisma.lead.updateMany({
-          where: {
-            lastInteractionAt: { lt: twelveMonthsAgo },
-            dataDeletionRequested: false,
-            pipelineStage: { notIn: ["closed_won"] },
-          },
-          data: {
-            expiresAt: new Date(),
-          },
-        });
-        console.log(`[Scheduler] Marked ${expired.count} leads as expired.`);
-
-        // Process deletion requests
-        const deleted = await prisma.lead.deleteMany({
-          where: { dataDeletionRequested: true },
-        });
-        if (deleted.count > 0) {
-          console.log(`[Scheduler] Deleted ${deleted.count} leads per deletion request.`);
-        }
+        const r = await purgeLeads(prisma);
+        console.log(`[Scheduler] Deleted ${r.expired} expired leads, ${r.requested} per deletion request.`);
       } catch (error) {
         console.error("[Scheduler] Data expiry check failed:", error);
       }

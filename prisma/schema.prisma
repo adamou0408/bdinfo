@@ -88,6 +88,7 @@ model Lead {
   createdAt             DateTime      @default(now()) @map("created_at")
   updatedAt             DateTime      @updatedAt @map("updated_at")
 
+  @@index([industry])
   @@map("leads")
 }
 
@@ -166,4 +167,31 @@ model PortfolioCase {
   updatedAt           DateTime @updatedAt @map("updated_at")
 
   @@map("portfolio_cases")
+}
+
+// 每次名單匯入的結果（docs/product-review/2026-11-29-biz.md 第 3 節「名單匯入失敗誰知道」）
+model IngestRun {
+  id         String    @id @default(uuid())
+  trigger    String // "scheduler" | "manual"
+  status     String // "ok" | "partial" | "failed"
+  fetched    Int       @default(0)
+  created    Int       @default(0)
+  skipped    Int       @default(0)
+  // [{ name, fetched, error? }]
+  sources    Json?
+  error      String?
+  startedAt  DateTime  @default(now()) @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+
+  @@index([startedAt])
+  @@map("ingest_runs")
+}
+
+// 排程之間要記住的小狀態（例如商工登記每個關鍵字查到第幾筆）
+model AppState {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_state")
 }

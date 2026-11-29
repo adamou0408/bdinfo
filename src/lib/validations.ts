@@ -7,6 +7,7 @@ export const leadQuerySchema = z.object({
   page: z.coerce.number().min(1).default(1),
   limit: z.coerce.number().min(1).max(100).default(20),
   industry: z.string().optional(),
+  city: z.string().optional(),
   pipeline_stage: z.string().optional(),
   search: z.string().optional(),
   sort_by: z.enum(["created_at", "last_interaction_at"]).default("created_at"),

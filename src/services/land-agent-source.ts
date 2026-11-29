@@ -144,6 +144,8 @@ export function mapLandAgentRows(rows: LandAgentRow[]): LeadData[] {
  * `cities` limits the output (e.g. ["臺中市","彰化縣"]); empty = nationwide (~9,700 offices).
  */
 export class LandAgentDataSource implements DataSource {
+  name = "地政士開業資料";
+  lastError?: string;
   constructor(
     private cities: string[] = parseCities(process.env.LAND_LEADS_CITIES),
     private fetcher: TextFetchLike = (url) => fetch(url),
@@ -151,9 +153,11 @@ export class LandAgentDataSource implements DataSource {
   ) {}
 
   async fetchLeads(): Promise<LeadData[]> {
+    this.lastError = undefined;
     try {
       const res = await this.fetcher(this.url);
       if (!res.ok) {
+        this.lastError = `HTTP ${res.status}`;
         console.error(`[MOI land agents] HTTP ${res.status}`);
         return [];
       }
@@ -162,6 +166,7 @@ export class LandAgentDataSource implements DataSource {
       const wanted = new Set(this.cities.map(normAddr));
       return leads.filter((l) => wanted.has(cityOf(String(l.contactInfo?.address ?? ""))));
     } catch (err) {
+      this.lastError = err instanceof Error ? err.message : String(err);
       console.error("[MOI land agents] error:", err);
       return [];
     }
