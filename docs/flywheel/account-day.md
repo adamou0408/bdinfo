@@ -1,8 +1,14 @@
 # 公司帳號日（Adam 2026-11-29 決策單選「集中」）
 
-> 一次把公司共用的帳號設定好，之後新產品只加網址。約 1–1.5 小時，用電腦做（2FA 要手機）。
+> 一次把公司共用的帳號設定好，之後新產品只加網址。約 1–1.5 小時（第 0 段先做），用電腦做（2FA 要手機）。
 > 密碼、密鑰**只貼在 Render 畫面或密碼管理器**，不要貼到對話。每做完一段，回 AI 一句「第 N 段好了」。
 > 為什麼集中：見 `docs/strategy/shared-platform.md`。
+
+## 第 0 段：先做最影響收入的兩件（約 8 分）
+1. Gmail 寄件人改成 adam@：照 `docs/OWNER-TODO.md`「寄件地址改成 adam@aixmoment.com」那段。做完 AI 就開始代寄協進會的信、回覆詢問。
+2. 詢問 token：AI 會在對話跳出憑證表單（主機 biz.aixmoment.com）；值從 https://dashboard.render.com → `bizinfo` → Environment → `INTAKE_API_TOKEN` 旁的眼睛圖示複製，貼進表單。做完全地圖的流量與詢問數字就會出現。
+
+> 加速：開始前在 Claude 桌面版 → Settings → Claude Code → Remote Control 把一個資料夾分享給這個工作階段，AI 就能用內建瀏覽器代點不需要密碼的步驟，你只做登入、2FA、付款。
 
 ## 第 1 段：Render，一個帳號、一組共用設定（約 25 分）
 1. 團圓資料庫：照 yuanxin repo `docs/handoff/p1-production-infra.md` 做（走 A 共用 bizinfo-db 主機，或 B 新開）。確認 https://tuan.aixmoment.com/api/health 顯示 `"database":"postgres"`。
