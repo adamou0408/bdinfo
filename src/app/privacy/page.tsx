@@ -78,6 +78,9 @@ export default function PrivacyPage() {
               <li>
                 瀏覽期間，網頁會在您的瀏覽器分頁暫存（sessionStorage，關閉分頁就消失）這次進站的頁面、來源網域、utm 參數和最後讀過的文章。只有當您送出詢問表單時，這幾項才會和詢問一起送出，讓我們知道哪篇文章帶來詢問。
               </li>
+              <li>
+                {COMPANY.name}的其他網站（aixmoment.com 及其子網域）也用同一套方式把瀏覽紀錄和詢問送到本網站的伺服器集中保存，記錄內容、保存期限和上面相同，另外會記下是從哪個網站送來的。
+              </li>
             </ul>
             {analyticsTools.length > 0 && (
               <p className="mt-2">

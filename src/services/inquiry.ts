@@ -12,6 +12,7 @@ import { decryptContactInfo, encryptContactInfo, lookupHash } from "@/lib/encryp
 import { leadExpiryDate } from "@/lib/lead-rules";
 import { inquirySubmitSchema, type InquirySubmit } from "@/lib/validations";
 import { cleanPath, cleanUtm, referrerHost } from "@/services/traffic";
+import { PRIMARY_SITE } from "@/lib/sites";
 
 export const INQUIRY_SOURCE = "網站詢問";
 export const INQUIRY_TAG = "source:網站詢問";
@@ -31,7 +32,7 @@ export const emailTag = (email: string) => `emailh:${lookupHash(email.trim().toL
 export interface InquiryStore {
   countRecentByIp(ipHash: string, since: Date): Promise<number>;
   /** 建立或併入名單，記一筆互動和一筆詢問。回傳詢問 id 與是否併入既有名單。 */
-  save(input: InquirySubmit, ipHash: string | null, now: Date): Promise<{ inquiryId: string; leadId: string; merged: boolean }>;
+  save(input: InquirySubmit, ipHash: string | null, now: Date, sourceSite?: string): Promise<{ inquiryId: string; leadId: string; merged: boolean }>;
 }
 
 export type SubmitOutcome =
@@ -44,6 +45,8 @@ export async function submitInquiry(
   ip: string | null,
   store: InquiryStore = prismaInquiryStore,
   now: Date = new Date(),
+  /** 從哪個網站送來（已由路由用 Origin／白名單決定）。 */
+  sourceSite: string = PRIMARY_SITE,
 ): Promise<SubmitOutcome> {
   // 陷阱欄位（畫面上看不到）有值 = 機器人。回成功但不寫入，讓它不會換方式重試。
   const website = (body as { website?: unknown } | null)?.website;
@@ -72,16 +75,16 @@ export async function submitInquiry(
     }
   }
 
-  const saved = await store.save(input, ipHash, now);
+  const saved = await store.save(input, ipHash, now, sourceSite);
   return { ok: true, status: 201, inquiryId: saved.inquiryId };
 }
 
 /** 表單帶來的來源歸因 → 清理成可以存的欄位（只留網域、路徑和 utm）。 */
-export function inquiryAttribution(a: InquirySubmit["attribution"]) {
+export function inquiryAttribution(a: InquirySubmit["attribution"], sourceSite: string = PRIMARY_SITE) {
   const slug = a?.noteSlug && /^[a-z0-9-]{1,80}$/.test(a.noteSlug) ? a.noteSlug : null;
   return {
     landingPath: a ? cleanPath(a.landingPath) : null,
-    referrerHost: a ? referrerHost(a.referrer) : null,
+    referrerHost: a ? (sourceSite === PRIMARY_SITE ? referrerHost(a.referrer) : referrerHost(a.referrer, sourceSite)) : null,
     utmSource: a ? cleanUtm(a.utmSource) : null,
     utmCampaign: a ? cleanUtm(a.utmCampaign) : null,
     noteSlug: slug,
@@ -100,7 +103,7 @@ export const prismaInquiryStore: InquiryStore = {
     return prisma.inquiry.count({ where: { ipHash, createdAt: { gte: since } } });
   },
 
-  async save(input, ipHash, now) {
+  async save(input, ipHash, now, sourceSite = PRIMARY_SITE) {
     const tag = emailTag(input.email);
     const payload: InquiryPayload = {
       name: input.name,
@@ -157,7 +160,8 @@ export const prismaInquiryStore: InquiryStore = {
           leadId: lead.id,
           payload: encryptContactInfo(payload as unknown as Record<string, unknown>),
           ipHash,
-          ...inquiryAttribution(input.attribution),
+          sourceSite,
+          ...inquiryAttribution(input.attribution, sourceSite),
         },
       });
       await tx.interaction.create({
@@ -165,8 +169,8 @@ export const prismaInquiryStore: InquiryStore = {
           leadId: lead.id,
           type: "message",
           channel: "網站表單",
-          summary: `網站詢問：${input.message}`,
-          metadata: { inquiryId: inquiry.id } as Prisma.InputJsonValue,
+          summary: sourceSite === PRIMARY_SITE ? `網站詢問：${input.message}` : `網站詢問（${sourceSite}）：${input.message}`,
+          metadata: { inquiryId: inquiry.id, sourceSite } as Prisma.InputJsonValue,
         },
       });
       return { inquiryId: inquiry.id, leadId: lead.id, merged };
@@ -181,6 +185,8 @@ export interface InquiryView {
   status: string;
   createdAt: Date;
   handledAt: Date | null;
+  /** 從哪個網站送來，例如 biz.aixmoment.com、tuan.aixmoment.com。 */
+  sourceSite: string;
   lead: { id: string; companyName: string; pipelineStage: string; source: string };
   name: string | null;
   email: string | null;
@@ -188,9 +194,13 @@ export interface InquiryView {
   message: string | null;
 }
 
-export async function listInquiries(status: "new" | "handled" | "all" = "new", limit = 50): Promise<InquiryView[]> {
+export async function listInquiries(
+  status: "new" | "handled" | "all" = "new",
+  limit = 50,
+  sourceSite?: string,
+): Promise<InquiryView[]> {
   const rows = await prisma.inquiry.findMany({
-    where: status === "all" ? {} : { status },
+    where: { ...(status === "all" ? {} : { status }), ...(sourceSite ? { sourceSite } : {}) },
     orderBy: { createdAt: "asc" },
     take: limit,
     include: { lead: { select: { id: true, companyName: true, pipelineStage: true, source: true } } },
@@ -207,6 +217,7 @@ export async function listInquiries(status: "new" | "handled" | "all" = "new", l
       status: r.status,
       createdAt: r.createdAt,
       handledAt: r.handledAt,
+      sourceSite: r.sourceSite ?? PRIMARY_SITE,
       lead: r.lead,
       name: p.name ?? null,
       email: p.email ?? null,
