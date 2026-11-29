@@ -49,6 +49,9 @@ services:
         value: "true"
       - key: LEAD_MAX_DIGITAL_MATURITY
         value: medium
+      # 地政士名單先限六都（Adam 2026-11-29 決定）；清空就匯入全國
+      - key: LAND_LEADS_CITIES
+        value: 臺北市,新北市,桃園市,臺中市,臺南市,高雄市
       # First login: owner types these in the dashboard on first sync; remove the password after logging in.
       - key: ADMIN_EMAIL
         value: adam@aixmoment.com
