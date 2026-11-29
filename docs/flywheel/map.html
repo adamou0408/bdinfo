@@ -39,8 +39,6 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
 .n{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .n b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .n span{color:var(--muted);font-size:.76rem}
-.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-x:auto}
-.diagram pre.mermaid{margin:0;background:transparent;min-width:980px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;color:var(--muted);margin:2px 0 6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid #0003}
 .batches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
@@ -125,7 +123,26 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
         <tr><td>觸及</td><td>粉專互動率</td><td class="v">—</td><td class="v">&gt;3%</td><td><span class="s s-wait">卡</span> Meta App（第 2 批）</td></tr>
         <tr><td>興趣</td><td>入口點擊率 文章→biz／團圓</td><td class="v">待量測</td><td class="v">2–5%</td><td><span class="s s-ok">已埋來源標記</span></td></tr>
         <tr><td>轉換</td><td>詢問轉換率</td><td class="v">待量測</td><td class="v">0.5–2%</td><td><span class="s s-ok">表單上線</span> 會記來源</td></tr>
-        <tr><td>轉換</td><td>詢問數／月</td>  <h2>系統導讀 <small>每一列是一條線：使用者 → 入口 → 方案 → 資料 → 指標；節點寫的是現況</small></h2>
+        <tr><td>轉換</td><td>詢問數／月</td><td class="v">0</td><td class="v">≥5</td><td><span class="s s-ok">上線</span> 11/29 起</td></tr>
+        <tr><td>回應</td><td>首次回覆時間</td><td class="v">—</td><td class="v">&lt;1 工作天</td><td><span class="s s-wait">卡</span> 寄件人 adam@（第 1 批）</td></tr>
+        <tr><td>洽談</td><td>洽談數（90 天）</td><td class="v">0</td><td class="v">≥3</td><td><span class="s s-ok">CRM 可記階段</span></td></tr>
+        <tr><td>成交</td><td>成交率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等洽談</span></td></tr>
+      </tbody></table></div></div>
+    <div class="card"><h3>漏斗二：團圓（累積核心）</h3><div class="tw"><table>
+      <thead><tr><th>階段</th><th>指標</th><th>現在</th><th>目標</th><th>狀態／卡點</th></tr></thead>
+      <tbody>
+        <tr><td>供給</td><td>活躍團主／廠商</td><td class="v">0／0</td><td class="v">各 ≥1</td><td><span class="s s-run">招募</span> 官網 3 篇文上線</td></tr>
+        <tr><td>觸及</td><td>開團頁訪客</td><td class="v">待量測</td><td class="v">—</td><td><span class="s s-run">建置中</span> 第一方計數</td></tr>
+        <tr><td>擴散</td><td>分享率</td><td class="v">待量測</td><td class="v">—</td><td><span class="s s-run">建置中</span> 分享按鈕</td></tr>
+        <tr><td>轉換</td><td>下單轉換率</td><td class="v">—</td><td class="v">2–5%</td><td><span class="s s-off">等第一團</span></td></tr>
+        <tr><td>成團</td><td>成團率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-run">建置中</span> 跨團總表</td></tr>
+        <tr><td>金額</td><td>GMV／平台費</td><td class="v">0／0</td><td class="v">—</td><td><span class="s s-wait">卡</span> 廠商綠界特店</td></tr>
+        <tr><td>回頭</td><td>消費者 90 天回購率</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等第一團</span></td></tr>
+        <tr><td>回頭</td><td>團主回開率／廠商續合作</td><td class="v">—</td><td class="v">—</td><td><span class="s s-off">等第一團</span></td></tr>
+      </tbody></table></div></div>
+  </div>
+
+  <h2>系統導讀 <small>每一列是一條線：使用者 → 入口 → 方案 → 資料 → 指標；節點寫的是現況</small></h2>
   <div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>上線</span><span><i style="background:var(--run-soft);border-color:var(--run)"></i>建置中</span><span><i style="background:var(--wait-soft);border-color:var(--wait)"></i>卡在你</span><span><i style="background:var(--off-soft);border-color:var(--off)"></i>暫停／只回應訊號</span></div>
   <div class="flow">
     <div class="fhead"><span></span><span>使用者</span><span>入口</span><span>方案</span><span>資料</span><span>指標</span></div>
@@ -136,94 +153,14 @@ td.v{font-family:var(--font-mono);white-space:nowrap;font-variant-numeric:tabula
     <div class="loop"><b>詔雲怎麼轉</b><span class="nd">指標</span><i>→</i><span class="nd">AI 主工作階段｜每日 09:23</span><i>→</i><span class="nd">子工作階段｜各 repo 合併上線</span><i>→</i><span class="nd">回到方案與入口</span><i>｜</i><span class="nd">要決定的事 → Adam 決策單</span><span class="nd">只有你能做的 → 4 批待辦</span><span class="nd">詢問 → AI 一對一回覆</span></div>
   </div>
 
-n><span><i style="background:#cfe0f7"></i>建置中</span><span><i style="background:#fbe3b5"></i>卡在你</span><span><i style="background:#e6e8ec"></i>暫停／只回應訊號</span></div>
-  <div class="diagram"><pre class="mermaid">
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 18, "rankSpacing": 34, "padding": 6}}}%%
-flowchart LR
-  subgraph U["使用者"]
-    U1["團購主｜0 位｜招募中"]:::wait
-    U2["廠商｜0 家｜卡：特店"]:::wait
-    U3["消費者｜等第一團"]:::paused
-    U4["傳產老闆｜名單 7,102＋商工"]:::live
-    U5["地政士・機關｜合夥人主導"]:::paused
-    U6["講師・人資｜等名單 E1"]:::paused
-  end
-  subgraph E["入口"]
-    E1["aixmoment.com｜上線｜3 篇團購文"]:::live
-    E2["biz｜上線｜6 文＋表單"]:::live
-    E3["粉專｜卡：Meta App"]:::wait
-    E4["團圓 LINE｜卡：建帳號"]:::wait
-    E5["示範站導流｜上線"]:::live
-    E6["合夥人轉介｜暫停"]:::paused
-    E7["開團頁分享｜建置中"]:::build
-    E8["協進會信｜卡：寄件人"]:::wait
-  end
-  subgraph P["方案"]
-    P1["團圓｜可示範｜infra 建置中"]:::build
-    P2["接案 網站・系統・ERP｜上線"]:::live
-    P3["印鑑比對｜有收入｜地端"]:::paused
-    P4["心靈健身房｜試點"]:::paused
-  end
-  subgraph D["資料"]
-    D1[("團圓 DB｜計數建置中")]:::build
-    D2[("bdinfo CRM｜上線")]:::live
-    D3[("emo D1｜上線")]:::live
-    D4[("事務所電腦｜不出門")]:::paused
-  end
-  subgraph Z["詔雲"]
-    Z1["Adam｜決策單・4 批待辦"]
-    Z2["AI 主工作階段｜每日 09:23"]
-    Z3["子工作階段｜各 repo"]
-  end
-  U1 --> E1 --> P1
-  U2 --> E1
-  U1 --> E4 --> P1
-  U3 --> E7 --> P1
-  U4 --> E2 --> P2
-  U4 --> E8 --> P2
-  E5 --> E2
-  E3 -.-> E1
-  U5 --> E6 --> P3
-  U6 --> P4
-  P1 --> D1
-  P2 --> D2
-  P4 --> D3
-  P3 --> D4
-  D1 -->|團圓漏斗| Z2
-  D2 -->|流量・詢問| Z2
-  Z2 -->|一對一回覆| U4
-  Z2 <-->|選擇題・結果| Z1
-  Z2 --> Z3 -->|合併上線| P1
-  Z3 --> E1
-  classDef live fill:#c9ecd4,stroke:#2f7a4a,color:#10241a
-  classDef build fill:#cfe0f7,stroke:#2b5ea8,color:#0f1d33
-  classDef wait fill:#fbe3b5,stroke:#a36b00,color:#2b1d00
-  classDef paused fill:#e6e8ec,stroke:#7a8494,color:#20262e
-  </pre></div>
-
-  <h2>資料流 <small>產生 → 存放 → 算出哪個指標 → 給誰看</small></h2>
-  <div class="diagram"><pre class="mermaid">
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 34, "padding": 6}}}%%
-flowchart LR
-  S1["開團頁瀏覽｜建置中"]:::build --> K1
-  S2["分享點擊｜建置中"]:::build --> K1
-  S3["下單・出貨・月結｜上線"]:::live --> K1
-  S4["文章・頁面瀏覽 無 cookie｜上線"]:::live --> K2
-  S5["詢問表單＋來源｜上線"]:::live --> K2
-  S6["公開名單 商工・地政士｜上線"]:::live --> K2
-  S7["emo 次數・匿名投稿｜上線"]:::live --> K3
-  K1[("團圓 DB")] --> M2["團圓漏斗：訪客→分享→下單→成團→回購"]
-  K2[("bdinfo CRM")] --> M1["漏斗一：訪客→點擊→詢問→洽談→成交"]
-  K3[("emo D1")] --> M3["新題目・內容主題"]
-  M1 --> R["全地圖（每日）＋決策單"]
-  M2 --> R
-  M1 -.熱門主題.-> C["下一批文章"]
-  M3 -.-> C
-  C -.-> S4
-  classDef live fill:#c9ecd4,stroke:#2f7a4a,color:#10241a
-  classDef build fill:#cfe0f7,stroke:#2b5ea8,color:#0f1d33
-  </pre></div>
-  <p class="meta">保留期：名單最後往來 2 年、流量 13 個月；團圓訂單事件只新增；emo 不存對話。</p>
+  <h2>資料流 <small>每一列：產生 → 存放 → 算出哪個指標 → 給誰看 → 回饋到哪裡</small></h2>
+  <div class="flow">
+    <div class="fhead"><span></span><span>產生</span><span>存放</span><span>算出</span><span>給誰看</span><span>回饋到</span></div>
+    <div class="frow"><div class="lab">團圓</div><div class="col" data-h="產生"><div class="nd build">開團頁瀏覽<em>建置中</em></div><div class="nd build">分享點擊<em>建置中</em></div><div class="nd live">下單・出貨・月結<em>上線</em></div></div><div class="col" data-h="存放"><div class="nd build">團圓 DB<em>訂單事件只新增</em></div></div><div class="col" data-h="算出"><div class="nd build">漏斗二<em>訪客→分享→下單→成團→回購</em></div></div><div class="col" data-h="給誰看"><div class="nd live">全地圖＋決策單<em>每日 09:23</em></div></div><div class="col" data-h="回饋到"><div class="nd build">團圓功能與招募文章</div></div></div>
+    <div class="frow"><div class="lab">biz・官網</div><div class="col" data-h="產生"><div class="nd live">頁面瀏覽<em>無 cookie</em></div><div class="nd live">詢問表單＋來源<em>上線</em></div><div class="nd live">公開名單<em>商工・地政士</em></div></div><div class="col" data-h="存放"><div class="nd live">bdinfo CRM<em>流量保留 13 個月</em></div></div><div class="col" data-h="算出"><div class="nd build">漏斗一<em>訪客→點擊→詢問→洽談→成交</em></div></div><div class="col" data-h="給誰看"><div class="nd live">全地圖＋決策單<em>每日 09:23</em></div></div><div class="col" data-h="回饋到"><div class="nd live">下一批文章主題・導流改善</div></div></div>
+    <div class="frow"><div class="lab">emo</div><div class="col" data-h="產生"><div class="nd live">次數・匿名投稿<em>不存對話</em></div></div><div class="col" data-h="存放"><div class="nd live">emo D1<em>上線</em></div></div><div class="col" data-h="算出"><div class="nd live">熱門小夥伴・情境</div></div><div class="col" data-h="給誰看"><div class="nd paused">每月盤點<em>只回應訊號</em></div></div><div class="col" data-h="回饋到"><div class="nd live">新題目・文章主題</div></div></div>
+  </div>
+  <p class="meta">保留期：名單最後往來後 2 年、流量 13 個月；團圓訂單事件只新增；emo 不存對話。</p>
 
   <h2>你的待辦 <small>四批，做完回「第 X 批好了」</small></h2>
   <div class="batches">
