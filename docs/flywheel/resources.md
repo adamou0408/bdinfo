@@ -11,6 +11,12 @@
 | aixmoment.com | 主站（創作者） | Cloudflare Pages，repo aixmoment/aixmoment.github.io | ✅ 上線 | 免費 |
 | 示範站 | parking、estate、tuan、emo、/hule | Cloudflare Pages／Render | ✅ 上線（tuan 在 Render 免費方案，會休眠） | 免費 |
 
+## 外部資料來源（正式主機要能連到）
+| 主機 | 用途 | 授權 | 備註 |
+|---|---|---|---|
+| data.gcis.nat.gov.tw | 經濟部商工登記 API（公司名單） | 政府資料開放授權 | 免金鑰 |
+| opdadm.moi.gov.tw | 內政部地政司「地政士開業資料」CSV（data.gov.tw 資料集 25111） | 政府資料開放授權第 1 版 | 免金鑰，約每季更新；全國約 9,700 間事務所 |
+
 ## 帳號與金鑰（只記名稱）
 | 名稱 | 放在哪裡 | 狀態 | 備註 |
 |---|---|---|---|
