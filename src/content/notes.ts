@@ -7,6 +7,8 @@
 //   date: 2026-11-29
 //   tags: [報價, 文件管理]
 //   line: general | land | web-data | smb | ai   （產品線；general = 傳產實務）
+//   draft: true      （選填；草稿不會出現在列表、首頁、sitemap，也沒有網址）
+//   campaign: land-online （選填；文末詢問按鈕帶 utm_campaign，詢問會記下這個來源）
 
 import fs from "fs";
 import path from "path";
@@ -28,6 +30,8 @@ export interface Note {
   line: string;
   lineLabel: string;
   body: string;
+  draft: boolean;
+  campaign?: string;
 }
 
 export function parseFrontmatter(src: string): { data: Record<string, string | string[]>; body: string } {
@@ -60,13 +64,26 @@ export function parseNote(slug: string, src: string): Note {
   const line = str("line");
   if (!NOTE_LINES[line]) throw new Error(`${slug}：line 只能是 ${Object.keys(NOTE_LINES).join("、")}`);
   const tags = Array.isArray(data.tags) ? data.tags : [];
-  return { slug, title: str("title"), description: str("description"), date, tags, line, lineLabel: NOTE_LINES[line], body };
+  const draft = data.draft === "true";
+  if (data.draft !== undefined && data.draft !== "true" && data.draft !== "false") throw new Error(`${slug}：draft 只能是 true 或 false`);
+  const campaign = typeof data.campaign === "string" && data.campaign ? data.campaign : undefined;
+  if (campaign && !/^[a-z0-9-]{1,50}$/.test(campaign)) throw new Error(`${slug}：campaign 只能用小寫英數與 -`);
+  return { slug, title: str("title"), description: str("description"), date, tags, line, lineLabel: NOTE_LINES[line], body, draft, campaign };
 }
 
 let cache: Note[] | null = null;
 
-/** 全部文章，新的在前。 */
+/** 全部已發布文章（不含草稿），新的在前。 */
 export function getAllNotes(dir: string = NOTES_DIR): Note[] {
+  return readNotes(dir).filter((n) => !n.draft);
+}
+
+/** 草稿（draft: true），只給測試與內部審閱用，不會產生網址。 */
+export function getDraftNotes(dir: string = NOTES_DIR): Note[] {
+  return readNotes(dir).filter((n) => n.draft);
+}
+
+function readNotes(dir: string): Note[] {
   if (cache && dir === NOTES_DIR) return cache;
   const notes = fs
     .readdirSync(dir)

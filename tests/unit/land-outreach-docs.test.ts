@@ -6,8 +6,8 @@ const DIR = join(__dirname, "../../docs/outreach/land");
 const docs = readdirSync(DIR).filter((f) => f.endsWith(".md"));
 
 describe("docs/outreach/land", () => {
-  it("has the four documents", () => {
-    expect(docs.sort()).toEqual(["README.md", "privacy-notice.md", "product-onepager.md", "targeting.md"]);
+  it("has the expected documents", () => {
+    expect(docs.sort()).toEqual(["README.md", "online-precheck-draft.md", "privacy-notice.md", "product-onepager.md", "targeting.md"]);
   });
 
   it.each(docs)("%s passes the copy lint", (f) => {

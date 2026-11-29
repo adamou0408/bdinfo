@@ -75,7 +75,7 @@ export default function NotePage({ params }: { params: { slug: string } }) {
             留下想解決的事，我們回信約 30 分鐘視訊。不適合做系統的，會直接說。
           </p>
           <a
-            href="/#contact"
+            href={n.campaign ? `/?utm_campaign=${n.campaign}#contact` : "/#contact"}
             className="mt-4 inline-block rounded-md bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900"
           >
             預約 30 分鐘流程盤點
