@@ -4,6 +4,7 @@
 // 送不出去時仍有 mailto 備用（fallbackHref）。
 
 import { useState } from "react";
+import { readAttribution } from "./page-view";
 
 type FieldErrors = Partial<Record<"name" | "email" | "company" | "message" | "form", string>>;
 
@@ -23,7 +24,8 @@ export function InquiryForm({ fallbackHref, fallbackLabel }: { fallbackHref: str
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        // 來源歸因：這次瀏覽的進站頁、來源網域、utm、最後讀過的文章（沒有個資）。
+        body: JSON.stringify({ ...data, attribution: readAttribution() }),
       });
       if (res.ok) {
         setState("done");

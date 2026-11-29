@@ -68,6 +68,17 @@ export const inquirySubmitSchema = z.object({
   company: z.string().trim().max(100, "公司名稱最多 100 字").optional().default(""),
   message: z.string().trim().min(5, "請多寫一點想解決的事").max(2000, "最多 2000 字"),
   website: z.string().optional().default(""),
+  // 來源歸因（page-view.tsx 的 sessionStorage）；格式不對就整段丟掉，不擋送出。
+  attribution: z
+    .object({
+      landingPath: z.string().max(300).optional(),
+      referrer: z.string().max(500).optional(),
+      utmSource: z.string().max(100).optional(),
+      utmCampaign: z.string().max(100).optional(),
+      noteSlug: z.string().max(100).optional(),
+    })
+    .optional()
+    .catch(undefined),
 });
 
 export type InquirySubmit = z.infer<typeof inquirySubmitSchema>;

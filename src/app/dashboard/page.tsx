@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { STAGE_LABELS } from "@/lib/lead-labels";
 import { FOLLOW_UP_DAYS } from "@/lib/lead-rules";
+import { TrafficCard } from "./traffic-card";
 
 interface IngestRun {
   trigger: string;
@@ -111,6 +112,8 @@ export default function DashboardPage() {
             </Link>
           ))}
         </div>
+
+        <TrafficCard />
 
         <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
           <h2 className="text-lg font-semibold mb-4">銷售管道概覽</h2>
