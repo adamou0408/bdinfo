@@ -6,3 +6,4 @@
 | 主1 | session_01W8bP5H3jTk4rD9A9KWFyuU | 主0（交接） | 主工作階段：盤點全部 repo、建立飛輪 | claude/festive-gauss-41mzig | 進行中 |
 | 主1-建1 | session_01W8bP5Kn7hiit1ee8XgaYea | 主1 | 建置：地政士事務所名單來源 | claude/festive-gauss-41mzig-land-leads | 進行中（2026-11-29 開） |
 | 主1-建2 | session_01W8bP5JUnsmE1NGgS8WS2PZ | 主1 | 建置：作品頁依產品線分組 | claude/festive-gauss-41mzig-portfolio-lines | 進行中（2026-11-29 開） |
+| 主1-研1 | session_01W8bP5LaYD1SggfJawZGp3G | 主1 | 研究：emo 與 book 的推廣路徑 | claude/festive-gauss-41mzig-emo-book | 進行中（2026-11-29 開） |
