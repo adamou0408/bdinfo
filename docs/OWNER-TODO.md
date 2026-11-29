@@ -35,6 +35,13 @@
 - **多條產品線並進**，不只推地政線。AI 依 `docs/portfolio-overview.md` 安排順序，但地政／代書線因為有實際收入，仍排在最前面。
 - 需要 Adam 決定的事，AI 一律用選項提問，一次最多 4 題並附建議；小事 AI 自己照預設做。
 
+## 印鑑比對交付事務所前（AI 已備好文件與腳本，見 sealcompare repo `docs/firm/`、PR aixmoment/sealcompare#1）
+- [ ] **F1（10 分鐘）建事務所授權金鑰庫並備份**：在 sealcompare 資料夾執行 `pip install cryptography pydantic`，再執行 `python scripts/firm/firm_license.py init-keys --keystore ~/sealcompare-keys/firm-license-keys.json`；整個 `sealcompare-keys` 資料夾複製到加密隨身碟，不要放雲端、不要 commit。
+- [ ] **F2（60 分鐘，第一家事務所之前）**：在你自己一台 Windows 電腦照 `docs/firm/INSTALL.md` 裝一次（AI 沒辦法在雲端測 Windows 腳本），有錯把訊息貼給 AI。
+- [ ] **F3（5 分鐘）**：填 `docs/firm/SUPPORT.md` 回應時間、`docs/firm/QUOTE.md` 年度授權金額。
+- [ ] **F4**：`docs/firm/TERMS.md`、`DPA.md` 給律師看（第一家簽約前）。
+- [ ] **F5 要你決定**：機關版授權金鑰的處理方式（細節 AI 在對話中說明，這裡不寫）。
+
 ## 地政士名單（2026-11-29 決定）
 - [x] 範圍：先放**六都**。
 - [x] 接觸方式：**由合夥人主導銷售**，透過合夥人或公會介紹；AI 只提供資訊（候選名單、介紹用的一頁說明），不主動聯絡任何事務所。
