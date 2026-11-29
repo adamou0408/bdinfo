@@ -6,6 +6,13 @@ import prisma from "@/lib/prisma";
 import { leadQuerySchema } from "@/lib/validations";
 import { requireAuth, getUserId } from "@/lib/auth-guard";
 import { logAudit } from "@/lib/audit";
+import { encryptContactInfo } from "@/lib/encryption";
+
+function toEncryptedContactInfo(value: unknown): string | null {
+  if (value == null || value === "") return null;
+  const info = typeof value === "object" ? (value as Record<string, unknown>) : { note: String(value) };
+  return encryptContactInfo(info);
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -32,6 +39,7 @@ export async function GET(request: NextRequest) {
     const [data, total] = await Promise.all([
       prisma.lead.findMany({
         where,
+        omit: { contactInfo: true },
         orderBy: { [sort_by === "last_interaction_at" ? "lastInteractionAt" : "createdAt"]: "desc" },
         skip: (page - 1) * limit,
         take: limit,
@@ -71,7 +79,8 @@ export async function POST(request: NextRequest) {
         companyName: body.companyName,
         industry: body.industry ?? null,
         scale: body.scale ?? null,
-        contactInfo: body.contactInfo ?? null,
+        // Spec security requirement: contact info is encrypted at rest; the detail route decrypts it.
+        contactInfo: toEncryptedContactInfo(body.contactInfo),
         source: body.source,
         sourceUrl: body.sourceUrl ?? null,
         digitalMaturity: body.digitalMaturity ?? null,

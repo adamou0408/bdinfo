@@ -56,5 +56,5 @@ export async function POST(request: NextRequest) {
     details: { content_type, target_industry, topic },
   });
 
-  return NextResponse.json(content, { status: 201 });
+  return NextResponse.json({ ...content, warnings: generated.warnings ?? [] }, { status: 201 });
 }

@@ -9,41 +9,125 @@ export interface LeadData {
   source: string;
   sourceUrl?: string;
   digitalMaturity?: string;
+  /** 統一編號 when known — used for deduplication. */
+  businessId?: string;
 }
 
 export interface DataSource {
   fetchLeads(): Promise<LeadData[]>;
 }
 
+export type FetchLike = (url: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
+
+/** Raw record shape returned by the GCIS 公司登記關鍵字查詢 API. */
+export interface GcisCompanyRecord {
+  Business_Accounting_NO: string;
+  Company_Name: string;
+  Company_Status?: string;
+  Capital_Stock_Amount?: number;
+  Paid_In_Capital_Amount?: number;
+  Company_Location?: string;
+  Company_Setup_Date?: string; // ROC date, e.g. "1131203"
+}
+
+/** Search keyword → industry label (traditional industries per spec US-MD-001). */
+export const DEFAULT_GCIS_KEYWORDS: Record<string, string> = {
+  食品: "食品加工",
+  機械: "機械製造",
+  紡織: "紡織",
+  營造: "營建",
+  物流: "物流",
+  農產: "農業",
+  塑膠: "塑膠製品",
+  五金: "金屬製品",
+};
+
+const GCIS_KEYWORD_API =
+  "https://data.gcis.nat.gov.tw/od/data/api/6BBA2268-1367-4B42-9CCA-BC17499EBE8C";
+
+/** Taiwan SME threshold (中小企業認定標準): paid-in capital ≤ NT$80M. */
+export function estimateScale(capital: number): string {
+  if (capital <= 0) return "未知";
+  if (capital < 5_000_000) return "小型企業";
+  if (capital <= 80_000_000) return "中型企業";
+  return "大型企業";
+}
+
+/** Convert ROC date "1131203" / "0760221" to Gregorian year (2024 / 1987). */
+export function rocYear(rocDate?: string): number | null {
+  if (!rocDate || !/^\d{7}$/.test(rocDate)) return null;
+  return parseInt(rocDate.slice(0, 3), 10) + 1911;
+}
+
 /**
- * 商工登記資料來源 — fetches leads from government business registration data.
+ * Heuristic: long-established SMEs are the likeliest to run on paper/Excel.
+ * Registry data carries no direct digital signal, so this is only a first cut.
+ */
+export function estimateDigitalMaturity(capital: number, setupYear: number | null): string {
+  const isSme = capital > 0 && capital <= 80_000_000;
+  if (isSme && setupYear !== null && setupYear < 2005) return "low";
+  if (isSme) return "medium";
+  return "high";
+}
+
+export function mapGcisRecord(rec: GcisCompanyRecord, industry: string): LeadData {
+  const capital = rec.Paid_In_Capital_Amount || rec.Capital_Stock_Amount || 0;
+  const setupYear = rocYear(rec.Company_Setup_Date);
+  return {
+    companyName: rec.Company_Name,
+    industry,
+    scale: estimateScale(capital),
+    // Responsible_Name is personal data (個資法) and deliberately not stored.
+    contactInfo: rec.Company_Location ? { address: rec.Company_Location } : undefined,
+    source: "gov_business",
+    sourceUrl: `${GCIS_KEYWORD_API}?$format=json&$filter=Business_Accounting_NO eq ${rec.Business_Accounting_NO}`,
+    digitalMaturity: estimateDigitalMaturity(capital, setupYear),
+    businessId: rec.Business_Accounting_NO,
+  };
+}
+
+/**
+ * 商工登記資料來源 — 經濟部商工登記公示資料 open data API (free, official).
+ * Queries active companies (Company_Status 01) whose name contains each keyword.
  */
 export class GovBusinessDataSource implements DataSource {
+  constructor(
+    private keywords: Record<string, string> = DEFAULT_GCIS_KEYWORDS,
+    private perKeyword = 50,
+    private fetcher: FetchLike = (url) => fetch(url),
+    private delayMs = 500,
+  ) {}
+
   async fetchLeads(): Promise<LeadData[]> {
-    // Placeholder: real implementation will call 商工登記 API
-    return [
-      {
-        companyName: "傳統機械股份有限公司",
-        industry: "機械製造",
-        scale: "中型企業",
-        source: "gov_business",
-        sourceUrl: "https://findbiz.nat.gov.tw/example/1",
-        digitalMaturity: "low",
-      },
-      {
-        companyName: "美味食品有限公司",
-        industry: "食品加工",
-        scale: "小型企業",
-        source: "gov_business",
-        sourceUrl: "https://findbiz.nat.gov.tw/example/2",
-        digitalMaturity: "low",
-      },
-    ];
+    const leads: LeadData[] = [];
+    for (const [keyword, industry] of Object.entries(this.keywords)) {
+      const filter = `Company_Name like ${keyword} and Company_Status eq 01`;
+      const url = `${GCIS_KEYWORD_API}?$format=json&$filter=${encodeURIComponent(filter)}&$skip=0&$top=${this.perKeyword}`;
+      try {
+        const res = await this.fetcher(url);
+        if (!res.ok) {
+          console.error(`[GCIS] keyword ${keyword} failed: HTTP ${res.status}`);
+          continue;
+        }
+        const body = await res.json();
+        if (Array.isArray(body)) {
+          for (const rec of body as GcisCompanyRecord[]) {
+            if (rec?.Company_Name && rec.Business_Accounting_NO) {
+              leads.push(mapGcisRecord(rec, industry));
+            }
+          }
+        }
+      } catch (err) {
+        console.error(`[GCIS] keyword ${keyword} error:`, err);
+      }
+      if (this.delayMs > 0) await new Promise((r) => setTimeout(r, this.delayMs));
+    }
+    return leads;
   }
 }
 
 /**
- * 政府招標資料來源 — fetches leads from government tender/procurement data.
+ * 政府招標資料來源 — SAMPLE DATA ONLY (enabled with LEAD_SAMPLE_DATA=true).
  */
 export class GovTenderDataSource implements DataSource {
   async fetchLeads(): Promise<LeadData[]> {
@@ -70,7 +154,7 @@ export class GovTenderDataSource implements DataSource {
 }
 
 /**
- * 新聞報導資料來源 — fetches leads from news articles and press releases.
+ * 新聞報導資料來源 — SAMPLE DATA ONLY (enabled with LEAD_SAMPLE_DATA=true).
  */
 export class NewsDataSource implements DataSource {
   async fetchLeads(): Promise<LeadData[]> {
@@ -112,9 +196,11 @@ export class LeadScraperService {
    * (the earliest source wins).
    */
   async scrapeAll(): Promise<LeadData[]> {
-    const allResults = await Promise.all(
+    // One failing source must not block the others.
+    const settled = await Promise.allSettled(
       this.sources.map((source) => source.fetchLeads()),
     );
+    const allResults = settled.map((r) => (r.status === "fulfilled" ? r.value : []));
 
     const merged = new Map<string, LeadData>();
     for (const results of allResults) {
@@ -151,11 +237,13 @@ export class LeadScraperService {
   }
 }
 
-// Default singleton instance with all three data sources
+// Default instance: real registry data; sample sources only when explicitly enabled
+// so fake companies never land in a production CRM.
 const leadScraperService = new LeadScraperService([
   new GovBusinessDataSource(),
-  new GovTenderDataSource(),
-  new NewsDataSource(),
+  ...(process.env.LEAD_SAMPLE_DATA === "true"
+    ? [new GovTenderDataSource(), new NewsDataSource()]
+    : []),
 ]);
 
 export default leadScraperService;

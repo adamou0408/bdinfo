@@ -4,10 +4,22 @@
 import crypto from "crypto";
 
 const ALGORITHM = "aes-256-gcm";
-const KEY = process.env.ENCRYPTION_KEY || crypto.randomBytes(32).toString("hex");
+// Dev fallback only: a random per-process key means data encrypted before a restart
+// can no longer be decrypted, so production refuses to run without ENCRYPTION_KEY.
+const DEV_KEY = crypto.randomBytes(32);
 
 function getKey(): Buffer {
-  return Buffer.from(KEY, "hex");
+  const raw = process.env.ENCRYPTION_KEY;
+  if (!raw) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("ENCRYPTION_KEY is required in production");
+    }
+    return DEV_KEY;
+  }
+  // 64 hex chars = a raw 32-byte key; anything else (e.g. a host-generated secret) is hashed to 32 bytes.
+  return /^[0-9a-fA-F]{64}$/.test(raw)
+    ? Buffer.from(raw, "hex")
+    : crypto.createHash("sha256").update(raw).digest();
 }
 
 export function encrypt(text: string): string {
