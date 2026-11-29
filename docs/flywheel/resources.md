@@ -32,6 +32,7 @@
 | ADMIN_INITIAL_PASSWORD | Render 環境變數 | ✅ 已刪除 | |
 | ENCRYPTION_KEY | Render 自動產生 | ✅ Adam 已備份 | |
 | INTAKE_API_TOKEN | Render 自動產生（render.yaml `generateValue`）；AI 端存在雲端環境的憑證（主機 biz.aixmoment.com） | ☐ 等部署後交給 AI（OWNER-TODO M1） | 網站詢問接口 `GET /api/inquiries`；外洩就到 Render 重新產生並更新 AI 憑證 |
+| INTAKE_SITES（選填，非密鑰） | Render 環境變數 | 未設＝用預設白名單 | 可以送流量／詢問到 biz 的網站，逗號分隔；說明 `docs/handoff/shared-intake.md` |
 | ANTHROPIC_API_KEY | Render 環境變數 | ☐ | 要設每月花費上限 |
 | GA4／Clarity／Cal.com ID | Render 環境變數 | ☐ | 公開 ID |
 | LINE_CHANNEL_SECRET／ACCESS_TOKEN | Render 環境變數 | ☐ | 做 LINE 串接時 |
