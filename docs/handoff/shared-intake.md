@@ -26,7 +26,8 @@ await fetch("https://biz.aixmoment.com/api/inquiries", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
-    name, email, company, message,   // 必填：name、email、message（5–2000 字）；company 選填
+    name, email, company, message,   // 必填：name、email 或 phone（擇一）、message（2–2000 字）；company 選填
+    // 2026-11-29 起另可送 phone、industry（選填）；或只送 contact（有 @ 當 email，否則當電話）。舊格式照收，見 docs/handoff/trust-form.md
     website: "",                     // 蜜罐欄位：畫面上藏起來（不要用 type=hidden，用 CSS 移出畫面），使用者不會填
     attribution: { landingPath, referrer, utmSource, utmCampaign }, // 選填
   }),
