@@ -19,3 +19,5 @@
 | 主1-建10 | session_01W8bP5KsDHKQY3nUP4qxNc8 | 主1 | 建置：後台 Google 與 LINE 登入 | claude/festive-gauss-41mzig-oauth | 完成 0721b890，主1 驗證後合併上線、封存（2026-11-29） |
 | 主1-建11 | session_01W8bP5HSadx3HJjrvuodFf8 | 主1 | 建置：自有流量（文章區＋第一方流量統計） | claude/festive-gauss-41mzig-owned-traffic | 完成 02847449，主1 驗證（130 測試、build、看文章頁）後合併上線、封存（2026-11-29） |
 | 主1-建12 | session_01W8bP5JPj23wemtPW9VD2yL | 主1 | 建置：官網導流到 biz（aixmoment.github.io） | aixmoment/aixmoment.github.io: claude/link-biz | 完成，PR aixmoment/aixmoment.github.io#4 合併上線（40ef36d），封存（2026-11-29） |
+| 主1-建13 | session_01W8bP5GePmZFPQzeu6jXYjR | 主1 | 建置：流量統計收尾（cookie、保留期、頻率上限） | claude/festive-gauss-41mzig-traffic-tail | 完成 6f960965，主1 驗證後合併上線、封存（2026-11-29） |
+| 主1-審3 | session_01W8bP5HXiTKBkz7znpkgX4f | 主1 | 審視：團圓離第一個真實開團還缺什麼 | adamou0408/yuanxin: claude/review-tuan | 進行中（2026-11-29 開） |

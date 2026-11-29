@@ -98,6 +98,9 @@ Authorization: Bearer <INTAKE_API_TOKEN>
 - 沒有新增 middleware，新程式都跑在 Node runtime，沒有 edge runtime 的 import 問題。
 
 ## 已知限制與後續
+
+> 2026-11-29 更新：下面第 2–4 條已由「主1-建13」補上，見 `docs/handoff/traffic-tail.md`。
+
 - 一週訪客是每天不重複訪客的加總，同一人跨日來會算多次（為了不跨日追蹤，刻意這樣做）。
 - `page_views` 沒有自動清除；資料不含個資，量大時再加保留期限（例如 400 天）到每日清除排程。
 - 既有的 `SessionProvider` 包在根 layout，公開頁也會呼叫 `/api/auth/session`，產生 next-auth 的 csrf／callback cookie（功能性，和這次的統計無關）。之後可以把 `SessionProvider` 移到 `/dashboard` 和 `/login`，讓公開頁完全不設 cookie。

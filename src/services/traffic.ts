@@ -124,13 +124,48 @@ export interface TrafficStore {
   insert(row: PageViewRow): Promise<void>;
 }
 
-export type TrackOutcome = "recorded" | "bot" | "ignored";
+export type TrackOutcome = "recorded" | "bot" | "ignored" | "limited";
+
+// ── 頻率上限 ───────────────────────────────────────────────────
+// 同一來源（IP 雜湊）每分鐘最多記 TRACK_LIMIT_PER_MINUTE 筆，超過的照樣回 204 但不寫入。
+// 只放在記憶體：key = SHA-256(當日鹽 | IP)，不含 IP 原值，每分鐘整批換新。
+// 多台機器時各算各的（上限會變寬鬆），對擋灌假資料已足夠。
+
+export const TRACK_LIMIT_PER_MINUTE = 60;
+
+export class MinuteLimiter {
+  private minute = -1;
+  private counts = new Map<string, number>();
+  constructor(private readonly limit: number = TRACK_LIMIT_PER_MINUTE) {}
+  /** 記一次；回傳這次是否還在上限內。 */
+  hit(key: string, now: Date = new Date()): boolean {
+    const m = Math.floor(now.getTime() / 60000);
+    if (m !== this.minute) {
+      this.minute = m;
+      this.counts.clear();
+    }
+    const n = (this.counts.get(key) ?? 0) + 1;
+    this.counts.set(key, n);
+    return n <= this.limit;
+  }
+  /** 目前這一分鐘記住的來源數（測試用）。 */
+  get size(): number {
+    return this.counts.size;
+  }
+}
+
+export const trackLimiter = new MinuteLimiter();
+
+export function rateKey(salt: string, ip: string): string {
+  return crypto.createHash("sha256").update(`rate|${salt}|${ip}`).digest("hex");
+}
 
 export async function recordPageView(
   body: PageViewInput,
   ctx: { ip: string | null; ua: string | null },
   store: TrafficStore = prismaTrafficStore,
   now: Date = new Date(),
+  limiter: MinuteLimiter = trackLimiter,
 ): Promise<TrackOutcome> {
   if (isBot(ctx.ua)) return "bot";
   const path = cleanPath(body?.path);
@@ -138,6 +173,7 @@ export async function recordPageView(
   const ua = ctx.ua as string;
   const day = taipeiDay(now);
   const salt = await store.saltFor(day);
+  if (!limiter.hit(rateKey(salt, ctx.ip ?? ""), now)) return "limited";
   await store.insert({
     day,
     path,
@@ -148,6 +184,34 @@ export async function recordPageView(
     visitorHash: visitorHash(salt, ctx.ip ?? "", ua),
   });
   return "recorded";
+}
+
+// ── 保留期 ─────────────────────────────────────────────────────
+// page_views 保留 PAGE_VIEW_RETENTION_MONTHS 個月（隱私頁 /privacy#traffic 寫的期限），
+// 在每日清除排程（scheduler.scheduleDataExpiry，03:00）刪掉；traffic_salts 只留當天。
+
+import { PAGE_VIEW_RETENTION_MONTHS } from "@/lib/traffic-retention";
+export { PAGE_VIEW_RETENTION_MONTHS };
+
+/** 保留的第一天（台北日期）：今天往前推 N 個月的同一天；月底不存在時取該月最後一天。 */
+export function retentionCutoff(now: Date, months: number = PAGE_VIEW_RETENTION_MONTHS): string {
+  const [y, m, d] = taipeiDay(now).split("-").map(Number);
+  const total = y * 12 + (m - 1) - months;
+  const ty = Math.floor(total / 12);
+  const tm = total % 12; // 0-based
+  const last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+  return `${ty}-${String(tm + 1).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
+}
+
+export interface TrafficPurgeDb {
+  pageView: { deleteMany(args: { where: { day: { lt: string } } }): Promise<{ count: number }> };
+  trafficSalt: { deleteMany(args: { where: { day: { not: string } } }): Promise<{ count: number }> };
+}
+
+export async function purgeTraffic(db: TrafficPurgeDb, now: Date = new Date()) {
+  const views = await db.pageView.deleteMany({ where: { day: { lt: retentionCutoff(now) } } });
+  const salts = await db.trafficSalt.deleteMany({ where: { day: { not: taipeiDay(now) } } });
+  return { pageViews: views.count, salts: salts.count };
 }
 
 let cachedSalt: { day: string; salt: string } | null = null;

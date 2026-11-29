@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/site/site-chrome";
 import { COMPANY } from "@/content/site";
 import { LEAD_RETENTION_YEARS } from "@/lib/lead-rules";
+import { PAGE_VIEW_RETENTION_MONTHS } from "@/lib/traffic-retention";
 import { ANALYTICS_TOOLS } from "@/components/site/analytics";
 
 export const metadata: Metadata = {
@@ -72,6 +73,7 @@ export default function PrivacyPage() {
               <li>
                 不保存 IP。為了計算「當天有幾位不同的訪客」，我們把 IP 和瀏覽器資訊加上一組每天更換的隨機值，換算成無法還原的代碼；隨機值隔天就刪除，所以無法跨日辨認同一個人，也無法用來識別您的身分。
               </li>
+              <li>這些瀏覽紀錄保存 {PAGE_VIEW_RETENTION_MONTHS} 個月，到期後在每日清除時刪除。同一來源短時間內送出過多紀錄時，超過的部分不記錄。</li>
               <li>明顯的搜尋引擎爬蟲與自動程式不列入統計。瀏覽器開啟「不要追蹤」（Do Not Track 或 Global Privacy Control）時，我們不送出這筆紀錄。</li>
               <li>
                 瀏覽期間，網頁會在您的瀏覽器分頁暫存（sessionStorage，關閉分頁就消失）這次進站的頁面、來源網域、utm 參數和最後讀過的文章。只有當您送出詢問表單時，這幾項才會和詢問一起送出，讓我們知道哪篇文章帶來詢問。

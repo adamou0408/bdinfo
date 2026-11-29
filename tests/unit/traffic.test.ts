@@ -15,6 +15,12 @@ import {
   cleanPath,
   cleanUtm,
   deviceOf,
+  MinuteLimiter,
+  PAGE_VIEW_RETENTION_MONTHS,
+  purgeTraffic,
+  rateKey,
+  retentionCutoff,
+  TRACK_LIMIT_PER_MINUTE,
   isBot,
   recordPageView,
   referrerHost,
@@ -124,6 +130,57 @@ describe("recordPageView", () => {
     expect(await recordPageView({ path: "/" }, { ip: "1.1.1.1", ua: "Googlebot/2.1" }, store)).toBe("bot");
     expect(await recordPageView({ path: "/dashboard" }, { ip: "1.1.1.1", ua: CHROME }, store)).toBe("ignored");
     expect(store.rows).toHaveLength(0);
+  });
+});
+
+describe("rate limit", () => {
+  it("records up to the limit per IP per minute, then stops writing", async () => {
+    const store = fakeStore();
+    const limiter = new MinuteLimiter(3);
+    const t = new Date("2026-11-29T03:00:10Z");
+    const ctx = { ip: "198.51.100.7", ua: CHROME };
+    const outs = [];
+    for (let i = 0; i < 5; i++) outs.push(await recordPageView({ path: "/" }, ctx, store, t, limiter));
+    expect(outs).toEqual(["recorded", "recorded", "recorded", "limited", "limited"]);
+    expect(store.rows).toHaveLength(3);
+    // 換一個 UA 也算同一個 IP，不能繞過
+    expect(await recordPageView({ path: "/" }, { ip: "198.51.100.7", ua: IPHONE }, store, t, limiter)).toBe("limited");
+    // 別的 IP 不受影響
+    expect(await recordPageView({ path: "/" }, { ip: "198.51.100.8", ua: CHROME }, store, t, limiter)).toBe("recorded");
+    // 下一分鐘重新計算
+    expect(await recordPageView({ path: "/" }, ctx, store, new Date("2026-11-29T03:01:00Z"), limiter)).toBe("recorded");
+  });
+  it("keys on a salted hash, never the raw IP", () => {
+    const limiter = new MinuteLimiter(2);
+    const key = rateKey("salt-x", "198.51.100.7");
+    expect(key).toMatch(/^[0-9a-f]{64}$/);
+    expect(key).not.toContain("198.51.100.7");
+    expect(rateKey("salt-y", "198.51.100.7")).not.toBe(key);
+    expect(limiter.hit(key)).toBe(true);
+    expect(limiter.size).toBe(1);
+  });
+  it("default limit is 60 per minute", () => {
+    expect(TRACK_LIMIT_PER_MINUTE).toBe(60);
+  });
+});
+
+describe("retention", () => {
+  it("keeps 13 months, clamping month ends", () => {
+    expect(PAGE_VIEW_RETENTION_MONTHS).toBe(13);
+    expect(retentionCutoff(new Date("2026-11-29T03:00:00Z"))).toBe("2025-10-29");
+    // 台北已是 2026-03-31（UTC 還在 30 日）→ 13 個月前的 2025-02 沒有 31 日
+    expect(retentionCutoff(new Date("2026-03-30T17:00:00Z"))).toBe("2025-02-28");
+    expect(retentionCutoff(new Date("2026-01-15T00:00:00Z"), 1)).toBe("2025-12-15");
+  });
+  it("purgeTraffic deletes old page views and every salt except today's", async () => {
+    const db = {
+      pageView: { deleteMany: jest.fn(async () => ({ count: 4 })) },
+      trafficSalt: { deleteMany: jest.fn(async () => ({ count: 1 })) },
+    };
+    const r = await purgeTraffic(db, new Date("2026-11-29T03:00:00Z"));
+    expect(r).toEqual({ pageViews: 4, salts: 1 });
+    expect(db.pageView.deleteMany).toHaveBeenCalledWith({ where: { day: { lt: "2025-10-29" } } });
+    expect(db.trafficSalt.deleteMany).toHaveBeenCalledWith({ where: { day: { not: "2026-11-29" } } });
   });
 });
 
