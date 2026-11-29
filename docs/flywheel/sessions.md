@@ -23,3 +23,4 @@
 | 主1-審3 | session_01W8bP5HXiTKBkz7znpkgX4f | 主1 | 審視：團圓離第一個真實開團還缺什麼 | adamou0408/yuanxin: claude/review-tuan | 進行中（2026-11-29 開） |
 | 主1-建14 | session_01W8bP5JDwQMWW35yASfMMZD | 主1 | 建置：示範站導流（estate、parking、emo，只開 PR） | 各 repo claude/demo-links | 子工作階段做完 emo（adamou0408/emo#3）；estate、parking 它沒權限，由主1 直接做（adamou0408/estate#2、adamou0408/parking#3）。三個 PR 等決策單「合併政策」；封存（2026-11-29） |
 | 主1-建15 | session_01W8bP5HJeAHPVHfu2B5xk1c | 主1 | 建置：地政線上申辦前文件檢查（文章草稿＋示範頁） | claude/land-online-precheck | 進行中（2026-11-29 開） |
+| 主1-建16 | session_01W8bP5LGNZwKQGfDyhMKcAv | 主1 | 建置：詢問表單 4 欄＋文章結尾「哪些情況不適合找我們」 | claude/trust-form | 完成，PR #13 合併上線（77438aa），已回報主1（2026-11-29） |
