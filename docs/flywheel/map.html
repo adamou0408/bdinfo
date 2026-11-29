@@ -50,10 +50,14 @@ td.line{font-weight:700;white-space:nowrap}
 .tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
 .tr .rec{color:var(--accent);font-weight:500}
 code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:.6rem 0}
+.diagram pre.mermaid{margin:0;background:transparent;min-width:860px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin:.4rem 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #0003}
 </style>
 
 <div class="wrap">
-  <div class="meta">更新 2026-11-29 14:50（台北）· AI 每日 09:23 檢查後更新</div>
+  <div class="meta">更新 2026-11-29 15:40（台北）· AI 每日 09:23 檢查後更新</div>
   <h1>詔雲全地圖</h1>
   <p class="muted">一頁看完：你什麼時候坐下來處理哪一批、每條產品線走到哪、有哪些取捨要一起討論。細節在 bdinfo 的 <code>docs/OWNER-TODO.md</code>。</p>
 
@@ -63,6 +67,112 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);
     <div class="kpi"><b>0</b><span>網站詢問（表單今天剛上線）</span></div>
     <div class="kpi"><b>17</b><span>已接上飛輪的 repo</span></div>
   </div>
+
+  <h2>系統導讀：使用者 → 入口 → 方案 → 資料 → 詔雲</h2>
+  <p class="muted">一張圖看懂誰來、從哪裡進來、用什麼方案、資料存在哪、詔雲怎麼運作。顏色是現況。</p>
+  <div class="legend"><span><i style="background:#c9ecd4"></i>已上線</span><span><i style="background:#cfe0f7"></i>建置中</span><span><i style="background:#fbe3b5"></i>卡在你那邊</span><span><i style="background:#e6e8ec"></i>暫停／只回應訊號</span></div>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph U["使用者"]
+    U1["團購主（網紅）"]:::wait
+    U2["廠商"]:::wait
+    U3["消費者"]:::wait
+    U4["傳產與中小企業老闆"]:::live
+    U5["地政士・地政機關"]:::paused
+    U6["講師・人資"]:::paused
+  end
+  subgraph E["入口（自有流量）"]
+    E1["aixmoment.com<br/>3 篇團購文"]:::live
+    E2["biz.aixmoment.com<br/>6 篇文章＋詢問表單"]:::live
+    E3["Aixmoment 粉專"]:::wait
+    E4["團圓 LINE 官方帳號"]:::wait
+    E5["示範站導流<br/>estate・parking・emo"]:::live
+    E6["合夥人轉介"]:::paused
+    E7["開團頁分享"]:::build
+  end
+  subgraph P["方案"]
+    P1["團圓<br/>累積核心"]:::build
+    P2["接案：網站・系統・ERP"]:::live
+    P3["印鑑比對<br/>地端・年度授權"]:::paused
+    P4["心靈健身房"]:::paused
+  end
+  subgraph D["資料"]
+    D1[("團圓 DB<br/>訂單事件・瀏覽・來源")]:::build
+    D2[("bdinfo CRM<br/>名單・詢問・流量")]:::live
+    D3[("emo D1<br/>匿名次數")]:::live
+    D4[("事務所電腦<br/>資料不出門")]:::paused
+  end
+  subgraph Z["詔雲"]
+    Z1["Adam<br/>決策單・待辦批次"]
+    Z2["AI 主工作階段<br/>每日 09:23"]
+    Z3["子工作階段<br/>各 repo"]
+  end
+  U1 --> E1 --> P1
+  U2 --> E1
+  U3 --> E7 --> P1
+  U1 --> E4 --> P1
+  U4 --> E2 --> P2
+  E5 --> E2
+  U5 --> E6 --> P3
+  U6 --> P4
+  E3 -.-> E1
+  P1 --> D1
+  P2 --> D2
+  P4 --> D3
+  P3 --> D4
+  D1 -->|每週數字| Z2
+  D2 -->|詢問・流量| Z2
+  Z2 -->|一對一回覆| U4
+  Z2 <-->|選擇題・結果| Z1
+  Z2 --> Z3 -->|合併上線| P1
+  Z3 --> E1
+  classDef live fill:#c9ecd4,stroke:#2f7a4a,color:#10241a
+  classDef build fill:#cfe0f7,stroke:#2b5ea8,color:#0f1d33
+  classDef wait fill:#fbe3b5,stroke:#a36b00,color:#2b1d00
+  classDef paused fill:#e6e8ec,stroke:#7a8494,color:#20262e
+  </pre></div>
+
+  <h2>資料流：每一筆資料從哪來、到哪去</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph S["產生"]
+    S1["開團頁瀏覽"]:::build
+    S2["消費者下單"]:::live
+    S3["網站詢問表單"]:::live
+    S4["文章瀏覽（無 cookie）"]:::live
+    S5["政府公開名單<br/>商工・地政士"]:::live
+    S6["emo 練習次數・匿名投稿"]:::live
+  end
+  subgraph K["存放"]
+    K1[("團圓 DB<br/>只新增的訂單事件")]
+    K2[("bdinfo CRM")]
+    K3[("emo D1")]
+  end
+  subgraph R["誰讀、做什麼"]
+    R1["團主・廠商後台<br/>分潤・出貨・對帳"]
+    R2["跨團總表<br/>成團率・商品表現"]:::build
+    R3["AI 每日檢查<br/>回詢問・寫週報"]
+    R4["全地圖・決策單<br/>給 Adam"]
+    R5["新題目・新內容主題"]
+  end
+  S1 --> K1
+  S2 --> K1
+  S3 --> K2
+  S4 --> K2
+  S5 --> K2
+  S6 --> K3
+  K1 --> R1
+  K1 --> R2
+  K2 --> R3
+  R2 --> R4
+  R3 --> R4
+  K3 --> R5
+  R3 --> R5
+  R5 -.下一批文章.-> S4
+  classDef live fill:#c9ecd4,stroke:#2f7a4a,color:#10241a
+  classDef build fill:#cfe0f7,stroke:#2b5ea8,color:#0f1d33
+  </pre></div>
+  <p class="muted">保留期：bdinfo 名單最後往來滿 2 年刪除、流量 13 個月；團圓訂單事件只新增不刪改；emo 不存對話內容。</p>
 
   <h2>你的待辦：分四批，一次處理一批</h2>
   <p class="muted">按解鎖的東西排序。每批做完回 AI 一句「第 X 批好了」，AI 會逐項驗證並接手後續。</p>
