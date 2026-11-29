@@ -53,7 +53,7 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);
 </style>
 
 <div class="wrap">
-  <div class="meta">更新 2026-11-29 14:40（台北）· AI 每日 09:23 檢查後更新</div>
+  <div class="meta">更新 2026-11-29 14:50（台北）· AI 每日 09:23 檢查後更新</div>
   <h1>詔雲全地圖</h1>
   <p class="muted">一頁看完：你什麼時候坐下來處理哪一批、每條產品線走到哪、有哪些取捨要一起討論。細節在 bdinfo 的 <code>docs/OWNER-TODO.md</code>。</p>
 
@@ -110,7 +110,7 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);
     <thead><tr><th>產品線</th><th>作品</th><th>現況</th><th>AI 正在做</th><th>卡在</th><th>下一個里程碑</th></tr></thead>
     <tbody>
       <tr><td class="line">地政／代書</td><td>印鑑比對（主力）、詔代書、圖轉文、繼承表（暫停）</td><td><span class="tag t-ok">有收入</span> 1 個機關；事務所交付包已備好</td><td>—</td><td>合夥人拿到資料包（L1）；交付包 PR 等你同意合併</td><td>第一家事務所 14 天試用</td></tr>
-      <tr><td class="line">自有流量</td><td>biz 文章區、Aixmoment 粉專、官網導流</td><td><span class="tag t-run">建置中</span></td><td>文章區＋首批 6 篇＋流量統計；官網加導流連結</td><td>粉專要 Meta App（第 2 批）</td><td>每週 1 篇文章＋3 篇貼文開始累積</td></tr>
+      <tr><td class="line">自有流量（主力）</td><td>biz 文章區、Aixmoment 粉專、官網導流</td><td><span class="tag t-run">建置中</span></td><td>文章區＋首批 6 篇＋流量統計（官網導流已上線）</td><td>粉專要 Meta App（第 2 批）</td><td>每週 1 篇文章＋3 篇貼文開始累積</td></tr>
       <tr><td class="line">接案網站 biz</td><td>biz.aixmoment.com＋CRM</td><td><span class="tag t-ok">上線</span> 詢問表單、名單、後台</td><td>—</td><td>AI 讀詢問的金鑰（第 1 批）</td><td>第一則網站詢問被 AI 在 1 個工作天內回覆</td></tr>
       <tr><td class="line">傳產與協會</td><td>工業區協進會、輔導團</td><td><span class="tag t-wait">信已寫好</span> 第一批 3 封</td><td>—</td><td>Gmail 寄件人（第 1 批）</td><td>第一個協會回覆或給說明會時段</td></tr>
       <tr><td class="line">AI 應用</td><td>心靈健身房 emo</td><td><span class="tag t-ok">上線試點</span> 講師合作包已備好</td><td>—</td><td>講師名單（E1）</td><td>第一個講師班</td></tr>
@@ -120,31 +120,12 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--accent-soft);
     </tbody>
   </table></div>
 
-  <h2>要一起討論的取捨</h2>
+  <h2>已拍板（2026-11-29 決策單）</h2>
   <div class="tradeoffs">
-    <div class="tr">
-      <h3>合夥人的進度要不要回到 CRM？</h3>
-      <p>現在合夥人用試算表，AI 看不到地政線的洽談數，飛輪量不到。</p>
-      <p class="rec">建議：每兩週你把試算表轉給 AI 一次，AI 匯回 CRM（多花你 2 分鐘）。</p>
-      <p class="muted">替代：不追蹤，只聽你口頭回報成交。</p>
-    </div>
-    <div class="tr">
-      <h3>機關版授權金鑰在 repo 裡</h3>
-      <p>私有 repo，但拿到 repo 就能自己簽授權。</p>
-      <p class="rec">建議：先移出 repo，等機關續約時換新金鑰。</p>
-      <p class="muted">替代：立刻換，機關要提前換授權檔。</p>
-    </div>
-    <div class="tr">
-      <h3>官網 3 篇親子閱讀文章</h3>
-      <p>和「把專業做成產品」的定位無關，讀者會困惑。</p>
-      <p class="rec">建議：下架（保留在 git，可隨時還原）。</p>
-      <p class="muted">替代：保留，改放「生活」分類。</p>
-    </div>
-    <div class="tr">
-      <h3>多線並進的精力分配</h3>
-      <p>目前 AI 的開發心力：自有流量 40%、地政線交付 25%、接案網站 20%、emo 與書 15%。</p>
-      <p class="rec">建議：維持，直到任一條線出現第一個付費訊號就加碼那條。</p>
-      <p class="muted">替代：全力自有流量，其他只回應訊號。</p>
-    </div>
+    <div class="tr"><h3>開發心力</h3><p class="rec">全力自有流量；其他線只回應訊號。</p></div>
+    <div class="tr"><h3>合夥人進度</h3><p class="rec">不追蹤細節，成交或大進展時你口頭告訴 AI。</p></div>
+    <div class="tr"><h3>機關版金鑰</h3><p class="rec">先不動。</p></div>
+    <div class="tr"><h3>官網親子文章</h3><p class="rec">已下架。</p></div>
+    <div class="tr"><h3>事務所交付包</h3><p class="rec">等你 Windows 實裝通過再合併。</p></div>
   </div>
 </div>
