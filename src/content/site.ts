@@ -1,6 +1,8 @@
 // Public-site copy. Rules (see CLAUDE.md): facts only, no invented clients or metrics,
 // nothing confidential (no client/agency names, patents, internal projects).
 
+import { STARTING_PRICE } from "@/lib/pricing";
+
 export const COMPANY = {
   name: "詔雲科技",
   brand: "aixmoment",
@@ -200,7 +202,7 @@ export const FAQ = [
   },
   {
     q: "多久可以上線？費用怎麼算？",
-    a: "依範圍而定。盤點後會給你書面的範圍、時程和固定報價，不會用模糊的人天計價。",
+    a: `${STARTING_PRICE}，實際依範圍而定。盤點後會給你書面的範圍、時程和固定報價，不會用模糊的人天計價。`,
   },
   {
     q: "現有的 ERP 或 Excel 要整個換掉嗎？",
