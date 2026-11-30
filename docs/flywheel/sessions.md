@@ -34,3 +34,4 @@
 | 主1-建23 | session_01W8bP5GNgxSLqeyVvMkVgex | 主1 | 建置：emo 接上 biz 流量（不送練習內容） | adamou0408/emo#5 | 完成並上線，只送路徑不含 query；biz 只存來源網域（已確認 traffic.ts referrerHost），已封存 |
 | 主1-建24 | session_01W8bP5LGNZwKQGfDyhMKcAv | 主1 | 建置：biz 詢問表單精簡＋文章「不適合找我們」區塊（銷售心理學） | adamou0408/bdinfo#13 | 完成並部署（77438aa），已封存；起價定了要填 SMALL_JOB_BUDGET_TWD |
 | 主2-建1 | session_01W8bP5KYuhk7iLvgTJ3gENY | 主2 | 建置：biz 本週文章（2026-11-30 週） | adamou0408/bdinfo#14 | 完成：「一個成品批號，多久查得到原料從哪來」上線（0a6167d），主2 驗證 200、無禁用詞，已封存（2026-11-30） |
+| 主2-研1 | session_01W8bP5JD3qMhJhtDnryArBD | 主2 | 研究：團主公開抱怨（Dcard、PTT、Threads 等），驗證團圓外部連結團的拉力 | claude/festive-gauss-41mzig-host-pains | 進行中（2026-11-30 開） |
