@@ -37,3 +37,4 @@
 | 主2-研1 | session_01W8bP5JD3qMhJhtDnryArBD | 主2 | 研究：團主公開抱怨（Dcard、PTT、Threads 等），驗證團圓外部連結團的拉力 | claude/festive-gauss-41mzig-host-pains | 完成 8a9bdc3d（44 則團主痛點），主2 讀過合併、封存（2026-11-30） |
 | 主2-建2 | session_01W8bP5LvFNkJKWieD8vQrKN | 主2 | 建置：biz 公開起價（15 萬起含稅、3 萬以下不接） | bdinfo main 開分支 | 進行中（2026-11-30 開） |
 | 主2-建3 | session_01W8bP5KdCfeDm3dwY6UM4rh | 主2 | 建置：各 repo 的 CLAUDE.md 與 STATUS.md 加「待同步回 bdinfo」清單（不含 yuanxin、signoff） | 各 repo；交接 claude/festive-gauss-41mzig-sync-lists | 進行中（2026-11-30 開） |
+| 主2-建4 | session_01W8bP5HwmpWPnXSQt4Un6rU | 主2 | 建置：團圓團主服務 S5 帶貨成績單 → S6 開團前檢核 → S7 訂閱通知（Adam 11/30：三項都排） | adamou0408/yuanxin: claude/host-services | 進行中（2026-11-30 開；S4 後續 PR 合併前只寫目標檔） |
