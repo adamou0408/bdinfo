@@ -35,3 +35,4 @@
 | 主1-建24 | session_01W8bP5LGNZwKQGfDyhMKcAv | 主1 | 建置：biz 詢問表單精簡＋文章「不適合找我們」區塊（銷售心理學） | adamou0408/bdinfo#13 | 完成並部署（77438aa），已封存；起價定了要填 SMALL_JOB_BUDGET_TWD |
 | 主2-建1 | session_01W8bP5KYuhk7iLvgTJ3gENY | 主2 | 建置：biz 本週文章（2026-11-30 週） | adamou0408/bdinfo#14 | 完成：「一個成品批號，多久查得到原料從哪來」上線（0a6167d），主2 驗證 200、無禁用詞，已封存（2026-11-30） |
 | 主2-研1 | session_01W8bP5JD3qMhJhtDnryArBD | 主2 | 研究：團主公開抱怨（Dcard、PTT、Threads 等），驗證團圓外部連結團的拉力 | claude/festive-gauss-41mzig-host-pains | 完成 8a9bdc3d（44 則團主痛點），主2 讀過合併、封存（2026-11-30） |
+| 主2-建2 | session_01W8bP5LvFNkJKWieD8vQrKN | 主2 | 建置：biz 公開起價（15 萬起含稅、3 萬以下不接） | bdinfo main 開分支 | 進行中（2026-11-30 開） |
