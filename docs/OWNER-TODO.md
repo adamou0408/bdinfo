@@ -130,9 +130,9 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - 其餘項目（帳號日、社群、LINE、sgn）**暫緩**，有需要時 AI 會再提出。
 
 ## 🗑️ 刪除兩個 repo（Adam 2026-11-30 決定，約 3 分鐘，AI 沒有刪除權限）
-- [ ] **R1 刪除 adamou0408/airticket**（公開 repo，規格文件裡有家人真名，先刪這個）：打開 https://github.com/adamou0408/airticket/settings → 拉到最下面 Danger Zone → **Delete this repository** → 照畫面輸入 `adamou0408/airticket` → 確認。
-- [ ] **R2 刪除 adamou0408/docterserch**：https://github.com/adamou0408/docterserch/settings → 同上，輸入 `adamou0408/docterserch`。
-- 刪除無法復原。做完在對話說一聲，AI 會從作品集與全地圖移除這兩項。
+- [x] **R1 刪除 adamou0408/airticket**（公開 repo，規格文件裡有家人真名，先刪這個）：打開 https://github.com/adamou0408/airticket/settings → 拉到最下面 Danger Zone → **Delete this repository** → 照畫面輸入 `adamou0408/airticket` → 確認。
+- [x] **R2 刪除 adamou0408/docterserch**：https://github.com/adamou0408/docterserch/settings → 同上，輸入 `adamou0408/docterserch`。
+- 2026-11-30 Adam 回報已刪除（瀏覽器開啟為 404）；作品集與全地圖已移除。
 
 ## 🌐 讓 AI 幫你操作瀏覽器（做一次就好，約 3 分鐘）
 之後的帳號申請、部署、DNS 設定，AI 可以在 Claude 桌面版內建的瀏覽器裡幫你操作，你只要輸入密碼和驗證碼。先完成這一步，讓雲端的 AI 連到你的電腦：
