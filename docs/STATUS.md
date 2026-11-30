@@ -7,6 +7,7 @@
 - **公司共用層（2026-11-29）**：biz 可收其他網站（aixmoment.com 與白名單子網域）的流量（`/t.js` → `/api/track`，帶 site）與詢問（`/api/inquiries` 跨站，帶 source_site）；週報與後台依網站分組。各網站要加的一行與 CSP：`docs/handoff/shared-intake.md`。
 - **詢問表單精簡＋文章結尾誠實區塊（2026-11-29）**：表單 4 個必填（稱呼、email 或電話、行業、一句話需求），表單上方寫「1 個工作天內回覆」「第一次 30 分鐘線上盤點，不推銷」；每篇 /notes 結尾共用「哪些情況不適合找我們」＋一個行動呼籲。API 向下相容舊欄位。交接：`docs/handoff/trust-form.md`。
 - **本週文章（2026-11-30）**：`/notes/batch-trace-drill`「一個成品批號，多久查得到原料從哪來：自己先做一次追溯演練」（傳產實務，引用全國法規資料庫《食品及其相關產品追溯追蹤系統管理辦法》第 4、8 條）。正式文章現在可連 gov.tw 當資料來源（`tests/unit/notes.test.ts`）。截圖 `docs/handoff/note-batch-trace-*.png`。
+- **起價上線（2026-11-30）**：Adam 決策單定「單一流程工具 15 萬元起（含稅，含安裝與教育訓練）；3 萬元以下的一次性小改不接」。首頁「合作流程」下方與每篇文章結尾行動按鈕上方同一行：「單一流程工具 15 萬元起（含稅，含安裝與教育訓練），30 分鐘盤點後給書面報價。」文章結尾第 2 點改為「預算在 30,000 元以下的一次性小改」。改價只改 `src/lib/pricing.ts`。截圖 `docs/design-review/starting-price/`。
 - 地政線：地政士名單匯入、合夥人資料包、印鑑比對示範影片已完成。
 - **新（未上線）**：地政「線上申辦前文件檢查」需求測試。文章是草稿（`src/content/notes/online-filing-precheck.md`，`draft: true`，不會出現在正式站）；示範頁 `/demo/land-precheck`（虛構資料、noindex、不在導覽）。交接見 `docs/handoff/land-online-precheck.md`。
 
@@ -14,6 +15,6 @@
 1. 合夥人看審閱稿 `docs/outreach/land/online-precheck-draft.md`（OWNER-TODO L2），依回饋改稿後拿掉 `draft: true` 上線。
 2. 看 `/demo/land-precheck` 流量與 `utmCampaign = land-online` 的詢問，判斷這個需求值不值得做。
 3. 各網站（官網、estate、parking、emo、tuan）照 `docs/handoff/shared-intake.md` 接上 `/t.js` 與詢問 API（在各自 repo 做）。
-4. Adam 在決策單定起價區間後，填 `src/components/site/not-a-fit.tsx` 的 `SMALL_JOB_BUDGET_TWD`（文章結尾第 2 點會改成「預算在 N 元以下的一次性小改」）。4 週後比較文章閱讀→填表比例（見 trust-form.md）。
+4. 起價已上線（2026-11-30）。4 週後（約 2026-12-28）比較文章閱讀→填表比例與詢問是否符合起價（見 trust-form.md）。
 5. 下週文章：照 `docs/handoff/owned-traffic.md`「之後 AI 怎麼新增一篇文章」，主題避開現有 8 篇。
 6. 其他進行中事項見 `docs/flywheel/sessions.md` 與 `docs/OWNER-TODO.md`。

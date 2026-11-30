@@ -11,6 +11,7 @@
 | 文章結尾共用區塊 | 「哪些情況不適合找我們」3 點（24 小時駐點維運、一次性小改、要求保證營收成長）＋一個按鈕「填詢問表單」→ `/#contact`（有 campaign 帶 utm）。取代原本文章頁的行動區，所有文章自動套用 | `src/components/site/not-a-fit.tsx`、`src/app/notes/[slug]/page.tsx` |
 | 隱私頁 | 詢問收集的資料改成「稱呼、email 或電話、行業、想解決的事」 | `src/app/privacy/page.tsx` |
 | 沒加價格 | 起價區間等 Adam 在決策單定。第 2 點的預算數字由 `SMALL_JOB_BUDGET_TWD` 控制：`null`（現在）時寫「只改一個欄位、一張報表的一次性小改」，不在正式站露出 `{{待補}}`；填數字後自動變「預算在 N 元以下的一次性小改」 | `not-a-fit.tsx` |
+| 起價（2026-11-30 補） | Adam 定 15 萬元起（含稅，含安裝與教育訓練）、3 萬元以下小改不接。`SMALL_JOB_BUDGET_TWD = 30000` 與起價一行 `STARTING_PRICE_LINE` 移到 `src/lib/pricing.ts`；文章結尾在按鈕上方、首頁在「合作流程」下方各一行，文字相同 | `src/lib/pricing.ts` |
 
 ## 量法（sales-psychology.md 第 4、5 項）
 - 文章閱讀→填表比例：上線日前後各 4 週，用 `GET /api/traffic/weekly` 的 `noteViews` 與有 `noteSlug` 的詢問數比較；樣本小，只看方向。

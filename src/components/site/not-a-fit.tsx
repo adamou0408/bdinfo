@@ -2,12 +2,8 @@
 // 依據：docs/strategy/sales-psychology.md「可信度與雙面訊息」。文章不要各自手寫這段。
 
 import Link from "next/link";
+import { SMALL_JOB_BUDGET_TWD, STARTING_PRICE_LINE } from "@/lib/pricing";
 
-/**
- * 一次性小改的預算下限（新台幣，含稅）。等 Adam 在決策單定起價區間後填入，例如 30000。
- * 還沒定（null）時不寫數字，避免對外出現 {{待補}}。
- */
-export const SMALL_JOB_BUDGET_TWD: number | null = null;
 
 export function notAFitReasons(budget: number | null = SMALL_JOB_BUDGET_TWD): { title: string; detail: string }[] {
   return [
@@ -45,7 +41,10 @@ export function NotAFit({ campaign }: { campaign?: string | null }) {
           </li>
         ))}
       </ul>
-      <p className="mt-5 border-t border-brand-100 pt-4 text-sm leading-relaxed text-ink-700">
+      <p className="mt-5 border-t border-brand-100 pt-4 text-sm font-medium leading-relaxed text-ink-900">
+        {STARTING_PRICE_LINE}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-700">
         不是以上情況，就用一句話告訴我們想解決的事。1 個工作天內回覆，第一次 30 分鐘線上盤點，不推銷。
       </p>
       <Link

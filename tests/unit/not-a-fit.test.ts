@@ -22,3 +22,13 @@ describe("NotAFit", () => {
     expect(notAFitReasons(30000)[1].title).toBe("預算在 30,000 元以下的一次性小改");
   });
 });
+
+describe("starting price", () => {
+  it("shows the tax-inclusive starting price above the single call to action, and the 30,000 floor", () => {
+    const html = renderToStaticMarkup(createElement(NotAFit, {}));
+    expect(html).toContain("單一流程工具 15 萬元起（含稅，含安裝與教育訓練），30 分鐘盤點後給書面報價。");
+    expect(html.indexOf("15 萬元起")).toBeLessThan(html.indexOf("<a "));
+    expect(html).toContain("預算在 30,000 元以下的一次性小改");
+    expect(html.match(/<a /g)).toHaveLength(1);
+  });
+});
