@@ -14,3 +14,4 @@
 | 2026-11-29 | Adam 問「每個決定要不要化身該領域專家」 | 誰做過、機制 | 加「領域專家審查」：給子代理該領域清單與一手來源；錯了會賠錢或違法時找真人專家 |
 | 2026-11-30 | Adam 早上在決策單送出 2 題，主2 交接後喚醒沒接到，到晚上 Adam 說「決策頁沒有問答」才發現；還跟 Adam 說「請去選」 | 對方（Adam 的狀態） | 每次叫 Adam 去決策單前、以及每日檢查第 0 步，先 Artifact read 看有沒有 submitted；交接後的主工作階段第一輪就讀一次 |
 | 2026-11-30 | Adam 問「只開 tuan repo 時，那裡的 AI 怎麼知道我們的決策？」：當天的決定只送到子工作階段，還沒進 yuanxin main | 對方（只開單一 repo 的 Adam 與那裡的 AI） | 飛輪檢查加「決定往下游寫」「往上游同步」；新專案模板加「待同步回 bdinfo」清單 |
+| 2026-11-30 | vlm 的 smoke 從 11/29 起紅，原因是 GitHub 的 ubuntu-latest 改指 Ubuntu 26.04、Playwright 1.60 不支援；docterserch、airticket 的紅燈可能同因 | 時效（外部平台預設會變） | CI 的 runs-on 固定版本（例 ubuntu-24.04）；升 Playwright 時一起確認 runner |
