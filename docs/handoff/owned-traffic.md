@@ -80,7 +80,7 @@ Authorization: Bearer <INTAKE_API_TOKEN>
 3. 寫作規則（測試會擋一部分）：
    - 600–1,000 字；禁用詞見 `src/services/content-generator.ts` 的 `BANNED_WORDS`；沒有來源的百分比不要寫（或寫 `{{待補}}`）。
    - 不寫客戶、機關、競品、Adam 任職公司的名稱；事實只用 `docs/portfolio-overview.md` 和查得到的公開資料，不捏造客戶或數字。
-   - 內文不放行動呼籲（文末已經有一個「預約 30 分鐘流程盤點」）；連結只能連到 aixmoment.com 或站內。
+   - 內文不放行動呼籲（文末已經有一個「預約 30 分鐘流程盤點」）；連結只能連到 aixmoment.com、站內，或當資料來源引用的政府網站（gov.tw，文末「資料來源：」）。
    - 地政文章只講實務，產品最多一句，並寫「以承辦的地政事務所為準」。
    - 文末的「（AI 協助撰寫）」頁面會自動加，不用寫在檔案裡。
 4. 檢查：`npx jest tests/unit/notes.test.ts`（字數、禁用詞、連結、地政規則）和 `npm run build`（frontmatter 錯誤會讓建置失敗）。

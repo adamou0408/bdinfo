@@ -55,8 +55,9 @@ describe("published notes", () => {
     expect(len).toBeLessThanOrEqual(1000);
     expect(n.description.length).toBeLessThanOrEqual(120);
     for (const w of FORBIDDEN) expect(text).not.toContain(w);
-    // 連結只能連到自己的網站
-    for (const m of Array.from(n.body.matchAll(/\]\(([^)]+)\)/g))) expect(m[1]).toMatch(/^(\/|#|https:\/\/([a-z0-9-]+\.)?aixmoment\.com)/);
+    // 連結只能連到自己的網站，或當來源引用的政府網站（gov.tw）
+    for (const m of Array.from(n.body.matchAll(/\]\(([^)]+)\)/g)))
+      expect(m[1]).toMatch(/^(\/|#|https:\/\/([a-z0-9-]+\.)*(aixmoment\.com|gov\.tw)\/)/);
   });
 
   it("land notes stay practical: the product gets one sentence at most", () => {
