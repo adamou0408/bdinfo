@@ -130,7 +130,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - 其餘項目（帳號日、社群、LINE、sgn）**暫緩**，有需要時 AI 會再提出。
 
 ## 團圓 S7 開工前的手機測試（約 2 分鐘，不急，12-07 前做即可）
-- [ ] **T7 確認 LINE 加好友連結在手機打得開**：找任一個公開的 LINE 官方帳號加好友網址（格式 `https://line.me/R/ti/p/@帳號`），① 貼到 LINE 任一聊天室點一次 ② 用 Safari 或 Chrome 打開一次。兩次都應該跳到「加入好友」畫面。在對話告訴 AI「兩個都可以」或哪一個不行。
+- [ ] **T7 確認 LINE 加好友連結在手機打得開**：找任一個公開的 LINE 官方帳號加好友網址（格式 `https://line.me/R/ti/p/@帳號`），① 貼到 LINE 任一聊天室點一次 ② 用 Safari 或 Chrome 打開一次。兩次都應該跳到「加入好友」畫面。在對話告訴 AI「兩個都可以」或哪一個不行。 12-07 之後再多做一步：用手機打開 https://tuan.aixmoment.com/u/xiaoman-lab 按「加 LINE 好友」按鈕，應該開到 LINE 並顯示「找不到帳號」（示範帳號是虛構的）；如果開到真實的帳號，告訴 AI。
 
 ## 🗑️ 刪除兩個 repo（Adam 2026-11-30 決定，約 3 分鐘，AI 沒有刪除權限）
 - [x] **R1 刪除 adamou0408/airticket**（公開 repo，規格文件裡有家人真名，先刪這個）：打開 https://github.com/adamou0408/airticket/settings → 拉到最下面 Danger Zone → **Delete this repository** → 照畫面輸入 `adamou0408/airticket` → 確認。
