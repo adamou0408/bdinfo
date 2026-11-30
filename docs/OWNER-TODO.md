@@ -74,6 +74,11 @@
 - [ ] 補：上一筆的交付日與授權到期日、報價有效期、付款與驗收方式、教育訓練時數（回給 AI 即可，約 2 分鐘）。
 - [ ] **L3（現在可做，3 分）**：把 aixmoment/sealcompare `docs/agency/` 轉給合夥人（先問已成交機關的 partner-questions）。
 
+## 簽核平台 sgn（2026-11-30 由 sgn 主工作階段同步；細節與步驟問 sgn 主工作階段或看 signoff-platform `docs/STATUS.md`）
+- [ ] **S1 打版本標籤 v0.1.11**（v0.1.9、v0.1.10 也待確認有沒有打）。
+- [ ] **S2 用 v0.1.11 在開發機實測 Docker 版**，並在私人設定 repo 提交主機標記 `config/environment`（測試或正式）；測試項目見 signoff-platform `feature-15-docker.md` §4 第 20–27 項。
+- [ ] **S3 提供正式環境 AD 唯讀帳號**（帳密只放私人設定或環境變數，不貼對話）。
+
 ## ⚠️ 資安提醒
 - [ ] （不急）Cloudflare Pages 的 aixmoment.com 與 parking 專案：`RESEND_API_KEY` 已不再使用，可到 Settings → Variables and Secrets 刪除（RESEND_API_KEY（官網、parking））。
 - 合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3) 和清除 git 歷史：已由 A5「改成私有」取代。repo 改私有後，#3 不急，AI 會在下次整理分支時一併處理。
