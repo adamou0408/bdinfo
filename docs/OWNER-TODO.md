@@ -129,6 +129,9 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 3. **L1 把機關採購包與名單私下交給合夥人**（約 10 分鐘）：下一筆收入主攻其他地政機關，要合夥人先開口。
 - 其餘項目（帳號日、社群、LINE、sgn）**暫緩**，有需要時 AI 會再提出。
 
+## 團圓 S7 開工前的手機測試（約 2 分鐘，不急，12-07 前做即可）
+- [ ] **T7 確認 LINE 加好友連結在手機打得開**：找任一個公開的 LINE 官方帳號加好友網址（格式 `https://line.me/R/ti/p/@帳號`），① 貼到 LINE 任一聊天室點一次 ② 用 Safari 或 Chrome 打開一次。兩次都應該跳到「加入好友」畫面。在對話告訴 AI「兩個都可以」或哪一個不行。
+
 ## 🗑️ 刪除兩個 repo（Adam 2026-11-30 決定，約 3 分鐘，AI 沒有刪除權限）
 - [x] **R1 刪除 adamou0408/airticket**（公開 repo，規格文件裡有家人真名，先刪這個）：打開 https://github.com/adamou0408/airticket/settings → 拉到最下面 Danger Zone → **Delete this repository** → 照畫面輸入 `adamou0408/airticket` → 確認。
 - [x] **R2 刪除 adamou0408/docterserch**：https://github.com/adamou0408/docterserch/settings → 同上，輸入 `adamou0408/docterserch`。
