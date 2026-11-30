@@ -110,3 +110,5 @@
 5. 只有在出現真實訊號時才開子工作階段（見「拉式原則」）。同時最多 3 個。
 6. 需要 Adam 決定的事，累積起來，一次用選項問。
 7. 檢查這週有沒有跑過產品審視；沒有就開一個。
+8. **決定往下游寫**：主工作階段做的、影響某個 repo 的決定，當天寫進那個 repo 自己的文件（`docs/open-questions.md` 或 `docs/decisions/`、`docs/STATUS.md`），不能只留在 bdinfo 或決策單。Adam 可能只開那個 repo，那裡的 AI 讀不到 bdinfo，也不讀決策單。
+9. **往上游同步**：讀各 repo `docs/STATUS.md` 的「待同步回 bdinfo」清單（Adam 只開那個 repo 時做的決定與新待辦），同步到 GOAL.md／OWNER-TODO 後，請該 repo 清空。
