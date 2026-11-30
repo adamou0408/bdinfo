@@ -23,7 +23,7 @@
 | 主1-建13 | session_01W8bP5GePmZFPQzeu6jXYjR | 主1 | 建置：流量統計收尾（cookie、保留期、頻率上限） | claude/festive-gauss-41mzig-traffic-tail | 完成 6f960965，主1 驗證後合併上線、封存（2026-11-29） |
 | 主1-審3 | session_01W8bP5HXiTKBkz7znpkgX4f | 主1 | 審視：團圓離第一個真實開團還缺什麼 | adamou0408/yuanxin: claude/review-tuan | 完成，報告合併（adamou0408/yuanxin#69），封存（2026-11-29） |
 | 主1-建14 | session_01W8bP5JDwQMWW35yASfMMZD | 主1 | 建置：示範站導流（estate、parking、emo，只開 PR） | 各 repo claude/demo-links | 子工作階段做完 emo（adamou0408/emo#3）；estate、parking 它沒權限，由主1 直接做（adamou0408/estate#2、adamou0408/parking#3）。三個 PR 等決策單「合併政策」；封存（2026-11-29） |
-| 主1-建15 | session_01W8bP5K5wipAQ4iBZugNqDD | 主1 → 主2（2026-11-29 已通知） | 建置：團圓可分享開團頁與累積資料（yuanxin，照 /goal 流程） | adamou0408/yuanxin: claude/tuan-share-and-data | 待命（2026-11-29 回報：S1、P1、S2、S3、TD-79 已合併 PR #70～#79，最後 102602f；等決策單 q-acq-first 與第一個客戶回覆） |
+| 主1-建15 | session_01W8bP5K5wipAQ4iBZugNqDD | 主1 → 主2（2026-11-29 已通知） | 建置：團圓可分享開團頁與累積資料（yuanxin，照 /goal 流程） | adamou0408/yuanxin: claude/tuan-share-and-data | 進行中（2026-11-30 主2 交辦：首批 10 位團主免平台費招募頁，決策單 q-acq-first） |
 | 主1-建16 | session_01W8bP5K5aeMnw6RjWkctin2 | 主1 | 建置：官網給團購主與廠商的內容（aixmoment.github.io） | aixmoment/aixmoment.github.io: claude/tuan-content | 完成，aixmoment/aixmoment.github.io#7 合併上線（3 篇團購文章），封存（2026-11-29） |
 | 主1-建17 | session_01W8bP5HJeAHPVHfu2B5xk1c | 主1 | 建置：地政「線上申辦前的文件檢查」文章草稿＋示範頁（biz，草稿不上線，合夥人審過才上） | claude/land-online-precheck | 完成，adamou0408/bdinfo#11 合併（a46b94c0），已封存；子工作階段在 main 的 sessions.md 誤記為「主1-建15」，下次合併時以本列為準 |
 | 主1-建18 | session_01W8bP5HqrNhfvQKum7Fa8fC | 主1 | 建置：biz 共用詢問與流量入口（跨站 track／詢問、CORS 白名單） | claude/shared-intake | 完成，adamou0408/bdinfo#12 合併並部署（f6c7ac2），已封存 |
@@ -33,3 +33,4 @@
 | 主1-建22 | session_01W8bP5L5GKHHC3S29ND1Z2X | 主1 | 建置：parking 接上 biz 流量（示範表單不改） | adamou0408/parking#5、#6 | 完成：流量接 biz；示範表單不寄信、導到 biz（utm_source=parking），已封存 |
 | 主1-建23 | session_01W8bP5GNgxSLqeyVvMkVgex | 主1 | 建置：emo 接上 biz 流量（不送練習內容） | adamou0408/emo#5 | 完成並上線，只送路徑不含 query；biz 只存來源網域（已確認 traffic.ts referrerHost），已封存 |
 | 主1-建24 | session_01W8bP5LGNZwKQGfDyhMKcAv | 主1 | 建置：biz 詢問表單精簡＋文章「不適合找我們」區塊（銷售心理學） | adamou0408/bdinfo#13 | 完成並部署（77438aa），已封存；起價定了要填 SMALL_JOB_BUDGET_TWD |
+| 主2-建1 | session_01W8bP5KYuhk7iLvgTJ3gENY | 主2 | 建置：biz 本週文章（2026-11-30 週，傳產流程題目，非地政） | bdinfo main 上開分支 | 進行中（2026-11-30 開） |
