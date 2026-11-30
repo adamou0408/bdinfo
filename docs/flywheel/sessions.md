@@ -33,4 +33,4 @@
 | 主1-建22 | session_01W8bP5L5GKHHC3S29ND1Z2X | 主1 | 建置：parking 接上 biz 流量（示範表單不改） | adamou0408/parking#5、#6 | 完成：流量接 biz；示範表單不寄信、導到 biz（utm_source=parking），已封存 |
 | 主1-建23 | session_01W8bP5GNgxSLqeyVvMkVgex | 主1 | 建置：emo 接上 biz 流量（不送練習內容） | adamou0408/emo#5 | 完成並上線，只送路徑不含 query；biz 只存來源網域（已確認 traffic.ts referrerHost），已封存 |
 | 主1-建24 | session_01W8bP5LGNZwKQGfDyhMKcAv | 主1 | 建置：biz 詢問表單精簡＋文章「不適合找我們」區塊（銷售心理學） | adamou0408/bdinfo#13 | 完成並部署（77438aa），已封存；起價定了要填 SMALL_JOB_BUDGET_TWD |
-| 主2-建1 | session_01W8bP5KYuhk7iLvgTJ3gENY | 主2 | 建置：biz 本週文章（2026-11-30 週，傳產流程題目，非地政） | bdinfo main 上開分支 | 進行中（2026-11-30 開） |
+| 主2-建1 | session_01W8bP5KYuhk7iLvgTJ3gENY | 主2 | 建置：biz 本週文章（2026-11-30 週） | adamou0408/bdinfo#14 | 完成：「一個成品批號，多久查得到原料從哪來」上線（0a6167d），主2 驗證 200、無禁用詞，已封存（2026-11-30） |
