@@ -124,11 +124,9 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
 
 ## 🚨 GitHub Actions 因帳單停跑（2026-12-01 發現，約 3 分鐘）
-- [ ] **G9 處理 GitHub 帳單**：團圓 repo 的自動測試 3 秒就停，訊息是「最近的付款失敗或 spending limit 需要提高」。影響：私有 repo 的自動測試都不會跑；團圓設定「測試通過才部署」，所以之後的改動都不會上線（12-07 的加 LINE 好友按鈕也會卡住）。
-  1. 打開 https://github.com/settings/billing （用 adamou0408 登入）。
-  2. 看「Payment information」有沒有付款失敗的提示：有的話更新信用卡。
-  3. 看「Actions」用量與 **Spending limit**：如果是 $0 而本月免費分鐘數用完，把 Actions 的 spending limit 改成你能接受的上限（AI 建議先 US$10／月），按 **Update limit**。
-  4. 做完在對話說一聲，AI 重跑團圓 PR #87 的測試確認恢復。
+- [x] **G9 GitHub Actions 用量**（2026-12-01 查清）：不是付款失敗，是 11 月私有 repo 免費 2,000 分鐘用完（團圓 CI 約 136 次為主），帳號設不超額付費所以停跑；12/01 已重置。決定先節省不花錢：主2-建4 改團圓 CI（文件 PR 只跑格式檢查、資料庫測試只在相關檔案變動時跑）。
+  - 選做（約 1 分鐘）：打開 https://github.com/adamou0408/yuanxin/pull/87 → 點下方失敗的檢查旁的 **Details** → 右上 **Re-run jobs** → **Re-run all jobs**，讓 #87 不用等新 commit 就重跑（AI 用 API 重跑會被擋）。
+  - 若月中又用完：到 https://github.com/settings/billing/budgets 把 Actions 預算設 US$5，AI 會先回報再請你做。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
 1. **T1 把詢問接口的 token 交給 AI**（約 3 分鐘，步驟見下方 T1）：團圓首批團主申請和 biz 詢問都進這裡，沒有它 AI 讀不到、回不了。
