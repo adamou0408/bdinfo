@@ -1,5 +1,7 @@
 # 🙋 Adam 待辦清單（AI 會持續維護）
 
+> **2026-12-01 起用待辦頁追蹤**：https://claude.ai/artifact/NwAVZNTMxr4C5ZZidK7tAC （原始檔 docs/flywheel/todo.html）。按「做完了／卡住了」送出，AI 會收到通知接手。這份檔案保留完整背景與步驟；兩邊由 AI 同步。
+
 > **先看全地圖**：分四批的待辦、各產品線現況、待討論的取捨 → https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18 （原始檔 docs/flywheel/map.html，AI 每日更新）。Adam 2026-11-29：待辦先累積，到時一次處理。
 > **要你拍板的事** → 決策單 https://claude.ai/artifact/FpQxbPbSeGoLLoMKtQKQZE ，點選即存，AI 照選擇執行。小事 AI 自己決定。
 
