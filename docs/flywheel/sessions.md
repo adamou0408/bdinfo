@@ -37,6 +37,6 @@
 | 主2-研1 | session_01W8bP5JD3qMhJhtDnryArBD | 主2 | 研究：團主公開抱怨（Dcard、PTT、Threads 等），驗證團圓外部連結團的拉力 | claude/festive-gauss-41mzig-host-pains | 完成 8a9bdc3d（44 則團主痛點），主2 讀過合併、封存（2026-11-30） |
 | 主2-建2 | session_01W8bP5LvFNkJKWieD8vQrKN | 主2 | 建置：biz 公開起價（15 萬起含稅、3 萬以下不接） | adamou0408/bdinfo#15 | 起價上線（760666e）＋FAQ 補起價 #16（739de30），主2 驗證，已封存（2026-11-30） |
 | 主2-建3 | session_01W8bP5KdCfeDm3dwY6UM4rh | 主2 | 建置：各 repo 的 CLAUDE.md 與 STATUS.md 加「待同步回 bdinfo」清單（不含 yuanxin、signoff） | 各 repo；交接 claude/festive-gauss-41mzig-sync-lists | 完成（docs/handoff/sync-lists.md）：13 repo 合併，emo#6 由主2 合併；vlm#4 未合併（vlm 規定全綠，smoke 在 main 自 11-29 起就紅），已封存（2026-11-30） |
-| 主2-建4 | session_01W8bP5HwmpWPnXSQt4Un6rU | 主2 | 建置：團圓團主服務，依顧問改為 S6 手工檢核範本 → S7 加團主 LINE 按鈕 → S5 成績單（等正式資料庫與第一團） | adamou0408/yuanxin: claude/host-services | 進行中（2026-11-30 開；S4 後續 PR 合併前只寫目標檔） |
+| 主2-建4 | session_01W8bP5HwmpWPnXSQt4Un6rU | 主2 | 建置：團圓團主服務，依顧問改為 S6 手工檢核範本 → S7 加團主 LINE 按鈕 → S5 成績單（等正式資料庫與第一團） | adamou0408/yuanxin: claude/host-services | 進行中（2026-11-30 開；12-01 CI 省分鐘數 #88 #89 已合併，文件 PR 由約 24 分降到 4–5 分；下一步 #86 於 12-07 合併、再做測試加速） |
 | 主2-顧1 | session_01W8bP5JbqnFnGfLWXhmEMqq | 主2 | 顧問：團主痛點對應的可達解法（獨立判斷，可推翻 S5–S7） | claude/festive-gauss-41mzig-advisor-host | 完成 2f6787a8（docs/advisor/2026-11-30-host-solutions.md），主2 讀過合併、封存（2026-11-30） |
 | 主2-建5 | session_01W8bP5GjR9SBcoLNgVQC3VW | 主2 | 修理：vlm smoke 測試（11/29 起紅），修好後合併 vlm#4 待同步清單 | adamou0408/vlm#4、#5、#6 | 完成：ubuntu-latest 改指 26.04、Playwright 1.60 不支援，smoke.yml 固定 ubuntu-24.04；#4 合併，已封存（2026-11-30） |
