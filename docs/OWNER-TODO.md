@@ -172,6 +172,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 
 - [ ] **GH-ACT Actions 12-01 05:16 UTC 後完全沒觸發（2026-12-02 發現，約 2 分）**：看 https://github.com/settings/billing/usage 的 Actions 分鐘數、https://github.com/adamou0408/yuanxin/settings/actions 是否 Allow all actions；分鐘數用完就設預算 US$5 或回「先不花錢」。擋住團圓 #90 合併。見待辦頁 GH-ACT。
 
+- [ ] **SC1 Google Search Console 驗證 aixmoment.com（2026-12-02 Adam 同意，約 5 分）**：用「網域」資源驗證（Cloudflare 自動授權），提交 https://biz.aixmoment.com/sitemap.xml；選做 Bing 從 GSC 匯入。步驟見待辦頁 SC1。取代 11-29「Search Console 暫緩」。
+
 - [ ] **CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
