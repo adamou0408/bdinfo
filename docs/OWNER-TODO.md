@@ -6,7 +6,7 @@
 > AI 主導推進，這份清單只放**只有你能做**的事。完成後打勾，或直接在對話中說「X 做好了」，AI 就會接手後續。
 > **所有金鑰都不要貼在對話裡**。AI 會跳出安全表單向你索取，或者你直接填到部署主機的環境變數。
 
-最後更新：2026-11-29（第 5 輪，工作階段交接後）
+最後更新：2026-12-02（T1、團圓 DB 完成；Render connector 已接上）
 
 ## A. 決策
 - [x] **A1 品牌定位**：用 `biz.aixmoment.com`（2026-11-29 決定）
@@ -90,6 +90,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] 智慧轉型專區：資本額未達 100 萬，**不申請**。
 - [x] 網站詢問：加表單直接進名單，**由 AI 先回覆**、約時間，報價前問 Adam。
 - [x] **T1 把詢問接口的 token 交給 AI**（2026-12-02 Adam 已存進雲端環境憑證，主機 biz.aixmoment.com、Authorization: Bearer；主工作階段下次讀 `/api/inquiries` 時確認回 200）。原步驟：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
+- [x] **DB 團圓接上正式資料庫**（2026-12-02，走 A：借用 `bizinfo-db`，建立 `tuan` 帳號與 database；`https://tuan.aixmoment.com/api/health` 顯示 `"database":"postgres"`，版本 0ede7ea）。密碼只在 Adam 的密碼管理器。
 - [x] 合夥人：**不開後台帳號**，用試算表；AI 定期產名單給 Adam 轉交。
 
 ## ✉️ 寄件地址改成 adam@aixmoment.com（約 5 分鐘，做完 AI 就開始代寄協進會的信）
@@ -117,10 +118,11 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 2. 左下角帳號 → **Settings** → **Claude Code** → **Remote Control**，開啟它，並選一個資料夾分享（任何一個專案資料夾都可以，不要選家目錄）。
 3. 在桌面版裡打開這個對話（標題「biz ▸ 主1」），回覆 AI：「好了」。
 4. AI 會跳出連線請求，按允許。之後 AI 開瀏覽器帶你完成 B 區每一段。
-- [ ] 做好了
+- [x] 改用本機桌面版工作階段直接帶內建瀏覽器（2026-12-02），不需要 Remote Control。
 
 ## B. 帳號與金鑰：依序做，每段都有 step by step → **`docs/keys-guide.md`**
 🔒 = 祕密，只填在 Render 畫面上，不貼到對話裡；🌐 = 公開 ID，可以直接貼給 AI。
+**2026-12-02 起 Render connector 已接上**：🌐 的值貼給 AI，AI 直接寫進 Render 環境變數並部署；部署狀態與 log 也由 AI 自己查。🔒 仍由 Adam 在 Render 畫面填。
 
 | 段 | 項目 | 什麼時候 | 狀態 |
 |---|---|---|---|
