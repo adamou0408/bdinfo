@@ -35,6 +35,11 @@ Adam 2026-12-02 同意：可逆的題目逾期照建議做；花錢、對外、�
 本工作階段沒有動決策單，也沒有動 `docs/flywheel/` 的檔案，避免和主2 的分支衝突。
 
 ## 其他要同步的
-- **新待辦 A12**：`adamou0408/flywheel` 目前是公開 repo（不用登入就能複製），`new-project.md` 規定預設私有。內容沒看到金鑰或客戶資料。已寫進本分支的 `docs/OWNER-TODO.md`（A12），請同步到待辦頁。
+- **新待辦 A14（原誤編 A12；Adam 2026-12-02 決定維持公開，已結案）**：`adamou0408/flywheel` 目前是公開 repo（不用登入就能複製），`new-project.md` 規定預設私有。內容沒看到金鑰或客戶資料。已寫進本分支的 `docs/OWNER-TODO.md`（A12），請同步到待辦頁。
 - **登記**：請在 `sessions.md` 加一列：Adam 直開｜session_01W8bP5KsTuZzVEzdJHMQxk3｜—｜評估 flywheel 工具包｜claude/youthful-keller-8e0qda｜完成（2026-12-02）。
 - **注意**：`main` 的 `docs/flywheel/` 與 `docs/STATUS.md` 比主2 分支舊很多（決策單 state 還是 2026-11-29c）。Adam 直接開 bdinfo 的新工作階段會從 main 開始，讀到舊狀態。建議主2 定期把 `docs/` 合併回 main。
+
+## 後續（2026-12-02 已完成）
+- 主2 已套用「逾期照建議做」規則並合併回 main（adamou0408/bdinfo#17）。
+- Adam 決定 flywheel 維持公開（A14 結案）。
+- Gmail connector 會把信中網址改寫成 Google 轉址連結；對外信一律用全形點網址（Adam 2026-12-02：維持現狀）。規則已在 CLAUDE.md 外聯條與 lessons.md。
