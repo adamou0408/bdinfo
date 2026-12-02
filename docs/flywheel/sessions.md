@@ -40,3 +40,4 @@
 | 主2-建4 | session_01W8bP5HwmpWPnXSQt4Un6rU | 主2 | 建置：團圓團主服務，依顧問改為 S6 手工檢核範本 → S7 加團主 LINE 按鈕 → S5 成績單（等正式資料庫與第一團） | adamou0408/yuanxin: claude/host-services | 進行中（2026-11-30 開；12-01 CI 省分鐘數 #88 #89 已合併，文件 PR 由約 24 分降到 4–5 分；下一步 #86 於 12-07 合併、再做測試加速） |
 | 主2-顧1 | session_01W8bP5JbqnFnGfLWXhmEMqq | 主2 | 顧問：團主痛點對應的可達解法（獨立判斷，可推翻 S5–S7） | claude/festive-gauss-41mzig-advisor-host | 完成 2f6787a8（docs/advisor/2026-11-30-host-solutions.md），主2 讀過合併、封存（2026-11-30） |
 | 主2-建5 | session_01W8bP5GjR9SBcoLNgVQC3VW | 主2 | 修理：vlm smoke 測試（11/29 起紅），修好後合併 vlm#4 待同步清單 | adamou0408/vlm#4、#5、#6 | 完成：ubuntu-latest 改指 26.04、Playwright 1.60 不支援，smoke.yml 固定 ubuntu-24.04；#4 合併，已封存（2026-11-30） |
+| Adam 直開 | session_01W8bP5KsTuZzVEzdJHMQxk3 | — | 評估 flywheel 工具包（結論：bdinfo 不安裝；加「逾期照建議做」規則） | adamou0408/bdinfo: claude/youthful-keller-8e0qda | 完成（2026-12-02） |

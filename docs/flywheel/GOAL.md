@@ -111,6 +111,7 @@
 4. 更新 `sessions.md`、`OWNER-TODO.md`。
 5. 只有在出現真實訊號時才開子工作階段（見「拉式原則」）。同時最多 3 個。
 6. 需要 Adam 決定的事，累積起來，一次用選項問。
+   - **逾期照建議做（Adam 2026-12-02 同意，只限可逆的題目）**：同時符合「不花錢、不對外（不寄信、不公開發文、不改對外價格或條款）、不刪資料、一個提交就能改回」才算可逆。可逆的題目在 state 加 `due`（出題日＋7 天），`why` 最後寫「YYYY-MM-DD 前沒回，AI 會照建議做，之後可以改。」；不可逆的不寫 `due`，一直等。每日檢查遇到 `open` 且 `due` 已過的題目，照建議選項執行，寫 `status: "done"`、`assumed: true`，`result` 開頭「逾期照建議做，可以改：」，當天回報列出。Adam 事後改答案就照新答案重做並記進 lessons.md。2026-12-01 出的 3 題（q-m12-*）沒有期限，照舊等。
 7. 檢查這週有沒有跑過產品審視；沒有就開一個。
 8. **決定往下游寫**：主工作階段做的、影響某個 repo 的決定，當天寫進那個 repo 自己的文件（`docs/open-questions.md` 或 `docs/decisions/`、`docs/STATUS.md`），不能只留在 bdinfo 或決策單。Adam 可能只開那個 repo，那裡的 AI 讀不到 bdinfo，也不讀決策單。
 9. **往上游同步**：讀各 repo `docs/STATUS.md` 的「待同步回 bdinfo」清單（Adam 只開那個 repo 時做的決定與新待辦），同步到 GOAL.md／OWNER-TODO 後，請該 repo 清空。

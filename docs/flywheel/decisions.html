@@ -140,7 +140,7 @@ function statusCard(q, kind){
   const card = el("section", "card");
   card.append(el("span", "pill " + kind, kind === "ok" ? "AI 已完成" : "等 AI 執行"));
   card.append(el("h2", null, q.title));
-  card.append(el("p", "picked", "你選了：" + optLabel(q, q.choice)));
+  card.append(el("p", "picked", (q.assumed ? "逾期，AI 照建議做了：" : "你選了：") + optLabel(q, q.choice)));
   if(q.note) card.append(el("p", "result", "你的補充：" + q.note));
   if(q.result) card.append(el("p", "result", "結果：" + q.result));
   return card;
