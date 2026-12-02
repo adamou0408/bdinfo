@@ -3,8 +3,8 @@
 | 代號 | 工作階段 ID | 父工作階段 | 角色 | 分支 | 狀態 |
 |---|---|---|---|---|---|
 | 主0 | session_01W8bP5JkTCd9t4KKKnVir54 | — | 原始工作階段：商業模式調研、上線準備 | claude/keen-goldberg-r2uuvp | 已交接，停止接新工作（2026-11-29） |
-| 主1 | session_01W8bP5H3jTk4rD9A9KWFyuU | 主0（交接） | 主工作階段：盤點全部 repo、建立飛輪 | claude/festive-gauss-41mzig | 已交接給主2（2026-11-29，context 約 63 萬），停止接新工作 |
-| 主2 | session_01W8bP5M1LiZakzkFpQeJGZz | 主1（交接） | 主工作階段（接手主1，交接文件 docs/handoff/main-1.md） | claude/festive-gauss-41mzig | 交接給主3（2026-12-02，docs/handoff/main-2.md）；排程已轉主3 |
+| 主1 | session_01W8bP5H3jTk4rD9A9KWFyuU | 主0（交接） | 主工作階段：盤點全部 repo、建立飛輪 | claude/festive-gauss-41mzig | 已交接給主2（2026-11-29，context 約 63 萬）；主3 依 Adam 指示封存（2026-12-02） |
+| 主2 | session_01W8bP5M1LiZakzkFpQeJGZz | 主1（交接） | 主工作階段（接手主1，交接文件 docs/handoff/main-1.md） | claude/festive-gauss-41mzig | 交接給主3（2026-12-02，docs/handoff/main-2.md）；排程已轉主3；主3 依 Adam 指示封存（2026-12-02） |
 | 主1-建1 | session_01W8bP5Kn7hiit1ee8XgaYea | 主1 | 建置：地政士事務所名單來源 | claude/festive-gauss-41mzig-land-leads | 完成 9a80a5c1，主1 獨立驗證（tsc、42 測試）後合併、封存（2026-11-29） |
 | 主1-建2 | session_01W8bP5JUnsmE1NGgS8WS2PZ | 主1 | 建置：作品頁依產品線分組 | claude/festive-gauss-41mzig-portfolio-lines | 完成 899189fc，主1 已驗收合併、封存（2026-11-29） |
 | 主1-研1 | session_01W8bP5LaYD1SggfJawZGp3G | 主1 | 研究：emo 與 book 的推廣路徑 | claude/festive-gauss-41mzig-emo-book | 完成 4b1a0658，主1 驗收合併、封存（2026-11-29） |
@@ -37,7 +37,7 @@
 | 主2-研1 | session_01W8bP5JD3qMhJhtDnryArBD | 主2 | 研究：團主公開抱怨（Dcard、PTT、Threads 等），驗證團圓外部連結團的拉力 | claude/festive-gauss-41mzig-host-pains | 完成 8a9bdc3d（44 則團主痛點），主2 讀過合併、封存（2026-11-30） |
 | 主2-建2 | session_01W8bP5LvFNkJKWieD8vQrKN | 主2 | 建置：biz 公開起價（15 萬起含稅、3 萬以下不接） | adamou0408/bdinfo#15 | 起價上線（760666e）＋FAQ 補起價 #16（739de30），主2 驗證，已封存（2026-11-30） |
 | 主2-建3 | session_01W8bP5KdCfeDm3dwY6UM4rh | 主2 | 建置：各 repo 的 CLAUDE.md 與 STATUS.md 加「待同步回 bdinfo」清單（不含 yuanxin、signoff） | 各 repo；交接 claude/festive-gauss-41mzig-sync-lists | 完成（docs/handoff/sync-lists.md）：13 repo 合併，emo#6 由主2 合併；vlm#4 未合併（vlm 規定全綠，smoke 在 main 自 11-29 起就紅），已封存（2026-11-30） |
-| 主2-建4 | session_01W8bP5HwmpWPnXSQt4Un6rU | 主2 → 主3（2026-12-02 已通知） | 建置：團圓團主服務，依顧問改為 S6 手工檢核範本 → S7 加團主 LINE 按鈕 → S5 成績單（等正式資料庫與第一團） | adamou0408/yuanxin: claude/host-services | 進行中（2026-11-30 開；12-01 CI 省分鐘數 #88 #89 已合併，文件 PR 由約 24 分降到 4–5 分；下一步 #86 於 12-07 合併、再做測試加速） |
+| 主2-建4 | session_01W8bP5HwmpWPnXSQt4Un6rU | 主2 → 主3（2026-12-02 已通知） | 建置：團圓團主服務，依顧問改為 S6 手工檢核範本 → S7 加團主 LINE 按鈕 → S5 成績單（等正式資料庫與第一團） | adamou0408/yuanxin: claude/host-services | 進行中：#91（團主旅程盤點、審核手冊草稿）12-02 本機驗證後合併；#90（拿掉示範橫幅）等 CI 恢復（待辦 GH-ACT）；#86 排 12-07；現做測試加速 |
 | 主2-顧1 | session_01W8bP5JbqnFnGfLWXhmEMqq | 主2 | 顧問：團主痛點對應的可達解法（獨立判斷，可推翻 S5–S7） | claude/festive-gauss-41mzig-advisor-host | 完成 2f6787a8（docs/advisor/2026-11-30-host-solutions.md），主2 讀過合併、封存（2026-11-30） |
 | 主2-建5 | session_01W8bP5GjR9SBcoLNgVQC3VW | 主2 | 修理：vlm smoke 測試（11/29 起紅），修好後合併 vlm#4 待同步清單 | adamou0408/vlm#4、#5、#6 | 完成：ubuntu-latest 改指 26.04、Playwright 1.60 不支援，smoke.yml 固定 ubuntu-24.04；#4 合併，已封存（2026-11-30） |
 | Adam 直開 | session_01W8bP5KsTuZzVEzdJHMQxk3 | — | 評估 flywheel 工具包（結論：bdinfo 不安裝；加「逾期照建議做」規則） | adamou0408/bdinfo: claude/youthful-keller-8e0qda | 完成（2026-12-02） |
