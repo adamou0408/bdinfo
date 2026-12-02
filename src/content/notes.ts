@@ -6,7 +6,8 @@
 //   description: 一句摘要（列表與搜尋結果用，120 字內）
 //   date: 2026-11-29
 //   tags: [報價, 文件管理]
-//   line: general | land | web-data | smb | ai   （產品線；general = 傳產實務）
+//   line: general | tuan | land | web-data | smb | ai   （產品線；general = 傳產實務，tuan = 團購主實務）
+//   audience: host （選填；給團購主看的文章，文末改成團圓首批團主招募，不顯示 biz 起價）
 //   draft: true      （選填；草稿不會出現在列表、首頁、sitemap，也沒有網址）
 //   campaign: land-online （選填；文末詢問按鈕帶 utm_campaign，詢問會記下這個來源）
 
@@ -18,6 +19,7 @@ export const NOTES_DIR = path.join(process.cwd(), "src", "content", "notes");
 
 export const NOTE_LINES: Record<string, string> = {
   general: "傳產實務",
+  tuan: "團購主實務",
   ...Object.fromEntries(PRODUCT_LINES.map((l) => [l.id, l.title])),
 };
 
@@ -32,6 +34,7 @@ export interface Note {
   body: string;
   draft: boolean;
   campaign?: string;
+  audience?: "host";
 }
 
 export function parseFrontmatter(src: string): { data: Record<string, string | string[]>; body: string } {
@@ -68,7 +71,9 @@ export function parseNote(slug: string, src: string): Note {
   if (data.draft !== undefined && data.draft !== "true" && data.draft !== "false") throw new Error(`${slug}：draft 只能是 true 或 false`);
   const campaign = typeof data.campaign === "string" && data.campaign ? data.campaign : undefined;
   if (campaign && !/^[a-z0-9-]{1,50}$/.test(campaign)) throw new Error(`${slug}：campaign 只能用小寫英數與 -`);
-  return { slug, title: str("title"), description: str("description"), date, tags, line, lineLabel: NOTE_LINES[line], body, draft, campaign };
+  const audience = data.audience;
+  if (audience !== undefined && audience !== "host") throw new Error(`${slug}：audience 只能是 host`);
+  return { slug, title: str("title"), description: str("description"), date, tags, line, lineLabel: NOTE_LINES[line], body, draft, campaign, ...(audience === "host" ? { audience: "host" as const } : {}) };
 }
 
 let cache: Note[] | null = null;

@@ -3,6 +3,7 @@
 import { getAllNotes, getDraftNotes, parseNote, NOTE_LINES } from "@/content/notes";
 import { renderMarkdown, plainLength } from "@/lib/markdown";
 import { lintCopy } from "@/services/content-generator";
+import { hostCtaHref } from "@/components/site/host-cta";
 
 describe("renderMarkdown", () => {
   it("renders the supported syntax", () => {
@@ -95,5 +96,17 @@ describe("draft notes", () => {
     // 草稿可以引用政府公開資料當來源，其他外部連結不行
     for (const m of Array.from(n.body.matchAll(/\]\(([^)]+)\)/g)))
       expect(m[1]).toMatch(/^(\/|#|https:\/\/([a-z0-9-]+\.)*(aixmoment\.com|gov\.tw|gov\.taipei)\/?)/);
+  });
+});
+
+describe("host audience notes", () => {
+  it("parses audience: host and rejects other values", () => {
+    const base = "---\ntitle: T\ndescription: D\ndate: 2026-12-03\nline: tuan\naudience: host\n---\n本文";
+    expect(parseNote("a", base)).toMatchObject({ line: "tuan", lineLabel: "團購主實務", audience: "host" });
+    expect(parseNote("a", base.replace("audience: host\n", "")).audience).toBeUndefined();
+    expect(() => parseNote("a", base.replace("audience: host", "audience: boss"))).toThrow(/audience/);
+  });
+  it("links the host CTA to the founding-hosts page with utm", () => {
+    expect(hostCtaHref("host-checklist")).toBe("https://tuan.aixmoment.com/founding-hosts?utm_source=biz&utm_medium=article&utm_campaign=host-checklist");
   });
 });
