@@ -23,7 +23,7 @@
 | 主1-建13 | session_01W8bP5GePmZFPQzeu6jXYjR | 主1 | 建置：流量統計收尾（cookie、保留期、頻率上限） | claude/festive-gauss-41mzig-traffic-tail | 完成 6f960965，主1 驗證後合併上線、封存（2026-11-29） |
 | 主1-審3 | session_01W8bP5HXiTKBkz7znpkgX4f | 主1 | 審視：團圓離第一個真實開團還缺什麼 | adamou0408/yuanxin: claude/review-tuan | 完成，報告合併（adamou0408/yuanxin#69），封存（2026-11-29） |
 | 主1-建14 | session_01W8bP5JDwQMWW35yASfMMZD | 主1 | 建置：示範站導流（estate、parking、emo，只開 PR） | 各 repo claude/demo-links | 子工作階段做完 emo（adamou0408/emo#3）；estate、parking 它沒權限，由主1 直接做（adamou0408/estate#2、adamou0408/parking#3）。三個 PR 等決策單「合併政策」；封存（2026-11-29） |
-| 主1-建15 | session_01W8bP5K5wipAQ4iBZugNqDD | 主1 → 主2 → 主3（側欄仍掛主1） | 建置：團圓可分享開團頁與累積資料（yuanxin，照 /goal 流程） | adamou0408/yuanxin: claude/tuan-share-and-data | 招募頁開放（yuanxin #82、#85，2026-12-01 01:56 合併，d170cc0）；open-questions 記入 11/30 八條決定；測試申請送出 201，biz 端確認等 T1；本階段完成 |
+| 主1-建15 | session_01W8bP5K5wipAQ4iBZugNqDD | 主1 → 主2 → 主3（側欄仍掛主1） | 建置：團圓可分享開團頁與累積資料（yuanxin，照 /goal 流程） | adamou0408/yuanxin: claude/tuan-share-and-data | 招募頁開放（yuanxin #82、#85）；本階段完成。2026-12-02 主3 依 Adam 收攏指示封存；PR #87 交主2-建4 接手（封存時系統標示有未推送的工作，內容不明） |
 | 主1-建16 | session_01W8bP5K5aeMnw6RjWkctin2 | 主1 | 建置：官網給團購主與廠商的內容（aixmoment.github.io） | aixmoment/aixmoment.github.io: claude/tuan-content | 完成，aixmoment/aixmoment.github.io#7 合併上線（3 篇團購文章），封存（2026-11-29） |
 | 主1-建17 | session_01W8bP5HJeAHPVHfu2B5xk1c | 主1 | 建置：地政「線上申辦前的文件檢查」文章草稿＋示範頁（biz，草稿不上線，合夥人審過才上） | claude/land-online-precheck | 完成，adamou0408/bdinfo#11 合併（a46b94c0），已封存；子工作階段在 main 的 sessions.md 誤記為「主1-建15」，下次合併時以本列為準 |
 | 主1-建18 | session_01W8bP5HqrNhfvQKum7Fa8fC | 主1 | 建置：biz 共用詢問與流量入口（跨站 track／詢問、CORS 白名單） | claude/shared-intake | 完成，adamou0408/bdinfo#12 合併並部署（f6c7ac2），已封存 |
@@ -43,3 +43,4 @@
 | Adam 直開 | session_01W8bP5KsTuZzVEzdJHMQxk3 | — | 評估 flywheel 工具包（結論：bdinfo 不安裝；加「逾期照建議做」規則） | adamou0408/bdinfo: claude/youthful-keller-8e0qda | 完成（2026-12-02） |
 | 主2-外1 | session_01W8bP5LdkvzTVvHqzj6nWf6 | 主2 | 外聯：團主一對一邀請準備（選人標準、10 位候選、客製草稿；不寄信，等 M2） | claude/festive-gauss-41mzig-host-invite | 完成 fd56b75f（docs/outreach/tuan/host-invite-2026-12.md：10 位候選、範本、流程），主2 合併、封存（2026-12-02）；寄信等 M2 |
 | 主3 | session_01W8bP5Lns7ikWqpqeHHaEig | 主2（交接） | 主工作階段（接手主2，交接文件 docs/handoff/main-2.md） | claude/main-3 | 進行中（2026-12-02 開）；決策單、待辦頁、全地圖已重新訂閱（registered）；排程：每日 trig_015VA4adaVxz87haES6p8Q2y、每 3 小時補讀 trig_01JswefhABuF3R7jQXPAy7ec、CR1 提醒 trig_011N47QLa2brjaHxok2zVnNU（12-03 20:30）、地政試辦複查 trig_01GGZBnYHwNbjadjzLFDnjJY（2027-01-05 09:40）；主2-建4 已通知換父 |
+| 其他（Adam 直開） | 詔雲待辦 session_01W8bP5HoSG9L7NUKeV4QS34、Render 部署與 Cloudflare DNS session_01W8bP5JyggZTjUd1sdnNXWk、社群帳號與推廣技巧 session_01W8bP5KKT5hvPrX8QktRBWu | — | biz 相關的單次工作 | — | 2026-12-02 主3 依 Adam 收攏指示封存 |
