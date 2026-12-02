@@ -102,12 +102,19 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 ## 💸 Google Workspace 減授權（2026-12-02 決定）
 三個帳號 `kelvin_kang`、`bryant_chu`、`paul_tsai` 都下架，只留 `adam_ou`；舊地址刪除後改掛成 `adam_ou` 的**別名**（別名不收授權費，寄到舊地址的密碼重設信、帳單都會進 adam_ou）。
 **順序很重要：先盤點、再刪，最後掛別名。** 用「以 Google 帳號登入」的服務，刪帳號後就登不進去，別名也救不回來，所以要在刪之前移轉。
-- [ ] **W1 盤點（每個帳號約 5 分鐘，AI 可在內建瀏覽器帶你做）**：https://admin.google.com → 目錄 → 使用者 → 點帳號 → **安全性** → **已連結的應用程式**（以 Google 登入的服務）；同一頁看**雲端硬碟**用量。把服務名稱貼給 AI（不用貼密碼）。kelvin_kang 曾是對外化名（社群、外聯、本機 git 的作者信箱），清單會最長。
-- [ ] **W2 移轉**：W1 清單裡的每個服務，登入後把登入方式或帳號信箱改成 adam_ou（AI 逐一查各服務的改法給你）。用帳號密碼註冊的服務可以先不動，靠別名收信。
+- [x] **W1 盤點（2026-12-02 AI 在內建瀏覽器看完）**：方案是 **Business Starter 彈性方案**（4 個授權，刪帳號後下個月自動少收，W5 不用做）。adam_ou 是超級管理員。
+  - `kelvin_kang`：以 Google 登入的服務 **Cloudflare Dashboard、GitHub、牌理修練所**，另有 iOS Account Manager（iPhone 上的信箱帳號，不用移轉）；雲端硬碟 14 MB、擁有 6 份文件。
+  - `bryant_chu`：只有 iOS Account Manager；擁有 3 份文件；**是超級管理員**。
+  - `paul_tsai`：只有 iOS Account Manager；雲端硬碟 0；**是超級管理員**。
+- [ ] **W2 移轉（只有 kelvin_kang 要做）**：
+  - **W2a 先替 adam_ou 補救援資料**：刪掉 bryant、paul 這兩個超級管理員後，adam_ou 會是唯一的管理員。到 https://myaccount.google.com/security 用 adam_ou 補「救援電話」和「救援電子郵件」，之後被鎖住才救得回來。
+  - **W2b Cloudflare**：用 kelvin 的 Google 登入 Cloudflare → Manage Account → Members → 邀請 `adam_ou@aixmoment.com` 為 **Super Administrator** → 用 adam_ou 收信接受。之後就不需要 kelvin 這個登入。
+  - **W2c GitHub**：告訴 AI 這是哪個 GitHub 帳號（adamou0408 或另一個）。如果是 adamou0408：Settings → Emails 加 adam_ou 並設為 primary，Password and authentication 裡改用 adam_ou 的 Google 登入。
+  - **W2d 牌理修練所**：告訴 AI 這是什麼服務；如果不用了就不必移轉。
 - [ ] **W3 刪帳號**：管理控制台刪除使用者時，選**把雲端硬碟與日曆資料移轉給 adam_ou**。
 - [ ] **W4 掛別名**：刪除後到 adam_ou → 使用者資訊 → 其他電子郵件地址（別名），加 `kelvin_kang`、`bryant_chu`、`paul_tsai`（刪除後可能要等最多 24 小時才加得進去）。
-- [ ] **W5 確認帳單**：管理控制台 → **帳單** → 訂閱：看是「彈性方案」（下個月自動少收）還是「年約」（授權數要到續約時才降，要記得在續約前調降）。把方案類型告訴 AI。
-- AI 這邊：本機 git 作者信箱目前還是 kelvin_kang@，W3 之前改成 adam 的信箱；W1 清單出來後逐一查各服務的移轉方式；刪除後 30 天內提醒確認沒有漏掉的服務。
+- [x] **W5 確認帳單**：彈性方案（Flexible plan），刪除後自動少收。
+- AI 這邊：本機 git 作者已改成 `Adam <adam_ou@aixmoment.com>`（2026-12-02）；W1 清單出來後逐一查各服務的移轉方式；刪除後 30 天內提醒確認沒有漏掉的服務。
 
 ## 社群（2026-11-29 決定）
 - [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
