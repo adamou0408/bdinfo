@@ -32,7 +32,7 @@
 - [x] **A11 有沒有付費客戶？**（2026-11-29 回覆）印鑑比對有一筆政府機關收入，是透過認識的地政士轉介，收入和朋友分；這位朋友**同時是合夥人和轉介人**。其他作品沒有。金額不對外公開。
 - [x] **A13 「專利申請中」**：可以寫（2026-11-29）。已加到 biz 網站的印鑑比對案例。
 
-- [ ] **A14 flywheel repo 目前是公開的**（2026-12-02 發現）：`adamou0408/flywheel` 不用登入就能複製，但新專案規則是預設私有。內容是開發流程工具包，沒看到金鑰或客戶資料。要公開就回 AI「flywheel 維持公開」；要改私有：開 https://github.com/adamou0408/flywheel/settings → 最下面 **Danger Zone** → **Change visibility** → **Make private** → 輸入 repo 名稱確認（約 1 分鐘）。
+- [x] **A14 flywheel repo 目前是公開的**（2026-12-02 發現；同日 Adam：維持公開，是預設私有的例外）：`adamou0408/flywheel` 不用登入就能複製，但新專案規則是預設私有。內容是開發流程工具包，沒看到金鑰或客戶資料。要公開就回 AI「flywheel 維持公開」；要改私有：開 https://github.com/adamou0408/flywheel/settings → 最下面 **Danger Zone** → **Change visibility** → **Make private** → 輸入 repo 名稱確認（約 1 分鐘）。
 
 - [ ] **A12 哪些作品可以對外推？** 請看 `docs/portfolio-overview.md` 的表，刪掉你不想公開的。另外 signoff-platform、text2data 要先由你確認可以對外推廣。
 
