@@ -106,6 +106,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
   - `kelvin_kang`：以 Google 登入的服務 **Cloudflare Dashboard、GitHub、牌理修練所**，另有 iOS Account Manager（iPhone 上的信箱帳號，不用移轉）；雲端硬碟 14 MB、擁有 6 份文件。
   - `bryant_chu`：只有 iOS Account Manager；擁有 3 份文件；**是超級管理員**。
   - `paul_tsai`：只有 iOS Account Manager；雲端硬碟 0；**是超級管理員**。
+- **完整盤點（含 kelvin 信箱、GoDaddy、GitHub 組織）**：見 adam_ou 雲端硬碟文件「Google Workspace 減授權盤點（2026-12-03）」。重點：kelvin 身上掛著 contact@、support@、info@ 等公開別名，刪之前要先搬到 adam_ou；網域註冊商 GoDaddy 的帳號還沒找到。bryant、paul 只需回「同意」，其餘由 Adam 處理。
 - [ ] **W2 移轉（只有 kelvin_kang 要做）**：
   - **W2a 先替 adam_ou 補救援資料**：刪掉 bryant、paul 這兩個超級管理員後，adam_ou 會是唯一的管理員。到 https://myaccount.google.com/security 用 adam_ou 補「救援電話」和「救援電子郵件」，之後被鎖住才救得回來。
   - **W2b Cloudflare**：用 kelvin 的 Google 登入 Cloudflare → Manage Account → Members → 邀請 `adam_ou@aixmoment.com` 為 **Super Administrator** → 用 adam_ou 收信接受。之後就不需要 kelvin 這個登入。
