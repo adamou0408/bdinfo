@@ -10,6 +10,7 @@
 - **起價上線（2026-11-30）**：Adam 決策單定「單一流程工具 15 萬元起（含稅，含安裝與教育訓練）；3 萬元以下的一次性小改不接」。首頁「合作流程」下方與每篇文章結尾行動按鈕上方同一行：「單一流程工具 15 萬元起（含稅，含安裝與教育訓練），30 分鐘盤點後給書面報價。」文章結尾第 2 點改為「預算在 30,000 元以下的一次性小改」。首頁 FAQ「費用怎麼算？」（含 FAQ JSON-LD）也寫上起價。改價只改 `src/lib/pricing.ts`。截圖 `docs/design-review/starting-price/`。
 - 地政線：地政士名單匯入、合夥人資料包、印鑑比對示範影片已完成。
 - **新（未上線）**：地政「線上申辦前文件檢查」需求測試。文章是草稿（`src/content/notes/online-filing-precheck.md`，`draft: true`，不會出現在正式站）；示範頁 `/demo/land-precheck`（虛構資料、noindex、不在導覽）。交接見 `docs/handoff/land-online-precheck.md`。
+- **新（未寄出）**：團圓團主一對一邀請備妥（`docs/outreach/tuan/host-invite-2026-12.md`）：選人標準、第一週 10 位候選與客製草稿、寄送流程。等 OWNER-TODO M2（Gmail 預設寄件人）完成才寄，每週最多 10 封。
 
 ## 下一步
 1. 合夥人看審閱稿 `docs/outreach/land/online-precheck-draft.md`（OWNER-TODO L2），依回饋改稿後拿掉 `draft: true` 上線。
