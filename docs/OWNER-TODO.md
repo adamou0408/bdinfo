@@ -1,5 +1,7 @@
 # 🙋 Adam 待辦清單（AI 會持續維護）
 
+> **2026-12-01 起用待辦頁追蹤**：https://claude.ai/artifact/NwAVZNTMxr4C5ZZidK7tAC （原始檔 docs/flywheel/todo.html）。按「做完了／卡住了」送出，AI 會收到通知接手。這份檔案保留完整背景與步驟；兩邊由 AI 同步。
+
 > **先看全地圖**：分四批的待辦、各產品線現況、待討論的取捨 → https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18 （原始檔 docs/flywheel/map.html，AI 每日更新）。Adam 2026-11-29：待辦先累積，到時一次處理。
 > **要你拍板的事** → 決策單 https://claude.ai/artifact/FpQxbPbSeGoLLoMKtQKQZE ，點選即存，AI 照選擇執行。小事 AI 自己決定。
 
@@ -29,6 +31,8 @@
 - [ ] **A10 一個私有 repo 的服務金鑰進了版控**：AI 已開 PR 把檔案移出版控（aixmoment/hule#2）。合併被安全檢查擋下，因為合併後你本機 pull 時那個 .env 會被刪：請先備份本機 .env，再自己在 GitHub 按合併（或回 AI「hule 可以合併」）。你只要撤銷舊金鑰、重新產生。請到該服務網站撤銷、重新產生（細節 AI 已在對話中說明，這裡不寫出來）。完成後告訴 AI，AI 會把檔案移出版控。
 - [x] **A11 有沒有付費客戶？**（2026-11-29 回覆）印鑑比對有一筆政府機關收入，是透過認識的地政士轉介，收入和朋友分；這位朋友**同時是合夥人和轉介人**。其他作品沒有。金額不對外公開。
 - [x] **A13 「專利申請中」**：可以寫（2026-11-29）。已加到 biz 網站的印鑑比對案例。
+
+- [ ] **A14 flywheel repo 目前是公開的**（2026-12-02 發現）：`adamou0408/flywheel` 不用登入就能複製，但新專案規則是預設私有。內容是開發流程工具包，沒看到金鑰或客戶資料。要公開就回 AI「flywheel 維持公開」；要改私有：開 https://github.com/adamou0408/flywheel/settings → 最下面 **Danger Zone** → **Change visibility** → **Make private** → 輸入 repo 名稱確認（約 1 分鐘）。
 
 - [ ] **A12 哪些作品可以對外推？** 請看 `docs/portfolio-overview.md` 的表，刪掉你不想公開的。另外 signoff-platform、text2data 要先由你確認可以對外推廣。
 
@@ -64,11 +68,29 @@
 - [ ] **E3（12 月，約 10 分鐘）國藝會電話**：打 (02) 2754-1122 問文學類創作承辦三個問題（題目在 `docs/outreach/book/ncaf-draft.md` 第 7 節），把答案告訴 AI。
 - [ ] **E4（2027-01 上旬，約 30 分鐘）國藝會送件**：到 https://granter.ncafroc.org.tw/ 註冊、貼上計畫書、上傳身分證影本，截止 2027-02-01 23:59。
 
+## 團圓上線第一步（2026-11-29 團圓工作階段備好，約 20–30 分，手機可）
+- [ ] 照 yuanxin repo `docs/handoff/p1-production-infra.md` 做：先看 Render 左上 workspace 是否同時有 tuanyuan 與 bizinfo-db（有 → A 共用資料庫；沒有 → B 新開 tuanyuan-db，每月 6 美元）。做完確認 https://tuan.aixmoment.com/api/health 顯示 `"database":"postgres"`，回 AI「走 A／B 做完」。密碼只放密碼管理器與 Render，不要貼到對話。
+- [ ] 手機開示範站開團頁按「分享到 LINE」，回報：有沒有開 LINE、預覽有沒有圖。
+
+## 地政機關（2026-11-29 決策：下一筆收入主攻其他地政機關）
+- [x] 決策單「機關版印鑑比對怎麼報價？」：沿用上一筆，150,000 元含稅（系統＋一年授權），已填進報價單（aixmoment/sealcompare#6）。
+- [x] 安裝訓練含在 15 萬內（2026-11-29）。
+- [ ] 續約價（第二年起每年）：之後再定，第一家機關續約前 AI 會提醒。
+- [ ] 補：上一筆的交付日與授權到期日、報價有效期、付款與驗收方式、教育訓練時數（回給 AI 即可，約 2 分鐘）。
+- [ ] **L3（現在可做，3 分）**：把 aixmoment/sealcompare `docs/agency/` 轉給合夥人（先問已成交機關的 partner-questions）。
+
+## 簽核平台 sgn（2026-11-30 由 sgn 主工作階段同步；細節與步驟問 sgn 主工作階段或看 signoff-platform `docs/STATUS.md`）
+- [ ] **S1 打版本標籤 v0.1.11**（v0.1.9、v0.1.10 也待確認有沒有打）。
+- [ ] **S2 用 v0.1.11 在開發機實測 Docker 版**，並在私人設定 repo 提交主機標記 `config/environment`（測試或正式）；測試項目見 signoff-platform `feature-15-docker.md` §4 第 20–27 項。
+- [ ] **S3 提供正式環境 AD 唯讀帳號**（帳密只放私人設定或環境變數，不貼對話）。
+
 ## ⚠️ 資安提醒
+- [ ] （不急）Cloudflare Pages 的 aixmoment.com 與 parking 專案：`RESEND_API_KEY` 已不再使用，可到 Settings → Variables and Secrets 刪除（RESEND_API_KEY（官網、parking））。
 - 合併 [adamou0408/bdinfo#3](https://github.com/adamou0408/bdinfo/pull/3) 和清除 git 歷史：已由 A5「改成私有」取代。repo 改私有後，#3 不急，AI 會在下次整理分支時一併處理。
 - [ ] 如果曾在 Zeabur 存放任何 API 金鑰或密碼，請全部**撤銷**後重新產生。Zeabur 2026 年 8 月、10 月外洩了環境變數；只建新金鑰不會讓舊的失效。
 
 ## 🔑 Google 與 LINE 登入（2026-11-29 決定：兩個都先申請好）
+> 2026-11-29 改成「公司帳號日」一次做：順序與修改處看 `docs/flywheel/account-day.md`（值改填 Render 共用設定 aixmoment-shared）。
 bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後團圓、emo 也用同一組。密鑰**只貼在 Render 畫面**，不要貼在對話裡。瀏覽器連上你的電腦後，AI 可以帶你點。
 
 - [ ] **G1 Google 登入（約 10 分鐘）**
@@ -89,7 +111,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] 先開始：**工業區廠商協進會＋產業競爭力輔導團**（AI 直接聯絡）、**經營社群／社交平台**。
 - [x] 智慧轉型專區：資本額未達 100 萬，**不申請**。
 - [x] 網站詢問：加表單直接進名單，**由 AI 先回覆**、約時間，報價前問 Adam。
-- [x] **T1 把詢問接口的 token 交給 AI**（2026-12-02 Adam 已存進雲端環境憑證，主機 biz.aixmoment.com、Authorization: Bearer；主工作階段下次讀 `/api/inquiries` 時確認回 200）。原步驟：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
+- [x] **T1 把詢問接口的 token 交給 AI**（2026-12-02 Adam 已存進雲端環境憑證，主機 biz.aixmoment.com、Authorization: Bearer；主2 12-02 確認 /api/inquiries 與 /api/traffic/weekly 回 200）。原步驟：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
 - [x] **DB 團圓接上正式資料庫**（2026-12-02，走 A：借用 `bizinfo-db`，建立 `tuan` 帳號與 database；`https://tuan.aixmoment.com/api/health` 顯示 `"database":"postgres"`，版本 0ede7ea）。密碼只在 Adam 的密碼管理器。
 - [x] 合夥人：**不開後台帳號**，用試算表；AI 定期產名單給 Adam 轉交。
 
@@ -134,17 +156,31 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 注意：GitHub 移除組織成員要幾分鐘才生效；API 回 204 也一樣要等，網頁會顯示「may take a few minutes」。`gh` 要 `admin:org` 權限（`gh auth refresh -h github.com -s admin:org`，要在 github.com/login/device 輸入驗證碼才算完成）。
 
 ## 社群（2026-11-29 決定）
+- [ ] （Meta App 開通後，每週約 10 分鐘）錄一段 1–2 分鐘語音，講這週做了什麼；放進 AI 指定的雲端資料夾。只出聲音、不露臉（2026-11-29 決策單）。
 - [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
 - [ ] **S4 Meta App 設定（約 30 分鐘，建議和 G1、G2 同一次坐下來做，用本機工作階段讓 AI 帶瀏覽器）**：步驟見 `docs/outreach/social/plan.md` 2.3 節第 2、3 步（沿用 Aixmoment 粉專，所以第 1 步建粉專跳過）。權杖與 App Secret 只填 Render，不貼對話。
 - [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
 - [x] **先不進別人的社團**，只經營自己的粉專。
 - [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
 
-## ⭐ 這週只做這 3 件（其他都可以等）
-1. **L1 把六都名單和資料包私下交給合夥人**（10 分鐘）：名單檔 AI 已在對話中給你；一起轉 `docs/outreach/land/product-onepager.md`。
-2. **E2 寄漫畫書投稿**（25 分鐘）：照 `docs/outreach/book/README.md`。
-3. **E1 告訴 AI 1～3 位認識的講師或人資**（5 分鐘，直接在對話說）。
-- 其餘項目（帳號、金鑰、社群、LINE）**暫緩**，有需要時 AI 會再提出。
+## 🚨 GitHub Actions 因帳單停跑（2026-12-01 發現，約 3 分鐘）
+- [x] **G9 GitHub Actions 用量**（2026-12-01 查清）：不是付款失敗，是 11 月私有 repo 免費 2,000 分鐘用完（團圓 CI 約 136 次為主），帳號設不超額付費所以停跑；12/01 已重置。決定先節省不花錢：主2-建4 改團圓 CI（文件 PR 只跑格式檢查、資料庫測試只在相關檔案變動時跑）。
+  - 選做（約 1 分鐘）：打開 https://github.com/adamou0408/yuanxin/pull/87 → 點下方失敗的檢查旁的 **Details** → 右上 **Re-run jobs** → **Re-run all jobs**，讓 #87 不用等新 commit 就重跑（AI 用 API 重跑會被擋）。
+  - 若月中又用完：到 https://github.com/settings/billing/budgets 把 Actions 預算設 US$5，AI 會先回報再請你做。
+
+## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
+1. **T1 把詢問接口的 token 交給 AI**（約 3 分鐘，步驟見下方 T1）：團圓首批團主申請和 biz 詢問都進這裡，沒有它 AI 讀不到、回不了。
+2. **團圓接上正式資料庫**（約 20–30 分，見「團圓上線第一步」）：現在團圓正式站重開就清空，團主的資料存不住。
+3. **L1 把機關採購包與名單私下交給合夥人**（約 10 分鐘）：下一筆收入主攻其他地政機關，要合夥人先開口。
+- 其餘項目（帳號日、社群、LINE、sgn）**暫緩**，有需要時 AI 會再提出。
+
+## 團圓 S7 開工前的手機測試（約 2 分鐘，不急，12-07 前做即可）
+- [ ] **T7 確認 LINE 加好友連結在手機打得開**：找任一個公開的 LINE 官方帳號加好友網址（格式 `https://line.me/R/ti/p/@帳號`），① 貼到 LINE 任一聊天室點一次 ② 用 Safari 或 Chrome 打開一次。兩次都應該跳到「加入好友」畫面。在對話告訴 AI「兩個都可以」或哪一個不行。 12-07 之後再多做一步：用手機打開 https://tuan.aixmoment.com/u/xiaoman-lab 按「加 LINE 好友」按鈕，應該開到 LINE 並顯示「找不到帳號」（示範帳號是虛構的）；如果開到真實的帳號，告訴 AI。
+
+## 🗑️ 刪除兩個 repo（Adam 2026-11-30 決定，約 3 分鐘，AI 沒有刪除權限）
+- [x] **R1 刪除 adamou0408/airticket**（公開 repo，規格文件裡有家人真名，先刪這個）：打開 https://github.com/adamou0408/airticket/settings → 拉到最下面 Danger Zone → **Delete this repository** → 照畫面輸入 `adamou0408/airticket` → 確認。
+- [x] **R2 刪除 adamou0408/docterserch**：https://github.com/adamou0408/docterserch/settings → 同上，輸入 `adamou0408/docterserch`。
+- 2026-11-30 Adam 回報已刪除（瀏覽器開啟為 404）；作品集與全地圖已移除。
 
 ## 🌐 讓 AI 幫你操作瀏覽器（做一次就好，約 3 分鐘）
 之後的帳號申請、部署、DNS 設定，AI 可以在 Claude 桌面版內建的瀏覽器裡幫你操作，你只要輸入密碼和驗證碼。先完成這一步，讓雲端的 AI 連到你的電腦：
