@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 主0 | session_01W8bP5JkTCd9t4KKKnVir54 | — | 原始工作階段：商業模式調研、上線準備 | claude/keen-goldberg-r2uuvp | 已交接，停止接新工作（2026-11-29） |
 | 主1 | session_01W8bP5H3jTk4rD9A9KWFyuU | 主0（交接） | 主工作階段：盤點全部 repo、建立飛輪 | claude/festive-gauss-41mzig | 已交接給主2（2026-11-29，context 約 63 萬），停止接新工作 |
-| 主2 | session_01W8bP5M1LiZakzkFpQeJGZz | 主1（交接） | 主工作階段（接手主1，交接文件 docs/handoff/main-1.md） | claude/festive-gauss-41mzig | 進行中（2026-11-29 開）；三頁面已重新訂閱；每日排程 trig_01FybZ8TLokKuhf3xmLTYRed 綁主2（主1 所建；舊 trig_01B4aNYXT7fKmmhwzz2ufXpJ 已停用） |
+| 主2 | session_01W8bP5M1LiZakzkFpQeJGZz | 主1（交接） | 主工作階段（接手主1，交接文件 docs/handoff/main-1.md） | claude/festive-gauss-41mzig | 交接給主3（2026-12-02，docs/handoff/main-2.md）；排程已轉主3 |
 | 主1-建1 | session_01W8bP5Kn7hiit1ee8XgaYea | 主1 | 建置：地政士事務所名單來源 | claude/festive-gauss-41mzig-land-leads | 完成 9a80a5c1，主1 獨立驗證（tsc、42 測試）後合併、封存（2026-11-29） |
 | 主1-建2 | session_01W8bP5JUnsmE1NGgS8WS2PZ | 主1 | 建置：作品頁依產品線分組 | claude/festive-gauss-41mzig-portfolio-lines | 完成 899189fc，主1 已驗收合併、封存（2026-11-29） |
 | 主1-研1 | session_01W8bP5LaYD1SggfJawZGp3G | 主1 | 研究：emo 與 book 的推廣路徑 | claude/festive-gauss-41mzig-emo-book | 完成 4b1a0658，主1 驗收合併、封存（2026-11-29） |
@@ -41,3 +41,5 @@
 | 主2-顧1 | session_01W8bP5JbqnFnGfLWXhmEMqq | 主2 | 顧問：團主痛點對應的可達解法（獨立判斷，可推翻 S5–S7） | claude/festive-gauss-41mzig-advisor-host | 完成 2f6787a8（docs/advisor/2026-11-30-host-solutions.md），主2 讀過合併、封存（2026-11-30） |
 | 主2-建5 | session_01W8bP5GjR9SBcoLNgVQC3VW | 主2 | 修理：vlm smoke 測試（11/29 起紅），修好後合併 vlm#4 待同步清單 | adamou0408/vlm#4、#5、#6 | 完成：ubuntu-latest 改指 26.04、Playwright 1.60 不支援，smoke.yml 固定 ubuntu-24.04；#4 合併，已封存（2026-11-30） |
 | Adam 直開 | session_01W8bP5KsTuZzVEzdJHMQxk3 | — | 評估 flywheel 工具包（結論：bdinfo 不安裝；加「逾期照建議做」規則） | adamou0408/bdinfo: claude/youthful-keller-8e0qda | 完成（2026-12-02） |
+| 主2-外1 | session_01W8bP5LdkvzTVvHqzj6nWf6 | 主2 | 外聯：團主一對一邀請準備（選人標準、10 位候選、客製草稿；不寄信，等 M2） | claude/festive-gauss-41mzig-host-invite | 完成 fd56b75f（docs/outreach/tuan/host-invite-2026-12.md：10 位候選、範本、流程），主2 合併、封存（2026-12-02）；寄信等 M2 |
+| 主3 | session_01W8bP5Lns7ikWqpqeHHaEig | 主2（交接） | 主工作階段（接手主2，交接文件 docs/handoff/main-2.md） | 自取 claude/ 分支 | 進行中（2026-12-02 開） |

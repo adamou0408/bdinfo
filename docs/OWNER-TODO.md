@@ -24,7 +24,7 @@
   3. 之後在 Render 連 GitHub 時，記得授權 Render 讀取 bdinfo（私有 repo 要勾選才看得到）。
   - [ ] 做好了請告訴 AI。
 - [x] **A6 LINE 官方帳號**（2026-11-29：沿用團圓）：另外開一個「詔雲科技」帳號，還是沿用團圓那邊的？AI 建議**分開**。
-- [ ] **A7 AI 每月預算上限**：例如 Anthropic API 每月 NT$ 多少。
+- [ ] **A7 AI 每月預算上限**（暫緩，2026-12-02）：指 biz 後端的 ANTHROPIC_API_KEY，目前未設、API 花費 0。等要開 biz 後台 AI 功能時再問，屆時在 Anthropic Console 設每月上限。
 - [x] **A8 aixmoment.com 主站**（2026-11-29：Adam 把官網納入 AI 可修改、可自行合併的範圍；AI 正在加導流到 biz 的連結）。仍待決定：`src/posts/` 裡 3 篇親子閱讀文章要不要下架（刪文前 AI 會用選擇題問）。
 - [ ] **A9 團圓的定位**：要在 biz 網站上當成一項「產品」來推，還是只當案例？
 
@@ -32,7 +32,7 @@
 - [x] **A11 有沒有付費客戶？**（2026-11-29 回覆）印鑑比對有一筆政府機關收入，是透過認識的地政士轉介，收入和朋友分；這位朋友**同時是合夥人和轉介人**。其他作品沒有。金額不對外公開。
 - [x] **A13 「專利申請中」**：可以寫（2026-11-29）。已加到 biz 網站的印鑑比對案例。
 
-- [ ] **A14 flywheel repo 目前是公開的**（2026-12-02 發現）：`adamou0408/flywheel` 不用登入就能複製，但新專案規則是預設私有。內容是開發流程工具包，沒看到金鑰或客戶資料。要公開就回 AI「flywheel 維持公開」；要改私有：開 https://github.com/adamou0408/flywheel/settings → 最下面 **Danger Zone** → **Change visibility** → **Make private** → 輸入 repo 名稱確認（約 1 分鐘）。
+- [x] **A14 flywheel repo 目前是公開的**（2026-12-02 發現；同日 Adam：維持公開，是預設私有的例外）：`adamou0408/flywheel` 不用登入就能複製，但新專案規則是預設私有。內容是開發流程工具包，沒看到金鑰或客戶資料。要公開就回 AI「flywheel 維持公開」；要改私有：開 https://github.com/adamou0408/flywheel/settings → 最下面 **Danger Zone** → **Change visibility** → **Make private** → 輸入 repo 名稱確認（約 1 分鐘）。
 
 - [ ] **A12 哪些作品可以對外推？** 請看 `docs/portfolio-overview.md` 的表，刪掉你不想公開的。另外 signoff-platform、text2data 要先由你確認可以對外推廣。
 
@@ -118,7 +118,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 ## ✉️ 寄件地址改成 adam@aixmoment.com（約 5 分鐘，做完 AI 就開始代寄協進會的信）
 目前 Gmail 是 adam_ou@aixmoment.com，對外會看到姓氏。照下面設定後，AI 寄出的信寄件人會是 adam@aixmoment.com。
 - [x] **M1 加別名**：Adam 記得已經有（2026-11-29）。原步驟：開 https://admin.google.com → 左側 **目錄 → 使用者** → 點你自己（adam_ou）→ **使用者資訊 → 其他電子郵件地址（別名）** → 新增 `adam` → 儲存。（如果 adam@ 已經是別名或群組，跳過這步。）
-- [ ] **M2 設成預設寄件人（還要做）**：AI 2026-11-29 寄測試信，寄件人仍是 adam_ou@，所以預設寄件人還沒設。開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
+- [x] **M2 設成預設寄件人（2026-12-02 完成）**：AI 2026-11-29 寄測試信，寄件人仍是 adam_ou@，所以預設寄件人還沒設。開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
 - 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
 
 ## 💸 Google Workspace 減授權（2026-12-02 決定）
@@ -167,6 +167,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] **G9 GitHub Actions 用量**（2026-12-01 查清）：不是付款失敗，是 11 月私有 repo 免費 2,000 分鐘用完（團圓 CI 約 136 次為主），帳號設不超額付費所以停跑；12/01 已重置。決定先節省不花錢：主2-建4 改團圓 CI（文件 PR 只跑格式檢查、資料庫測試只在相關檔案變動時跑）。
   - 選做（約 1 分鐘）：打開 https://github.com/adamou0408/yuanxin/pull/87 → 點下方失敗的檢查旁的 **Details** → 右上 **Re-run jobs** → **Re-run all jobs**，讓 #87 不用等新 commit 就重跑（AI 用 API 重跑會被擋）。
   - 若月中又用完：到 https://github.com/settings/billing/budgets 把 Actions 預算設 US$5，AI 會先回報再請你做。
+
+- [ ] **CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
 1. **T1 把詢問接口的 token 交給 AI**（約 3 分鐘，步驟見下方 T1）：團圓首批團主申請和 biz 詢問都進這裡，沒有它 AI 讀不到、回不了。

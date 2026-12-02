@@ -41,3 +41,6 @@
 sealcompare（離線安裝）、landflow、vlm、pplrelation、parking、estate、yuanxin、aixmoment.github.io、emo、amber-stash、hule、book、reqagent、signoff-platform、text2data。
 
 未接上：data-nexus、mrpps（與正職相關）、investment-research（自用）、stockmoment（停擺）、aaagent、bookbook（範本與示範）。
+
+## 預設私有的例外
+- `adamou0408/flywheel`（開發流程工具包）：Adam 2026-12-02 決定維持公開。
