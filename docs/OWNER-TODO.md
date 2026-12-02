@@ -118,7 +118,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 ## ✉️ 寄件地址改成 adam@aixmoment.com（約 5 分鐘，做完 AI 就開始代寄協進會的信）
 目前 Gmail 是 adam_ou@aixmoment.com，對外會看到姓氏。照下面設定後，AI 寄出的信寄件人會是 adam@aixmoment.com。
 - [x] **M1 加別名**：Adam 記得已經有（2026-11-29）。原步驟：開 https://admin.google.com → 左側 **目錄 → 使用者** → 點你自己（adam_ou）→ **使用者資訊 → 其他電子郵件地址（別名）** → 新增 `adam` → 儲存。（如果 adam@ 已經是別名或群組，跳過這步。）
-- [ ] **M2 設成預設寄件人（還要做）**：AI 2026-11-29 寄測試信，寄件人仍是 adam_ou@，所以預設寄件人還沒設。開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
+- [x] **M2 設成預設寄件人（2026-12-02 完成）**：AI 2026-11-29 寄測試信，寄件人仍是 adam_ou@，所以預設寄件人還沒設。開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
 - 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
 
 ## 💸 Google Workspace 減授權（2026-12-02 決定）
