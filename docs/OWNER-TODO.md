@@ -108,7 +108,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
   - `paul_tsai`：只有 iOS Account Manager；雲端硬碟 0；**是超級管理員**。
 - [x] **kelvin_kang 已刪除（2026-12-03）**：contact@、support@、info@、kelvin_kang_fb@、kelvin_kang@ 都已改成 adam_ou 的別名；雲端硬碟移轉給 adam_ou；20 天內（到 2026-12-23）可在管理控制台還原。kelvin 的 LinkedIn 已關閉；其餘免費帳號不處理。GitHub 組織帳單信箱已改 adam_ou。
 - [x] **GoDaddy（2026-12-03 確認）**：aixmoment.com 的 GoDaddy 帳號是 Adam 的個人 Gmail，不在要刪的帳號上；網域 2028-05-18 到期。
-- [ ] **還沒做**：GitHub 組織移除 kelvinkang-rgb（網頁 Remove from organization，或 `gh auth refresh -s admin:org` 後由 AI 做）；bryant、paul 回「同意」後刪除；刪他們之前先補 adam_ou 救援電話與信箱；確認 amber_li@ 別名要不要留。
+- [ ] **還沒做**：確認 GitHub 組織的 kelvinkang-rgb 移除已生效（12-03 已在網頁送出）；bryant、paul 回「同意」後刪除；刪他們之前先補 adam_ou 救援電話與信箱；確認 amber_li@ 別名要不要留。
 - **完整盤點（含 kelvin 信箱、GoDaddy、GitHub 組織）**：見 adam_ou 雲端硬碟文件「Google Workspace 減授權盤點（2026-12-03）」。重點：kelvin 身上掛著 contact@、support@、info@ 等公開別名，刪之前要先搬到 adam_ou；網域註冊商 GoDaddy 的帳號還沒找到。bryant、paul 只需回「同意」，其餘由 Adam 處理。
 - [ ] **W2 移轉（只有 kelvin_kang 要做）**：
   - **W2a 先替 adam_ou 補救援資料**：刪掉 bryant、paul 這兩個超級管理員後，adam_ou 會是唯一的管理員。到 https://myaccount.google.com/security 用 adam_ou 補「救援電話」和「救援電子郵件」，之後被鎖住才救得回來。
@@ -119,6 +119,19 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [ ] **W4 掛別名**：刪除後到 adam_ou → 使用者資訊 → 其他電子郵件地址（別名），加 `kelvin_kang`、`bryant_chu`、`paul_tsai`（刪除後可能要等最多 24 小時才加得進去）。
 - [x] **W5 確認帳單**：彈性方案（Flexible plan），刪除後自動少收。
 - AI 這邊：本機 git 作者已改成 `Adam <adam_ou@aixmoment.com>`（2026-12-02）；W1 清單出來後逐一查各服務的移轉方式；刪除後 30 天內提醒確認沒有漏掉的服務。
+
+### 刪 Workspace 帳號的 SOP（2026-12-03 kelvin 實際走過，bryant、paul 照做）
+前提：本人回「同意」。用電腦的 Claude 桌面版開本機工作階段，AI 在內建瀏覽器開頁面、用會跟著走的紅框帶路；密碼、驗證碼、刪除鍵由 Adam 按，可以復原的設定（例如搬別名）由 AI 代按。
+1. **補 adam_ou 救援資料**（只做一次，刪 bryant、paul 前必做，因為之後 adam_ou 是唯一的超級管理員）：https://myaccount.google.com/security
+2. **重設密碼並登入**：管理控制台 → 使用者 → 該帳號 → 重設密碼；在窗格用「新增帳號」登入，不會登出 adam_ou。
+3. **AI 盤點**：別名（管理控制台使用者資訊）、以 Google 登入的服務（安全性 → 已連結的應用程式）、信箱寄件者統計與收據搜尋。結果寫進雲端硬碟「Google Workspace 減授權盤點」。
+4. **只處理重要的**：對外官網與維運服務上的名字（GitHub 組織、Cloudflare、Supabase、網域）。免費試用帳號不逐一刪，之後的信會因別名進 adam_ou。
+5. **先搬別名**：從該帳號移除別名 → 加到 adam_ou（馬上生效）。
+6. **刪帳號**：「刪除使用者」→ Google 會推「封存」（要付費），按「繼續刪除」→ 雲端硬碟與日曆移轉給 adam_ou →「刪除使用者」。刪完要回使用者清單確認真的消失。
+7. **掛別名**：把舊主地址加成 adam_ou 的別名（kelvin 當下就加得上）。
+8. 20 天內可在管理控制台還原。
+
+注意：GitHub 移除組織成員要幾分鐘才生效；API 回 204 也一樣要等，網頁會顯示「may take a few minutes」。`gh` 要 `admin:org` 權限（`gh auth refresh -h github.com -s admin:org`，要在 github.com/login/device 輸入驗證碼才算完成）。
 
 ## 社群（2026-11-29 決定）
 - [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
