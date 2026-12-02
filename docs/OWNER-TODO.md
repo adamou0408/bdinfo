@@ -170,7 +170,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
   - ~~選做：重跑 #87~~（不用了，#87 已在 12-01 合併）
   - 若月中又用完：到 https://github.com/settings/billing/budgets 把 Actions 預算設 US$5，AI 會先回報再請你做。
 
-- [ ] **GH-ACT Actions 12-01 05:16 UTC 後完全沒觸發（2026-12-02 發現，約 2 分）**：看 https://github.com/settings/billing/usage 的 Actions 分鐘數、https://github.com/adamou0408/yuanxin/settings/actions 是否 Allow all actions；分鐘數用完就設預算 US$5 或回「先不花錢」。擋住團圓 #90 合併。見待辦頁 GH-ACT。
+- [x] **GH-ACT（12-02 18:13 UTC 自行恢復，不用做）Actions 12-01 05:16 UTC 後完全沒觸發（2026-12-02 發現，約 2 分）**：看 https://github.com/settings/billing/usage 的 Actions 分鐘數、https://github.com/adamou0408/yuanxin/settings/actions 是否 Allow all actions；分鐘數用完就設預算 US$5 或回「先不花錢」。擋住團圓 #90 合併。見待辦頁 GH-ACT。
 
 - [ ] **SC1 Google Search Console 驗證 aixmoment.com（2026-12-02 Adam 同意，約 5 分）**：用「網域」資源驗證（Cloudflare 自動授權），提交 https://biz.aixmoment.com/sitemap.xml；選做 Bing 從 GSC 匯入。步驟見待辦頁 SC1。取代 11-29「Search Console 暫緩」。
 
