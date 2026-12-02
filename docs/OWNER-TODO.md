@@ -167,7 +167,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 
 ## 🚨 GitHub Actions 因帳單停跑（2026-12-01 發現，約 3 分鐘）
 - [x] **G9 GitHub Actions 用量**（2026-12-01 查清）：不是付款失敗，是 11 月私有 repo 免費 2,000 分鐘用完（團圓 CI 約 136 次為主），帳號設不超額付費所以停跑；12/01 已重置。決定先節省不花錢：主2-建4 改團圓 CI（文件 PR 只跑格式檢查、資料庫測試只在相關檔案變動時跑）。
-  - 選做（約 1 分鐘）：打開 https://github.com/adamou0408/yuanxin/pull/87 → 點下方失敗的檢查旁的 **Details** → 右上 **Re-run jobs** → **Re-run all jobs**，讓 #87 不用等新 commit 就重跑（AI 用 API 重跑會被擋）。
+  - ~~選做：重跑 #87~~（不用了，#87 已在 12-01 合併）
   - 若月中又用完：到 https://github.com/settings/billing/budgets 把 Actions 預算設 US$5，AI 會先回報再請你做。
 
 - [ ] **GH-ACT Actions 12-01 05:16 UTC 後完全沒觸發（2026-12-02 發現，約 2 分）**：看 https://github.com/settings/billing/usage 的 Actions 分鐘數、https://github.com/adamou0408/yuanxin/settings/actions 是否 Allow all actions；分鐘數用完就設預算 US$5 或回「先不花錢」。擋住團圓 #90 合併。見待辦頁 GH-ACT。
