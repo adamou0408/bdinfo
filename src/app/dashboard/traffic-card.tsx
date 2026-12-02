@@ -19,6 +19,13 @@ interface Week {
   noteViews: number;
   inquiries: number;
   inquiriesFromNotes: number;
+  sites?: SiteWeek[];
+}
+interface SiteWeek {
+  site: string;
+  pageviews: number;
+  visitors: number;
+  inquiries: number;
 }
 interface Report {
   thisWeek: Week;
@@ -47,6 +54,49 @@ function List({ title, rows, empty }: { title: string; rows: Count[]; empty: str
             </li>
           ))}
         </ol>
+      )}
+    </div>
+  );
+}
+
+/** 各網站本週數字（公司共用層：其他網站用 /t.js 與詢問 API 送來）。 */
+function Sites({ cur, prev }: { cur: SiteWeek[]; prev: SiteWeek[] }) {
+  const prevBy = new Map(prev.map((s) => [s.site, s]));
+  const rows = [...cur, ...prev.filter((p) => !cur.some((c) => c.site === p.site)).map((p) => ({ ...p, pageviews: 0, visitors: 0, inquiries: 0 }))];
+  return (
+    <div className="mt-6">
+      <h3 className="text-sm font-medium text-gray-700">各網站</h3>
+      {rows.length === 0 ? (
+        <p className="mt-2 text-sm text-gray-400">本週還沒有瀏覽</p>
+      ) : (
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-xs text-gray-500">
+                <th className="py-1 pr-3 font-normal">網站</th>
+                <th className="py-1 pr-3 text-right font-normal">訪客</th>
+                <th className="py-1 pr-3 text-right font-normal">瀏覽</th>
+                <th className="py-1 text-right font-normal">詢問</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => {
+                const p = prevBy.get(r.site);
+                return (
+                  <tr key={r.site} className="border-t border-gray-100">
+                    <td className="py-1.5 pr-3 text-gray-700 break-all">{r.site}</td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">
+                      {r.visitors}
+                      <Delta cur={r.visitors} prev={p?.visitors ?? 0} />
+                    </td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">{r.pageviews}</td>
+                    <td className="py-1.5 text-right tabular-nums">{r.inquiries}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
@@ -93,6 +143,7 @@ export function TrafficCard() {
               </div>
             ))}
           </div>
+          <Sites cur={data.thisWeek.sites ?? []} prev={data.lastWeek.sites ?? []} />
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             <List title="熱門頁面" rows={data.thisWeek.topPages} empty="本週還沒有瀏覽" />
             <List title="來源網域" rows={data.thisWeek.referrers} empty="本週還沒有瀏覽" />

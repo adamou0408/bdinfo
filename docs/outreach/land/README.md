@@ -7,6 +7,7 @@
 | [product-onepager.md](product-onepager.md) | 四個產品各一段：解決什麼問題、現況、部署方式 | 印出來或轉成 PDF 帶去拜訪 |
 | [targeting.md](targeting.md) | 六都數量、第一批怎麼挑、哪個產品先談 | 合夥人自己挑名單時參考 |
 | [privacy-notice.md](privacy-notice.md) | 個資告知短文（個資法第 9 條） | 第一次接觸時附在資料最後 |
+| [online-precheck-draft.md](online-precheck-draft.md) | 文章審閱稿：線上申辦前的文件核對（網站草稿，未上線）＋示範頁連結 | Adam 轉給合夥人看，回饋後再決定是否上線 |
 | 名單 CSV | 六都地政士事務所 | 用下面的指令產生，**不放在 git 裡** |
 
 ## 產生名單 CSV

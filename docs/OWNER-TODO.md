@@ -8,7 +8,7 @@
 > AI 主導推進，這份清單只放**只有你能做**的事。完成後打勾，或直接在對話中說「X 做好了」，AI 就會接手後續。
 > **所有金鑰都不要貼在對話裡**。AI 會跳出安全表單向你索取，或者你直接填到部署主機的環境變數。
 
-最後更新：2026-11-29（第 5 輪，工作階段交接後）
+最後更新：2026-12-02（T1、團圓 DB 完成；Render connector 已接上）
 
 ## A. 決策
 - [x] **A1 品牌定位**：用 `biz.aixmoment.com`（2026-11-29 決定）
@@ -56,6 +56,7 @@
 - 給合夥人的資料包已完成：`docs/outreach/land/`（四產品一頁說明、挑選第一批的準則、個資告知範本）。六都共 7,102 間事務所。AI 已照預設填：價格寫「依規模報價」、個資保存最長 2 年、聯絡信箱 adam@aixmoment.com。
 - [ ] **L1（約 5 分鐘）把資料包交給合夥人**：示範影片與旁白稿 AI 已在對話中給你（2026-11-29），一起轉給他。：把 `docs/outreach/land/product-onepager.md` 和個資告知轉給他。名單 CSV 含事務所地址，**要用時告訴 AI「給我六都名單」**，AI 產生後告訴你怎麼私下傳給他（不要貼在群組）。
 - 大量郵寄前再請律師看個資告知；第一批 20～30 間透過人脈接觸時不用。
+- [ ] **L2（約 3 分鐘）把「線上申辦前文件核對」審閱稿轉給合夥人**：檔案 `docs/outreach/land/online-precheck-draft.md`（GitHub 上打開 → 右上角 Raw → 全選複製，貼到 LINE 私訊或 email）。示範頁 https://biz.aixmoment.com/demo/land-precheck 合併部署後可一起附上（虛構資料）。他的回饋直接貼給 AI 即可。
 
 ## emo 與漫畫書（2026-11-29 決定）
 - [x] emo：先和主管課講師合作，講師每班付工具費（試點價 NT$5,000–8,000）。
@@ -110,7 +111,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] 先開始：**工業區廠商協進會＋產業競爭力輔導團**（AI 直接聯絡）、**經營社群／社交平台**。
 - [x] 智慧轉型專區：資本額未達 100 萬，**不申請**。
 - [x] 網站詢問：加表單直接進名單，**由 AI 先回覆**、約時間，報價前問 Adam。
-- [x] **T1（2026-12-02 完成；約 3 分鐘，網站詢問表單上線後）把詢問接口的 token 交給 AI**：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
+- [x] **T1 把詢問接口的 token 交給 AI**（2026-12-02 Adam 已存進雲端環境憑證，主機 biz.aixmoment.com、Authorization: Bearer；主2 12-02 確認 /api/inquiries 與 /api/traffic/weekly 回 200）。原步驟：AI 會在對話裡跳出「憑證表單」（主機 `biz.aixmoment.com`）。到 https://dashboard.render.com → 點 `bizinfo` → 左邊 **Environment** → 找 `INTAKE_API_TOKEN` → 按眼睛圖示顯示 → 複製 → 貼進 AI 的憑證表單 → 儲存。**不要貼在聊天裡。** 如果 Environment 裡沒有這一項，按左邊 **Blueprint** → **Manual Sync**，等 1 分鐘再看。細節見 `docs/handoff/inquiry.md`。
+- [x] **DB 團圓接上正式資料庫**（2026-12-02，走 A：借用 `bizinfo-db`，建立 `tuan` 帳號與 database；`https://tuan.aixmoment.com/api/health` 顯示 `"database":"postgres"`，版本 0ede7ea）。密碼只在 Adam 的密碼管理器。
 - [x] 合夥人：**不開後台帳號**，用試算表；AI 定期產名單給 Adam 轉交。
 
 ## ✉️ 寄件地址改成 adam@aixmoment.com（約 5 分鐘，做完 AI 就開始代寄協進會的信）
@@ -118,6 +120,40 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] **M1 加別名**：Adam 記得已經有（2026-11-29）。原步驟：開 https://admin.google.com → 左側 **目錄 → 使用者** → 點你自己（adam_ou）→ **使用者資訊 → 其他電子郵件地址（別名）** → 新增 `adam` → 儲存。（如果 adam@ 已經是別名或群組，跳過這步。）
 - [ ] **M2 設成預設寄件人（還要做）**：AI 2026-11-29 寄測試信，寄件人仍是 adam_ou@，所以預設寄件人還沒設。開 https://mail.google.com/mail/u/0/#settings/accounts → **以這個地址寄送郵件** → 新增另一個電子郵件地址 → 名稱填 `Adam`、地址填 `adam@aixmoment.com`、勾「視為別名」→ 下一步（同網域通常不用驗證）→ 回到這一頁，在 adam@aixmoment.com 那列按 **設為預設值**。
 - 做完回 AI「別名好了」。AI 會先寄一封測試信給自己確認寄件人，再寄 3 封協進會的信。
+
+## 💸 Google Workspace 減授權（2026-12-02 決定）
+三個帳號 `kelvin_kang`、`bryant_chu`、`paul_tsai` 都下架，只留 `adam_ou`；舊地址刪除後改掛成 `adam_ou` 的**別名**（別名不收授權費，寄到舊地址的密碼重設信、帳單都會進 adam_ou）。
+**順序很重要：先盤點、再刪，最後掛別名。** 用「以 Google 帳號登入」的服務，刪帳號後就登不進去，別名也救不回來，所以要在刪之前移轉。
+- [x] **W1 盤點（2026-12-02 AI 在內建瀏覽器看完）**：方案是 **Business Starter 彈性方案**（4 個授權，刪帳號後下個月自動少收，W5 不用做）。adam_ou 是超級管理員。
+  - `kelvin_kang`：以 Google 登入的服務 **Cloudflare Dashboard、GitHub、牌理修練所**，另有 iOS Account Manager（iPhone 上的信箱帳號，不用移轉）；雲端硬碟 14 MB、擁有 6 份文件。
+  - `bryant_chu`：只有 iOS Account Manager；擁有 3 份文件；**是超級管理員**。
+  - `paul_tsai`：只有 iOS Account Manager；雲端硬碟 0；**是超級管理員**。
+- [x] **kelvin_kang 已刪除（2026-12-03）**：contact@、support@、info@、kelvin_kang_fb@、kelvin_kang@ 都已改成 adam_ou 的別名；雲端硬碟移轉給 adam_ou；20 天內（到 2026-12-23）可在管理控制台還原。kelvin 的 LinkedIn 已關閉；其餘免費帳號不處理。GitHub 組織帳單信箱已改 adam_ou。
+- [x] **GoDaddy（2026-12-03 確認）**：aixmoment.com 的 GoDaddy 帳號是 Adam 的個人 Gmail，不在要刪的帳號上；網域 2028-05-18 到期。
+- [ ] **還沒做**：確認 GitHub 組織的 kelvinkang-rgb 移除已生效（12-03 已在網頁送出）；bryant、paul 回「同意」後刪除；刪他們之前先補 adam_ou 救援電話與信箱；確認 amber_li@ 別名要不要留。
+- **完整盤點（含 kelvin 信箱、GoDaddy、GitHub 組織）**：見 adam_ou 雲端硬碟文件「Google Workspace 減授權盤點（2026-12-03）」。重點：kelvin 身上掛著 contact@、support@、info@ 等公開別名，刪之前要先搬到 adam_ou；網域註冊商 GoDaddy 的帳號還沒找到。bryant、paul 只需回「同意」，其餘由 Adam 處理。
+- [ ] **W2 移轉（只有 kelvin_kang 要做）**：
+  - **W2a 先替 adam_ou 補救援資料**：刪掉 bryant、paul 這兩個超級管理員後，adam_ou 會是唯一的管理員。到 https://myaccount.google.com/security 用 adam_ou 補「救援電話」和「救援電子郵件」，之後被鎖住才救得回來。
+  - **W2b Cloudflare**：用 kelvin 的 Google 登入 Cloudflare → Manage Account → Members → 邀請 `adam_ou@aixmoment.com` 為 **Super Administrator** → 用 adam_ou 收信接受。之後就不需要 kelvin 這個登入。
+  - **W2c GitHub**：告訴 AI 這是哪個 GitHub 帳號（adamou0408 或另一個）。如果是 adamou0408：Settings → Emails 加 adam_ou 並設為 primary，Password and authentication 裡改用 adam_ou 的 Google 登入。
+  - **W2d 牌理修練所**：告訴 AI 這是什麼服務；如果不用了就不必移轉。
+- [ ] **W3 刪帳號**：管理控制台刪除使用者時，選**把雲端硬碟與日曆資料移轉給 adam_ou**。
+- [ ] **W4 掛別名**：刪除後到 adam_ou → 使用者資訊 → 其他電子郵件地址（別名），加 `kelvin_kang`、`bryant_chu`、`paul_tsai`（刪除後可能要等最多 24 小時才加得進去）。
+- [x] **W5 確認帳單**：彈性方案（Flexible plan），刪除後自動少收。
+- AI 這邊：本機 git 作者已改成 `Adam <adam_ou@aixmoment.com>`（2026-12-02）；W1 清單出來後逐一查各服務的移轉方式；刪除後 30 天內提醒確認沒有漏掉的服務。
+
+### 刪 Workspace 帳號的 SOP（2026-12-03 kelvin 實際走過，bryant、paul 照做）
+前提：本人回「同意」。用電腦的 Claude 桌面版開本機工作階段，AI 在內建瀏覽器開頁面、用會跟著走的紅框帶路；密碼、驗證碼、刪除鍵由 Adam 按，可以復原的設定（例如搬別名）由 AI 代按。
+1. **補 adam_ou 救援資料**（只做一次，刪 bryant、paul 前必做，因為之後 adam_ou 是唯一的超級管理員）：https://myaccount.google.com/security
+2. **重設密碼並登入**：管理控制台 → 使用者 → 該帳號 → 重設密碼；在窗格用「新增帳號」登入，不會登出 adam_ou。
+3. **AI 盤點**：別名（管理控制台使用者資訊）、以 Google 登入的服務（安全性 → 已連結的應用程式）、信箱寄件者統計與收據搜尋。結果寫進雲端硬碟「Google Workspace 減授權盤點」。
+4. **只處理重要的**：對外官網與維運服務上的名字（GitHub 組織、Cloudflare、Supabase、網域）。免費試用帳號不逐一刪，之後的信會因別名進 adam_ou。
+5. **先搬別名**：從該帳號移除別名 → 加到 adam_ou（馬上生效）。
+6. **刪帳號**：「刪除使用者」→ Google 會推「封存」（要付費），按「繼續刪除」→ 雲端硬碟與日曆移轉給 adam_ou →「刪除使用者」。刪完要回使用者清單確認真的消失。
+7. **掛別名**：把舊主地址加成 adam_ou 的別名（kelvin 當下就加得上）。
+8. 20 天內可在管理控制台還原。
+
+注意：GitHub 移除組織成員要幾分鐘才生效；API 回 204 也一樣要等，網頁會顯示「may take a few minutes」。`gh` 要 `admin:org` 權限（`gh auth refresh -h github.com -s admin:org`，要在 github.com/login/device 輸入驗證碼才算完成）。
 
 ## 社群（2026-11-29 決定）
 - [ ] （Meta App 開通後，每週約 10 分鐘）錄一段 1–2 分鐘語音，講這週做了什麼；放進 AI 指定的雲端資料夾。只出聲音、不露臉（2026-11-29 決策單）。
@@ -152,10 +188,11 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 2. 左下角帳號 → **Settings** → **Claude Code** → **Remote Control**，開啟它，並選一個資料夾分享（任何一個專案資料夾都可以，不要選家目錄）。
 3. 在桌面版裡打開這個對話（標題「biz ▸ 主1」），回覆 AI：「好了」。
 4. AI 會跳出連線請求，按允許。之後 AI 開瀏覽器帶你完成 B 區每一段。
-- [ ] 做好了
+- [x] 改用本機桌面版工作階段直接帶內建瀏覽器（2026-12-02），不需要 Remote Control。
 
 ## B. 帳號與金鑰：依序做，每段都有 step by step → **`docs/keys-guide.md`**
 🔒 = 祕密，只填在 Render 畫面上，不貼到對話裡；🌐 = 公開 ID，可以直接貼給 AI。
+**2026-12-02 起 Render connector 已接上**：🌐 的值貼給 AI，AI 直接寫進 Render 環境變數並部署；部署狀態與 log 也由 AI 自己查。🔒 仍由 Adam 在 Render 畫面填。
 
 | 段 | 項目 | 什麼時候 | 狀態 |
 |---|---|---|---|

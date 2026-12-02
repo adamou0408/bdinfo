@@ -8,6 +8,7 @@
 import crypto from "crypto";
 import prisma from "@/lib/prisma";
 import { SITE_URL } from "@/content/site";
+import { PRIMARY_SITE } from "@/lib/sites";
 
 // ── 清理與分類（純函式，可測）──────────────────────────────────────
 
@@ -103,6 +104,8 @@ export function visitorHash(salt: string, ip: string, ua: string): string {
 
 export interface PageViewInput {
   path: unknown;
+  /** 沒有 Origin 時才看這個；有 Origin 時以 Origin 為準（見 /api/track）。 */
+  site?: unknown;
   referrer?: unknown;
   utm_source?: unknown;
   utm_campaign?: unknown;
@@ -110,6 +113,8 @@ export interface PageViewInput {
 
 export interface PageViewRow {
   day: string;
+  /** 哪個網站（主機名，白名單內），例如 biz.aixmoment.com。 */
+  site: string;
   path: string;
   referrerHost: string | null;
   utmSource: string | null;
@@ -162,7 +167,7 @@ export function rateKey(salt: string, ip: string): string {
 
 export async function recordPageView(
   body: PageViewInput,
-  ctx: { ip: string | null; ua: string | null },
+  ctx: { ip: string | null; ua: string | null; site?: string },
   store: TrafficStore = prismaTrafficStore,
   now: Date = new Date(),
   limiter: MinuteLimiter = trackLimiter,
@@ -174,10 +179,13 @@ export async function recordPageView(
   const day = taipeiDay(now);
   const salt = await store.saltFor(day);
   if (!limiter.hit(rateKey(salt, ctx.ip ?? ""), now)) return "limited";
+  const site = ctx.site ?? PRIMARY_SITE;
   await store.insert({
     day,
+    site,
     path,
-    referrerHost: referrerHost(body.referrer),
+    // 從自己網站內跳轉的不算來源；biz 以外的網站用它自己的主機名比對。
+    referrerHost: referrerHost(body.referrer, site === PRIMARY_SITE ? SITE_HOST : site),
     utmSource: cleanUtm(body.utm_source),
     utmCampaign: cleanUtm(body.utm_campaign),
     device: deviceOf(ua),
@@ -258,6 +266,18 @@ export interface WeekStats {
   inquiries: number;
   /** 這次瀏覽讀過文章、或從文章頁進站後送出的詢問。 */
   inquiriesFromNotes: number;
+  /** 依網站分組（瀏覽數多的在前）；只列這週有瀏覽或詢問的網站。 */
+  sites: SiteWeek[];
+}
+
+export interface SiteWeek {
+  site: string;
+  pageviews: number;
+  /** 每天不重複訪客的加總（同一人逛兩個網站會各算一次）。 */
+  visitors: number;
+  topPages: Count[];
+  referrers: Count[];
+  inquiries: number;
 }
 
 export const DIRECT = "（直接進站）";
@@ -273,8 +293,8 @@ const bump = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1
 /** 純函式：把一週的原始資料彙整成數字。 */
 export function summarizeWeek(
   range: { from: string; to: string },
-  views: Pick<PageViewRow, "day" | "path" | "referrerHost" | "utmSource" | "device" | "visitorHash">[],
-  inquiries: { noteSlug: string | null; landingPath: string | null }[],
+  views: (Pick<PageViewRow, "day" | "path" | "referrerHost" | "utmSource" | "device" | "visitorHash"> & { site?: string })[],
+  inquiries: { noteSlug: string | null; landingPath: string | null; sourceSite?: string | null }[],
   limit = 10,
 ): WeekStats {
   const pages = new Map<string, number>();
@@ -284,11 +304,13 @@ export function summarizeWeek(
   const perDay = new Map<string, { pv: number; v: Set<string> }>();
   let noteViews = 0;
   for (const v of views) {
-    bump(pages, v.path);
+    const isPrimary = !v.site || v.site === PRIMARY_SITE;
+    // 總表的熱門頁面：biz 的維持原路徑，其他網站前面加網域，才不會把各站的「/」加在一起。
+    bump(pages, isPrimary ? v.path : `${v.site}${v.path}`);
     bump(refs, v.referrerHost ?? DIRECT);
     if (v.utmSource) bump(utms, v.utmSource);
     bump(devices, v.device);
-    if (v.path.startsWith("/notes/")) noteViews++;
+    if (isPrimary && v.path.startsWith("/notes/")) noteViews++;
     const d = perDay.get(v.day) ?? { pv: 0, v: new Set<string>() };
     d.pv++;
     d.v.add(v.visitorHash);
@@ -311,18 +333,59 @@ export function summarizeWeek(
     noteViews,
     inquiries: inquiries.length,
     inquiriesFromNotes: inquiries.filter((i) => i.noteSlug || i.landingPath?.startsWith("/notes/")).length,
+    sites: summarizeSites(views, inquiries, limit),
   };
+}
+
+/** 純函式：依網站分組。舊資料沒有 site 的算 biz。 */
+export function summarizeSites(
+  views: (Pick<PageViewRow, "day" | "path" | "referrerHost" | "visitorHash"> & { site?: string })[],
+  inquiries: { sourceSite?: string | null }[],
+  limit = 10,
+): SiteWeek[] {
+  const by = new Map<
+    string,
+    { pv: number; pages: Map<string, number>; refs: Map<string, number>; days: Map<string, Set<string>>; inq: number }
+  >();
+  const get = (site: string) => {
+    let g = by.get(site);
+    if (!g) {
+      g = { pv: 0, pages: new Map(), refs: new Map(), days: new Map(), inq: 0 };
+      by.set(site, g);
+    }
+    return g;
+  };
+  for (const v of views) {
+    const g = get(v.site || PRIMARY_SITE);
+    g.pv++;
+    bump(g.pages, v.path);
+    bump(g.refs, v.referrerHost ?? DIRECT);
+    const d = g.days.get(v.day) ?? new Set<string>();
+    d.add(v.visitorHash);
+    g.days.set(v.day, d);
+  }
+  for (const i of inquiries) get(i.sourceSite || PRIMARY_SITE).inq++;
+  return Array.from(by.entries())
+    .map(([site, g]) => ({
+      site,
+      pageviews: g.pv,
+      visitors: Array.from(g.days.values()).reduce((s, d) => s + d.size, 0),
+      topPages: top(g.pages, limit),
+      referrers: top(g.refs, limit),
+      inquiries: g.inq,
+    }))
+    .sort((a, b) => b.pageviews - a.pageviews || b.inquiries - a.inquiries || a.site.localeCompare(b.site));
 }
 
 export async function weekStats(range: { from: string; to: string }): Promise<WeekStats> {
   const [views, inquiries] = await Promise.all([
     prisma.pageView.findMany({
       where: { day: { gte: range.from, lte: range.to } },
-      select: { day: true, path: true, referrerHost: true, utmSource: true, device: true, visitorHash: true },
+      select: { day: true, site: true, path: true, referrerHost: true, utmSource: true, device: true, visitorHash: true },
     }),
     prisma.inquiry.findMany({
       where: { createdAt: { gte: taipeiStart(range.from), lt: taipeiStart(addDays(range.to, 1)) } },
-      select: { noteSlug: true, landingPath: true },
+      select: { noteSlug: true, landingPath: true, sourceSite: true },
     }),
   ]);
   return summarizeWeek(range, views as PageViewRow[], inquiries);
@@ -335,7 +398,7 @@ export async function weeklyReport(now: Date = new Date()) {
   return {
     generatedAt: now.toISOString(),
     timezone: "Asia/Taipei",
-    note: "visitors = 每天不重複訪客加總（訪客雜湊每天換，不跨日追蹤）；已排除明顯的機器人。",
+    note: "visitors = 每天不重複訪客加總（訪客雜湊每天換，不跨日追蹤）；已排除明顯的機器人。sites = 依網站分組（各網站用 /t.js 送來）。",
     thisWeek: cur,
     lastWeek: prev,
   };

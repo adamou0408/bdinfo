@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter, StatusBadge, CtaBand } from "@/components/site/site-chrome";
 import { getAllNotes } from "@/content/notes";
+import { STARTING_PRICE_LINE } from "@/lib/pricing";
 import { COMPANY, CTA_ANCHOR, PAINS, SERVICES, PRODUCT_LINES, PROCESS, FAQ, SITE_URL } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -158,6 +159,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className="mt-6 text-sm font-medium text-ink-900">{STARTING_PRICE_LINE}</p>
         </div>
       </section>
 

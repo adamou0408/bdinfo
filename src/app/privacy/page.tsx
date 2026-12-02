@@ -42,7 +42,7 @@ export default function PrivacyPage() {
           <section id="inquiry" className="scroll-mt-20">
             <h2 className="text-lg font-semibold text-ink-900">網站詢問</h2>
             <p className="mt-2">
-              透過網站詢問表單，我們會收到您填寫的稱呼、email、想解決的事，以及您選填的公司名稱。為了防止大量灌入的垃圾訊息，我們也會保存一個由來源 IP 換算出的代碼（無法還原成 IP），只用來限制同一來源每小時的送出次數。
+              透過網站詢問表單，我們會收到您填寫的稱呼、email 或電話、行業、想解決的事（從公司其他網站送來的詢問，也可能包含您選填的公司名稱）。為了防止大量灌入的垃圾訊息，我們也會保存一個由來源 IP 換算出的代碼（無法還原成 IP），只用來限制同一來源每小時的送出次數。
             </p>
             <p className="mt-2">
               這些資料只用來回覆您的詢問、約定討論時間和後續聯絡，會加密存進我們的客戶名單。回覆信由 AI 協助撰寫，並在信末註明；涉及報價或簽約的內容由 Adam 本人確認。保存期限和下方相同：最後一次往來滿 {LEAD_RETENTION_YEARS} 年刪除，您也可以隨時申請提前刪除。
@@ -77,6 +77,9 @@ export default function PrivacyPage() {
               <li>明顯的搜尋引擎爬蟲與自動程式不列入統計。瀏覽器開啟「不要追蹤」（Do Not Track 或 Global Privacy Control）時，我們不送出這筆紀錄。</li>
               <li>
                 瀏覽期間，網頁會在您的瀏覽器分頁暫存（sessionStorage，關閉分頁就消失）這次進站的頁面、來源網域、utm 參數和最後讀過的文章。只有當您送出詢問表單時，這幾項才會和詢問一起送出，讓我們知道哪篇文章帶來詢問。
+              </li>
+              <li>
+                {COMPANY.name}的其他網站（aixmoment.com 及其子網域）也用同一套方式把瀏覽紀錄和詢問送到本網站的伺服器集中保存，記錄內容、保存期限和上面相同，另外會記下是從哪個網站送來的。
               </li>
             </ul>
             {analyticsTools.length > 0 && (

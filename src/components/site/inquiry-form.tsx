@@ -6,7 +6,21 @@
 import { useState } from "react";
 import { readAttribution } from "./page-view";
 
-type FieldErrors = Partial<Record<"name" | "email" | "company" | "message" | "form", string>>;
+type FieldErrors = Partial<Record<"name" | "contact" | "email" | "phone" | "industry" | "message" | "form", string>>;
+
+/** 行業選項：只用來分類詢問，選「其他」也可以送。 */
+export const INDUSTRIES = [
+  "餐飲",
+  "零售／電商",
+  "製造",
+  "營建／不動產",
+  "地政／代書",
+  "專業服務（會計、法律、顧問）",
+  "教育／補習",
+  "醫療／照護",
+  "公部門／學校",
+  "其他",
+] as const;
 
 const input =
   "mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-ink-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100";
@@ -18,6 +32,17 @@ export function InquiryForm({ fallbackHref, fallbackLabel }: { fallbackHref: str
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    // 先在畫面上擋空白欄位。行業在 API 是選填（舊網站送來不會有），biz 表單在這裡要求選。
+    const blank = (k: string) => !String(data[k] ?? "").trim();
+    const missing: FieldErrors = {};
+    if (blank("name")) missing.name = "請填寫稱呼";
+    if (blank("contact")) missing.contact = "請留 email 或電話其中一個";
+    if (blank("industry")) missing.industry = "請選一個最接近的行業";
+    if (blank("message")) missing.message = "請用一句話寫想解決的事";
+    if (Object.keys(missing).length > 0) {
+      setErrors(missing);
+      return;
+    }
     setState("sending");
     setErrors({});
     try {
@@ -32,7 +57,12 @@ export function InquiryForm({ fallbackHref, fallbackLabel }: { fallbackHref: str
         return;
       }
       const body = await res.json().catch(() => ({}));
-      setErrors(res.status === 400 && body.errors ? body.errors : { form: body.error ?? "送出失敗，請稍後再試，或直接寄信給我們。" });
+      if (res.status === 400 && body.errors) {
+        // 沒填聯絡方式時 API 回在 email 上，畫面上只有一個聯絡欄位。
+        const errs: FieldErrors = { ...body.errors };
+        errs.contact ??= errs.email ?? errs.phone;
+        setErrors(errs);
+      } else setErrors({ form: body.error ?? "送出失敗，請稍後再試，或直接寄信給我們。" });
     } catch {
       setErrors({ form: "網路連線失敗，請稍後再試，或直接寄信給我們。" });
     }
@@ -43,13 +73,21 @@ export function InquiryForm({ fallbackHref, fallbackLabel }: { fallbackHref: str
     return (
       <div role="status" className="rounded-xl bg-white p-8 text-center shadow ring-1 ring-slate-200">
         <p className="text-lg font-semibold text-ink-900">已收到，會在 1 個工作天內回覆</p>
-        <p className="mt-2 text-sm text-ink-500">回覆會寄到你留下的 email。</p>
+        <p className="mt-2 text-sm text-ink-500">我們會用你留下的 email 或電話聯絡你，約第一次 30 分鐘線上盤點。</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-xl bg-white p-6 text-left shadow ring-1 ring-slate-200 sm:p-8">
+      <ul className="mb-6 grid gap-2 rounded-lg bg-brand-50 px-4 py-3 text-sm text-ink-700 sm:grid-cols-2" aria-label="送出後會怎樣">
+        <li>
+          <span className="font-semibold text-ink-900">1 個工作天內回覆</span>
+        </li>
+        <li>
+          <span className="font-semibold text-ink-900">第一次 30 分鐘線上盤點，不推銷</span>
+        </li>
+      </ul>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-medium text-ink-700">
           稱呼 <span className="text-red-600">*</span>
@@ -57,22 +95,38 @@ export function InquiryForm({ fallbackHref, fallbackLabel }: { fallbackHref: str
           {errors.name && <span className="mt-1 block text-xs text-red-600">{errors.name}</span>}
         </label>
         <label className="block text-sm font-medium text-ink-700">
-          Email <span className="text-red-600">*</span>
-          <input name="email" type="email" required maxLength={200} autoComplete="email" className={input} aria-invalid={!!errors.email} />
-          {errors.email && <span className="mt-1 block text-xs text-red-600">{errors.email}</span>}
+          Email 或電話 <span className="text-red-600">*</span>
+          <input
+            name="contact"
+            required
+            maxLength={200}
+            autoComplete="email"
+            placeholder="擇一即可"
+            className={input}
+            aria-invalid={!!errors.contact}
+          />
+          {errors.contact && <span className="mt-1 block text-xs text-red-600">{errors.contact}</span>}
         </label>
         <label className="block text-sm font-medium text-ink-700 sm:col-span-2">
-          公司名稱 <span className="font-normal text-ink-500">（選填）</span>
-          <input name="company" maxLength={100} autoComplete="organization" className={input} />
-          {errors.company && <span className="mt-1 block text-xs text-red-600">{errors.company}</span>}
+          行業 <span className="text-red-600">*</span>
+          <select name="industry" required defaultValue="" className={input} aria-invalid={!!errors.industry}>
+            <option value="" disabled>
+              請選擇
+            </option>
+            {INDUSTRIES.map((i) => (
+              <option key={i} value={i}>
+                {i}
+              </option>
+            ))}
+          </select>
+          {errors.industry && <span className="mt-1 block text-xs text-red-600">{errors.industry}</span>}
         </label>
         <label className="block text-sm font-medium text-ink-700 sm:col-span-2">
-          想解決的事 <span className="text-red-600">*</span>
-          <textarea
+          一句話說想解決的事 <span className="text-red-600">*</span>
+          <input
             name="message"
             required
-            rows={4}
-            maxLength={2000}
+            maxLength={300}
             placeholder="例如：訂單在 Excel 和 LINE 之間來回，月底對帳要三天"
             className={input}
             aria-invalid={!!errors.message}

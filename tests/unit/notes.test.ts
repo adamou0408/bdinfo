@@ -1,6 +1,6 @@
 // 文章區：Markdown 轉換安全、frontmatter 驗證、首批文章的文案規則。
 
-import { getAllNotes, parseNote, NOTE_LINES } from "@/content/notes";
+import { getAllNotes, getDraftNotes, parseNote, NOTE_LINES } from "@/content/notes";
 import { renderMarkdown, plainLength } from "@/lib/markdown";
 import { lintCopy } from "@/services/content-generator";
 
@@ -55,8 +55,9 @@ describe("published notes", () => {
     expect(len).toBeLessThanOrEqual(1000);
     expect(n.description.length).toBeLessThanOrEqual(120);
     for (const w of FORBIDDEN) expect(text).not.toContain(w);
-    // 連結只能連到自己的網站
-    for (const m of Array.from(n.body.matchAll(/\]\(([^)]+)\)/g))) expect(m[1]).toMatch(/^(\/|#|https:\/\/([a-z0-9-]+\.)?aixmoment\.com)/);
+    // 連結只能連到自己的網站，或當來源引用的政府網站（gov.tw）
+    for (const m of Array.from(n.body.matchAll(/\]\(([^)]+)\)/g)))
+      expect(m[1]).toMatch(/^(\/|#|https:\/\/([a-z0-9-]+\.)*(aixmoment\.com|gov\.tw)\/)/);
   });
 
   it("land notes stay practical: the product gets one sentence at most", () => {
@@ -65,5 +66,34 @@ describe("published notes", () => {
       expect({ slug: n.slug, count: productSentences.length }).toEqual({ slug: n.slug, count: 1 });
       expect(n.body).toContain("以承辦的地政事務所");
     }
+  });
+});
+
+describe("draft notes", () => {
+  const drafts = getDraftNotes();
+  const FORBIDDEN = ["地政局", "客戶名單", "成功案例", "競品", "合夥"];
+
+  it("parses draft and campaign", () => {
+    const n = parseNote("a", "---\ntitle: T\ndescription: D\ndate: 2026-11-29\nline: land\ndraft: true\ncampaign: land-online\n---\n本文");
+    expect(n).toMatchObject({ draft: true, campaign: "land-online" });
+    expect(parseNote("a", "---\ntitle: T\ndescription: D\ndate: 2026-11-29\nline: land\n---\n本文").draft).toBe(false);
+    expect(() => parseNote("a", "---\ntitle: T\ndescription: D\ndate: 2026-11-29\nline: land\ndraft: yes\n---\n本文")).toThrow(/draft/);
+  });
+
+  it("keeps drafts out of the published list (no page, no sitemap, no homepage)", () => {
+    expect(drafts.map((n) => n.slug)).toContain("online-filing-precheck");
+    const published = new Set(getAllNotes().map((n) => n.slug));
+    for (const d of drafts) expect(published.has(d.slug)).toBe(false);
+  });
+
+  it.each(drafts.map((n) => [n.slug, n] as const))("%s follows the copy rules", (_slug, n) => {
+    const text = `${n.title}\n${n.description}\n${n.body}`;
+    expect(lintCopy(text)).toEqual([]);
+    expect(n.description.length).toBeLessThanOrEqual(120);
+    expect(plainLength(n.body)).toBeLessThanOrEqual(1600);
+    for (const w of FORBIDDEN) expect(text).not.toContain(w);
+    // 草稿可以引用政府公開資料當來源，其他外部連結不行
+    for (const m of Array.from(n.body.matchAll(/\]\(([^)]+)\)/g)))
+      expect(m[1]).toMatch(/^(\/|#|https:\/\/([a-z0-9-]+\.)*(aixmoment\.com|gov\.tw|gov\.taipei)\/?)/);
   });
 });

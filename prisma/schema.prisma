@@ -214,6 +214,8 @@ model Inquiry {
   utmCampaign  String? @map("utm_campaign")
   // 這次瀏覽最後讀過的文章（/notes/<slug>），沒讀過文章就是 null
   noteSlug     String? @map("note_slug")
+  // 從哪個網站送來（公司共用層，docs/handoff/shared-intake.md）；舊資料都是 biz
+  sourceSite   String  @default("biz.aixmoment.com") @map("source_site")
   handledAt DateTime? @map("handled_at")
   createdAt DateTime  @default(now()) @map("created_at")
 
@@ -227,6 +229,8 @@ model Inquiry {
 model PageView {
   id           String   @id @default(uuid())
   day          String   // 台北時間日期 YYYY-MM-DD
+  // 哪個網站（主機名，白名單見 src/lib/sites.ts）；舊資料都是 biz
+  site         String   @default("biz.aixmoment.com")
   path         String
   referrerHost String?  @map("referrer_host")
   utmSource    String?  @map("utm_source")
@@ -237,6 +241,7 @@ model PageView {
 
   @@index([day])
   @@index([day, path])
+  @@index([day, site])
   @@map("page_views")
 }
 

@@ -31,3 +31,11 @@ describe("public portfolio content", () => {
     for (const banned of ["投資", "股票", "signoff", "text2data"]) expect(all).not.toContain(banned);
   });
 });
+
+describe("FAQ pricing", () => {
+  it("states the tax-inclusive starting price in the cost answer", () => {
+    const { FAQ } = require("@/content/site");
+    const cost = FAQ.find((f: { q: string }) => f.q.includes("費用怎麼算"));
+    expect(cost.a).toBe("單一流程工具 15 萬元起（含稅，含安裝與教育訓練），實際依範圍而定。盤點後會給你書面的範圍、時程和固定報價，不會用模糊的人天計價。");
+  });
+});

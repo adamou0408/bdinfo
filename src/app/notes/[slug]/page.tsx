@@ -1,9 +1,10 @@
-// 文章頁 /notes/[slug]：建置時從 Markdown 產生靜態頁。文末只有一個行動：到首頁詢問表單。
+// 文章頁 /notes/[slug]：建置時從 Markdown 產生靜態頁。文末是共用的「哪些情況不適合找我們」＋一個行動（首頁詢問表單），見 components/site/not-a-fit.tsx。
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/site/site-chrome";
+import { NotAFit } from "@/components/site/not-a-fit";
 import { getAllNotes, getNote } from "@/content/notes";
 import { renderMarkdown } from "@/lib/markdown";
 import { COMPANY, SITE_URL } from "@/content/site";
@@ -69,18 +70,7 @@ export default function NotePage({ params }: { params: { slug: string } }) {
             </ul>
           )}
         </article>
-        <section className="mt-12 rounded-xl bg-brand-50 p-6 ring-1 ring-brand-100">
-          <h2 className="font-semibold text-ink-900">想看看你們的流程哪裡最值得先改？</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-700">
-            留下想解決的事，我們回信約 30 分鐘視訊。不適合做系統的，會直接說。
-          </p>
-          <a
-            href="/#contact"
-            className="mt-4 inline-block rounded-md bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900"
-          >
-            預約 30 分鐘流程盤點
-          </a>
-        </section>
+        <NotAFit campaign={n.campaign} />
         <p className="mt-6 text-xs text-ink-500">（AI 協助撰寫）</p>
       </main>
       <SiteFooter />
