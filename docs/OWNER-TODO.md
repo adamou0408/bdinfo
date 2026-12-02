@@ -168,6 +168,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
   - 選做（約 1 分鐘）：打開 https://github.com/adamou0408/yuanxin/pull/87 → 點下方失敗的檢查旁的 **Details** → 右上 **Re-run jobs** → **Re-run all jobs**，讓 #87 不用等新 commit 就重跑（AI 用 API 重跑會被擋）。
   - 若月中又用完：到 https://github.com/settings/billing/budgets 把 Actions 預算設 US$5，AI 會先回報再請你做。
 
+- [ ] **CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。
+
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
 1. **T1 把詢問接口的 token 交給 AI**（約 3 分鐘，步驟見下方 T1）：團圓首批團主申請和 biz 詢問都進這裡，沒有它 AI 讀不到、回不了。
 2. **團圓接上正式資料庫**（約 20–30 分，見「團圓上線第一步」）：現在團圓正式站重開就清空，團主的資料存不住。
