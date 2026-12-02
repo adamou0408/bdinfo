@@ -28,3 +28,10 @@
 4. 用 `create_session` 開「主 N+1」，提示寫明：先讀 `CLAUDE.md`、`docs/flywheel/GOAL.md`、`docs/handoff/main-N.md`。
 5. 把排程（飛輪檢查）轉到新的主工作階段，並停用舊的排程。
 6. 告訴 Adam 新主工作階段的連結；舊的主工作階段不再接新工作。
+
+## 交接時必做：重新訂閱頁面（2026-11-29）
+新的主工作階段第一件事，用 ArtifactComments `action: "watch"` 加 `url` 重新訂閱下列頁面，確認回應是「registered」（只看到 restored 不算）：
+- 決策單 https://claude.ai/artifact/FpQxbPbSeGoLLoMKtQKQZE （Adam 按送出就叫醒主工作階段）
+- 全地圖 https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18
+- 運作模式 https://claude.ai/artifact/RQpddKvDPtMjM17BRkRmWS
+每日排程（目前 trig_01FybZ8TLokKuhf3xmLTYRed）也要轉到新的工作階段：排程不能改指向，要新建一個指向新工作階段的排程，再停用舊的。

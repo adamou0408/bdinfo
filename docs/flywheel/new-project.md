@@ -30,6 +30,7 @@
   - 完成工作寫 docs/handoff/<主題>.md，並回報開出你的主工作階段。
 - 合併：AI 驗證後可自行合併。
 - 接手先讀 docs/STATUS.md，做完更新它。
+- Adam 只開本 repo 時做的決定：記進本 repo 的 open-questions 或 decisions，並在 STATUS.md 的「待同步回 bdinfo」清單加一行；Adam 的新待辦也先寫那裡，由 bdinfo 主工作階段同步。
 - 驗證指令：<型別檢查>、<測試>、<建置>；改畫面要實際跑起來截 390 與 1280 寬的圖。
 - 部署：<位置>，健康檢查 <網址>
 - 機密：.env 不進版控；示範資料一律虛構；不寫客戶、機關、競品、Adam 任職公司名稱。
@@ -37,6 +38,6 @@
 ```
 
 ## 已接上的 repo（2026-11-29，CLAUDE.md 已加「飛輪銜接」段落並合併）
-sealcompare（離線安裝）、landflow、vlm、pplrelation、parking、estate、yuanxin、aixmoment.github.io、emo、amber-stash、hule、airticket、docterserch、book、reqagent、signoff-platform、text2data。
+sealcompare（離線安裝）、landflow、vlm、pplrelation、parking、estate、yuanxin、aixmoment.github.io、emo、amber-stash、hule、book、reqagent、signoff-platform、text2data。
 
 未接上：data-nexus、mrpps（與正職相關）、investment-research（自用）、stockmoment（停擺）、aaagent、bookbook（範本與示範）。
