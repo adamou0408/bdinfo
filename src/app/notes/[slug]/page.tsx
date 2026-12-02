@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/site/site-chrome";
 import { NotAFit } from "@/components/site/not-a-fit";
+import { HostCta } from "@/components/site/host-cta";
 import { getAllNotes, getNote } from "@/content/notes";
 import { renderMarkdown } from "@/lib/markdown";
 import { COMPANY, SITE_URL } from "@/content/site";
@@ -70,7 +71,7 @@ export default function NotePage({ params }: { params: { slug: string } }) {
             </ul>
           )}
         </article>
-        <NotAFit campaign={n.campaign} />
+        {n.audience === "host" ? <HostCta campaign={n.campaign} /> : <NotAFit campaign={n.campaign} />}
         <p className="mt-6 text-xs text-ink-500">（AI 協助撰寫）</p>
       </main>
       <SiteFooter />

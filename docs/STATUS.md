@@ -7,6 +7,7 @@
 - **公司共用層（2026-11-29）**：biz 可收其他網站（aixmoment.com 與白名單子網域）的流量（`/t.js` → `/api/track`，帶 site）與詢問（`/api/inquiries` 跨站，帶 source_site）；週報與後台依網站分組。各網站要加的一行與 CSP：`docs/handoff/shared-intake.md`。
 - **詢問表單精簡＋文章結尾誠實區塊（2026-11-29）**：表單 4 個必填（稱呼、email 或電話、行業、一句話需求），表單上方寫「1 個工作天內回覆」「第一次 30 分鐘線上盤點，不推銷」；每篇 /notes 結尾共用「哪些情況不適合找我們」＋一個行動呼籲。API 向下相容舊欄位。交接：`docs/handoff/trust-form.md`。
 - **本週文章（2026-11-30）**：`/notes/batch-trace-drill`「一個成品批號，多久查得到原料從哪來：自己先做一次追溯演練」（傳產實務，引用全國法規資料庫《食品及其相關產品追溯追蹤系統管理辦法》第 4、8 條）。正式文章現在可連 gov.tw 當資料來源（`tests/unit/notes.test.ts`）。截圖 `docs/handoff/note-batch-trace-*.png`。
+- **本週團購主文章（2026-12-03）**：`/notes/before-you-take-a-group-buy`「這檔值得開嗎？接團前跟廠商確認的七件事」（新產品線 `tuan`＝團購主實務）。frontmatter 加 `audience: host` 的文章，結尾改成團圓首批團主招募（`src/components/site/host-cta.tsx`，連 tuan.aixmoment.com/founding-hosts，帶 utm_source=biz、utm_campaign），不顯示 biz 起價。招募頁條件改了要同步改 host-cta。截圖 `docs/handoff/note-host-checklist-*.png`。
 - **起價上線（2026-11-30）**：Adam 決策單定「單一流程工具 15 萬元起（含稅，含安裝與教育訓練）；3 萬元以下的一次性小改不接」。首頁「合作流程」下方與每篇文章結尾行動按鈕上方同一行：「單一流程工具 15 萬元起（含稅，含安裝與教育訓練），30 分鐘盤點後給書面報價。」文章結尾第 2 點改為「預算在 30,000 元以下的一次性小改」。首頁 FAQ「費用怎麼算？」（含 FAQ JSON-LD）也寫上起價。改價只改 `src/lib/pricing.ts`。截圖 `docs/design-review/starting-price/`。
 - 地政線：地政士名單匯入、合夥人資料包、印鑑比對示範影片已完成。
 - **新（未上線）**：地政「線上申辦前文件檢查」需求測試。文章是草稿（`src/content/notes/online-filing-precheck.md`，`draft: true`，不會出現在正式站）；示範頁 `/demo/land-precheck`（虛構資料、noindex、不在導覽）。交接見 `docs/handoff/land-online-precheck.md`。
