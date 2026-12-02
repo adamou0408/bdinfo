@@ -17,3 +17,4 @@
 | 2026-11-30 | vlm 的 smoke 從 11/29 起紅，原因是 GitHub 的 ubuntu-latest 改指 Ubuntu 26.04、Playwright 1.60 不支援；docterserch、airticket 的紅燈可能同因 | 時效（外部平台預設會變） | CI 的 runs-on 固定版本（例 ubuntu-24.04）；升 Playwright 時一起確認 runner |
 | 2026-12-01 | 團圓 CI 因 GitHub 帳單或 spending limit 停跑，而 Render 設「測試通過才部署」，等於部署也停了 | 機制（外部依賴的費用） | 原因是 11 月免費 2,000 分鐘用完（非付款失敗）；團圓 CI 改成依變動檔案跑；每日檢查看各 repo 最新 CI 是否為 billing 失敗 |
 | 2026-12-02 | Adam 在待辦頁按「請 AI 幫我操作」（15:00）和決策單送出（17:13），主2 都沒被喚醒，是別的工作階段轉告才知道 | 機制（喚醒不可靠） | 不能只靠頁面喚醒：每日檢查第 0 步照讀兩頁；Adam 送出後沒回應就直接在對話說；考慮加一個較密的輕量檢查 |
+| 2026-12-02 | 協進會 3 封信用 Gmail connector 寄出，信中網址被改寫成 google.com/url 轉址連結，收件人點開停在轉址頁；另一工作階段寄的更正信也同樣被改寫，每單位收到 2 封 | 機制（外部工具會改寫內容） | 寄信前先用 get_message RAW 檢查一封收件人實際看到的樣子；connector 寄的信不放可點網址，改寫「biz．aixmoment．com」（全形點）或請對方回信索取；修好寫法前暫停所有外寄 |

@@ -176,7 +176,7 @@
 團圓是詔雲做的團購服務，現在在找首批 10 位團主：前 3 團免平台費（2027 年 11 月 29 日前開團有效），開第一團前我們幫你做一次開團前檢核（算這檔划不划算、合作條件有沒有漏、價格會不會被打穿）。還沒找好廠商也可以，先把廠商自己的下單連結放上你的團主頁，這種外部連結團完全免費，貨款不經過我們。
 
 條件和申請都在這一頁，有興趣再看就好：
-https://tuan.aixmoment.com/founding-hosts
+tuan．aixmoment．com/founding-hosts（全形點，避免 Gmail connector 改寫成轉址連結；對方可回信索取可點連結）
 
 不想再收到這類信的話，回一句「不用了」就好，我們會立刻停止，之後也不會再寫信給你。
 
@@ -211,7 +211,7 @@ adam@aixmoment.com
 
 ### 4.1 前提（任何一項沒完成就不寄）
 - [ ] Adam 完成 OWNER-TODO **M2**：Gmail 預設寄件人是 adam@aixmoment.com。先寄一封測試信給自己確認寄件人。
-- [ ] 招募頁 https://tuan.aixmoment.com/founding-hosts 打得開、申請表能送出，`/api/health` 的 `database` 是 `postgres`（2026-12-02 已確認是 postgres）。
+- [ ] 招募頁 tuan．aixmoment．com/founding-hosts（全形點，避免 Gmail connector 改寫成轉址連結；對方可回信索取可點連結） 打得開、申請表能送出，`/api/health` 的 `database` 是 `postgres`（2026-12-02 已確認是 postgres）。
 - [ ] 首批 10 位名額還沒滿（滿了就停寄，改寫信說明已額滿的版本，不再邀請）。
 
 ### 4.2 每封信寄前檢查
@@ -241,3 +241,8 @@ adam@aixmoment.com
 
 ### 4.5 每週回報
 每週寄完後在 `docs/flywheel` 的週報或主工作階段回報：寄出幾封、回覆幾封、拒絕幾封、申請幾位。這些是 GOAL 放棄條件（2027-01-30 前申請少於 3 位）的依據。
+
+
+## 2026-12-02 補充：寄送前必做
+- Gmail connector 會把網址改寫成 google.com/url 轉址連結。信中網址一律寫全形點（tuan．aixmoment．com），或請對方回信索取。
+- 每批寄出第 1 封後，用 get_message RAW 檢查收件人看到的內容沒有 google.com/url，才寄其餘。
