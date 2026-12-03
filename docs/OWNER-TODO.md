@@ -142,7 +142,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] **W5 確認帳單**：彈性方案（Flexible plan），刪除後自動少收。
 - AI 這邊：本機 git 作者已改成 `Adam <adam_ou@aixmoment.com>`（2026-12-02）；W1 清單出來後逐一查各服務的移轉方式；刪除後 30 天內提醒確認沒有漏掉的服務。
 
-- [ ] 確認 GitHub 組織已移除 kelvinkang-rgb（12-02「詔雲待辦」工作階段按了移除，當時頁面還沒生效）：https://github.com/orgs/aixmoment/people ，還在就再按 Remove，移不掉找 GitHub Support。
+- [x] （12-02 GitHub 已寄出移除通知，完成）確認 GitHub 組織已移除 kelvinkang-rgb（12-02「詔雲待辦」工作階段按了移除，當時頁面還沒生效）：https://github.com/orgs/aixmoment/people ，還在就再按 Remove，移不掉找 GitHub Support。
 
 ### 刪 Workspace 帳號的 SOP（2026-12-03 kelvin 實際走過，bryant、paul 照做）
 前提：本人回「同意」。用電腦的 Claude 桌面版開本機工作階段，AI 在內建瀏覽器開頁面、用會跟著走的紅框帶路；密碼、驗證碼、刪除鍵由 Adam 按，可以復原的設定（例如搬別名）由 AI 代按。
