@@ -160,7 +160,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 ## 社群（2026-11-29 決定）
 - [ ] （Meta App 開通後，每週約 10 分鐘）錄一段 1–2 分鐘語音，講這週做了什麼；放進 AI 指定的雲端資料夾。只出聲音、不露臉（2026-11-29 決策單）。
 - [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
-- [ ] **S4 Meta App 設定（約 30 分鐘，建議和 G1、G2 同一次坐下來做，用本機工作階段讓 AI 帶瀏覽器）**：步驟見 `docs/outreach/social/plan.md` 2.3 節第 2、3 步（沿用 Aixmoment 粉專，所以第 1 步建粉專跳過）。權杖與 App Secret 只填 Render，不貼對話。
+- [ ] **S4 讓 AI 代發：Aixmoment 粉專＋IG＋Threads（Adam 2026-12-03 選三個都要，約 30–40 分，移到「這週先做」）**：IG 改專業帳號並連到粉專、建 Meta App（粉專、Instagram、Threads 三個使用案例）、授權，權杖用 AI 的憑證表單存（graph.facebook.com、graph.threads.net），不貼對話。步驟見待辦頁 S4；細節沿用 `docs/outreach/social/plan.md` 2.3 第 2、3 步。
 - [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
 - [x] **先不進別人的社團**，只經營自己的粉專。
 - [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
