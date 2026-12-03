@@ -40,4 +40,4 @@ line: ai
 
 知道該怎麼說，和真的說得出口，是兩回事。在面談前，可以先找同事扮演對方練一次，或把三句話寫下來，唸出聲看看順不順。
 
-我們做了一個小工具「心靈健身房」，讓主管在開口前先跟 AI 練一次這種對話，目前在試點、採邀請制。
+我們做了一個小工具[心靈健身房](https://emo.aixmoment.com/?utm_source=biz&utm_medium=article&utm_campaign=perf-review)，讓主管在開口前先跟 AI 練一次這種對話，用手機就能練，不用註冊。
