@@ -174,6 +174,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 
 - [ ] **SC1 Google Search Console 驗證 aixmoment.com（2026-12-02 Adam 同意，約 5 分）**：用「網域」資源驗證（Cloudflare 自動授權），提交 https://biz.aixmoment.com/sitemap.xml；選做 Bing 從 GSC 匯入。步驟見待辦頁 SC1。取代 11-29「Search Console 暫緩」。
 
+- [ ] **EMO1 emo 開放使用（2026-12-03 Adam 要求，約 5 分）**：程式已上線（adamou0408/emo#7，ACCESS_CODE 改選用）。你要：① Anthropic Console 對 emo 用的金鑰所在工作區設每月花費上限 ② Cloudflare Pages emo-aixmoment Production 刪 ACCESS_CODE ③ Retry 最新 Production 部署。AI 的 Cloudflare 連線沒有寫入權限。步驟見待辦頁 EMO1。
+
 - [ ] **CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
