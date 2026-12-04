@@ -42,5 +42,5 @@
 | 主2-建5 | session_01W8bP5GjR9SBcoLNgVQC3VW | 主2 | 修理：vlm smoke 測試（11/29 起紅），修好後合併 vlm#4 待同步清單 | adamou0408/vlm#4、#5、#6 | 完成：ubuntu-latest 改指 26.04、Playwright 1.60 不支援，smoke.yml 固定 ubuntu-24.04；#4 合併，已封存（2026-11-30） |
 | Adam 直開 | session_01W8bP5KsTuZzVEzdJHMQxk3 | — | 評估 flywheel 工具包（結論：bdinfo 不安裝；加「逾期照建議做」規則） | adamou0408/bdinfo: claude/youthful-keller-8e0qda | 完成（2026-12-02） |
 | 主2-外1 | session_01W8bP5LdkvzTVvHqzj6nWf6 | 主2 | 外聯：團主一對一邀請準備（選人標準、10 位候選、客製草稿；不寄信，等 M2） | claude/festive-gauss-41mzig-host-invite | 完成 fd56b75f（docs/outreach/tuan/host-invite-2026-12.md：10 位候選、範本、流程），主2 合併、封存（2026-12-02）；寄信等 M2 |
-| 主3 | session_01W8bP5Lns7ikWqpqeHHaEig | 主2（交接） | 主工作階段（接手主2，交接文件 docs/handoff/main-2.md） | claude/main-3 | 進行中（2026-12-02 開）；決策單、待辦頁、全地圖已重新訂閱（registered）；排程：每日 trig_015VA4adaVxz87haES6p8Q2y、每 3 小時補讀 trig_01JswefhABuF3R7jQXPAy7ec、CR1 提醒 trig_011N47QLa2brjaHxok2zVnNU（12-03 20:30）、地政試辦複查 trig_01GGZBnYHwNbjadjzLFDnjJY（2027-01-05 09:40）；主2-建4 已通知換父 |
+| 主3 | session_01W8bP5Lns7ikWqpqeHHaEig | 主2（交接） | 主工作階段（接手主2，交接文件 docs/handoff/main-2.md） | claude/main-3 | 交接給主4（2026-12-04，context 約 60 萬，docs/handoff/main-3.md）；等 Adam 開主4 後由主4 接排程並封存主3 |
 | 其他（Adam 直開） | 詔雲待辦 session_01W8bP5HoSG9L7NUKeV4QS34、Render 部署與 Cloudflare DNS session_01W8bP5JyggZTjUd1sdnNXWk、社群帳號與推廣技巧 session_01W8bP5KKT5hvPrX8QktRBWu | — | biz 相關的單次工作 | — | 2026-12-02 主3 依 Adam 收攏指示封存 |
