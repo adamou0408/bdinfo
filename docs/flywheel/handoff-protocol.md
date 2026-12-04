@@ -38,4 +38,5 @@
 - 全地圖 https://claude.ai/artifact/AeD4b49TbvqsF4oD1YBK18
 - 運作模式 https://claude.ai/artifact/RQpddKvDPtMjM17BRkRmWS
 - 待辦頁 https://claude.ai/artifact/NwAVZNTMxr4C5ZZidK7tAC
-每日排程（目前 trig_015VA4adaVxz87haES6p8Q2y，綁主3）與每 3 小時補讀（trig_01JswefhABuF3R7jQXPAy7ec）也要轉到新的工作階段：排程不能改指向，要新建一個指向新工作階段的排程，再停用舊的。
+每日排程（目前 trig_012YZqkGPPnopvq8CJybH2kj，綁主4）與每 3 小時補讀（trig_01SG3MwAMNVQmytCU9DVoEtF）也要轉到新的工作階段：排程不能改指向，要新建一個指向新工作階段的排程，再停用舊的。
+- 2026-12-04 主4 實測：在 Adam 電腦上跑的工作階段（bridge 環境）呼叫 watch 會回 `no_address`／not_armed，頁面送出叫不醒它；這種情況就靠每 3 小時補讀排程，不必重試。另一個排程的 prompt 只能由它綁定的工作階段自己改，別的工作階段只能停用或改名。
