@@ -44,4 +44,5 @@
 | 主2-外1 | session_01W8bP5LdkvzTVvHqzj6nWf6 | 主2 | 外聯：團主一對一邀請準備（選人標準、10 位候選、客製草稿；不寄信，等 M2） | claude/festive-gauss-41mzig-host-invite | 完成 fd56b75f（docs/outreach/tuan/host-invite-2026-12.md：10 位候選、範本、流程），主2 合併、封存（2026-12-02）；寄信等 M2 |
 | 主3 | session_01W8bP5Lns7ikWqpqeHHaEig | 主2（交接） | 主工作階段（接手主2，交接文件 docs/handoff/main-2.md） | claude/main-3 | 交接給主4（2026-12-04，context 約 60 萬，docs/handoff/main-3.md）；排程已轉主4，主4 封存主3（2026-12-04） |
 | 主4 | session_01W8bP5GiVpyaVvFD9LQB374 | 主3（交接；Adam 在最上層自己開） | 主工作階段（接手主3，交接文件 docs/handoff/main-3.md） | claude/main-4 | 進行中（2026-12-04 開）。排程：每日 trig_012YZqkGPPnopvq8CJybH2kj、每 3 小時補讀 trig_01SG3MwAMNVQmytCU9DVoEtF、2027-01-05 地政試辦複查 trig_01VtQTg5TS9ANDVDmzGB4shA。跑在 Adam 電腦（bridge 環境），頁面 watch 回 no_address，靠補讀排程 |
+| emo（Adam 直開） | session_01W8bP5JkrGsGXp9dzdYSiH3 | — | emo 產品本身（12-05 起商業模式交給主線，emo D-013） | adamou0408/emo | 進行中；12-05 交接商業模式給主4，已同步 D-009/010/012 |
 | 其他（Adam 直開） | 詔雲待辦 session_01W8bP5HoSG9L7NUKeV4QS34、Render 部署與 Cloudflare DNS session_01W8bP5JyggZTjUd1sdnNXWk、社群帳號與推廣技巧 session_01W8bP5KKT5hvPrX8QktRBWu | — | biz 相關的單次工作 | — | 2026-12-02 主3 依 Adam 收攏指示封存 |

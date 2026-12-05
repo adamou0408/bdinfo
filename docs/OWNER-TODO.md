@@ -177,6 +177,8 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] **EMO1（12-03 完成，正式站已開放）emo 開放使用（2026-12-03 Adam 要求，約 5 分）**：程式已上線（adamou0408/emo#7，ACCESS_CODE 改選用）。你要：① Anthropic Console 對 emo 用的金鑰所在工作區設每月花費上限 ② Cloudflare Pages emo-aixmoment Production 刪 ACCESS_CODE ③ Retry 最新 Production 部署。AI 的 Cloudflare 連線沒有寫入權限。步驟見待辦頁 EMO1。
 
 - [x] ~~**CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。~~ 12-04 到期結案。
+- [ ] **EM2 給 emo 贊助連結網址（約 10 分）**：選 Portaly／Buy Me a Coffee／Ko-fi 開頁，把公開網址貼在待辦頁 EM2 補充；AI 改 brand.js 並部署。
+- [ ] **EM3 Cloudflare 加 emo 速率限制（約 5 分）**：規則內容見待辦頁 EM3（emo.aixmoment.com、/api/practice/、POST、每 IP 10 秒 8 次、封鎖 10 秒）。
 - [ ] **TY1 團圓工作階段在等你的確認卡（約 2 分）**：建議不按同意，改請它用 STATUS.md＋PR 回報；步驟見待辦頁 TY1。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
