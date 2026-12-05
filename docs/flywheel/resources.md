@@ -12,6 +12,7 @@
 | 示範站 | parking、estate、tuan、emo | Cloudflare Pages／Render | ✅ 2026-11-29 皆回 200（tuan 在 Render 免費方案，會休眠）；estate 資料排程 11-30、12-04 失敗（SEGIS 對 GitHub runner 回 403，非 Actions 分鐘數），網站用舊資料照常開，不在收入線先不修 | 免費 |
 | demo.aixmoment.com | 印鑑比對線上示範 | Fly.io（sealcompare fly.toml） | ❌ 2026-11-29 網址解析不到 | — |
 | landflow.aixmoment.com | 詔代書示範 | Cloudflare → 來源主機 | ❌ 2026-11-29 回 530（連不到來源） | — |
+| portaly.cc/aixmoment | 詔雲共用連結頁＋贊助收款（emo D-009） | Portaly（Adam 的 Google 帳號 adam_ou@ 登入） | 2026-12-06 開；金流審核中（個人身份，7–15 工作日）；頂級試用到 12-20、未綁卡 | 免費版；交易抽成約 12% |
 
 ## 離線交付（印鑑比對、圖轉文等地端安裝）
 > 沒有線上網址可檢查，以交付紀錄為準。只記單位類型與到期日，不記單位名稱；授權簽發 CSV 由 Adam 離線保管。

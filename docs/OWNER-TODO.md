@@ -177,7 +177,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] **EMO1（12-03 完成，正式站已開放）emo 開放使用（2026-12-03 Adam 要求，約 5 分）**：程式已上線（adamou0408/emo#7，ACCESS_CODE 改選用）。你要：① Anthropic Console 對 emo 用的金鑰所在工作區設每月花費上限 ② Cloudflare Pages emo-aixmoment Production 刪 ACCESS_CODE ③ Retry 最新 Production 部署。AI 的 Cloudflare 連線沒有寫入權限。步驟見待辦頁 EMO1。
 
 - [x] ~~**CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。~~ 12-04 到期結案。
-- [ ] **EM2 給 emo 贊助連結網址（約 10 分）**：選 Portaly／Buy Me a Coffee／Ko-fi 開頁，把公開網址貼在待辦頁 EM2 補充；AI 改 brand.js 並部署。
+- [ ] **EM2 等 Portaly 金流審核**：12-06 開了 https://portaly.cc/aixmoment （公司共用），Adam 以個人身份送審（7–15 工作日）；通過後 AI 加贊助區塊並改 emo brand.js donateUrl。要補件時 Adam 在待辦頁按「卡住了」。
 - [x] ~~**EM3 Cloudflare 加 emo 速率限制（約 5 分）**：規則內容見待辦頁 EM3（emo.aixmoment.com、/api/practice/、POST、每 IP 10 秒 8 次、封鎖 10 秒）。~~ 12-06 完成，實測第 9 次起回 429。
 - [x] ~~**EM4 Cloudflare 建 emo 的 Turnstile 金鑰（約 5 分，emo D-014）**：網站金鑰貼待辦頁 EM4 補充，密鑰只放 Cloudflare Pages 的 TURNSTILE_SECRET_KEY；步驟見待辦頁 EM4。~~ 12-06 完成（網站金鑰 0x4AAAAAAGhSkrn2BY7E-15L；密鑰已輪替）；emo 程式接驗證待 emo 工作階段做。
 - [x] ~~**EM5 emo 預覽網址的測試金鑰（約 5 分，emo D-016）**：Console 建 emo-preview 金鑰，只貼進 Cloudflare Pages Preview 的 ANTHROPIC_API_KEY；步驟見待辦頁 EM5。~~ 12-06 完成，預覽 status ready: true。
