@@ -4,6 +4,9 @@ import { getAllNotes, getDraftNotes, parseNote, NOTE_LINES } from "@/content/not
 import { renderMarkdown, plainLength } from "@/lib/markdown";
 import { lintCopy } from "@/services/content-generator";
 import { hostCtaHref } from "@/components/site/host-cta";
+import { EmoCta, emoCtaHref } from "@/components/site/emo-cta";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 describe("renderMarkdown", () => {
   it("renders the supported syntax", () => {
@@ -52,8 +55,10 @@ describe("published notes", () => {
     const text = `${n.title}\n${n.description}\n${n.body}`;
     expect(lintCopy(text)).toEqual([]);
     const len = plainLength(n.body);
-    expect(len).toBeGreaterThanOrEqual(600);
-    expect(len).toBeLessThanOrEqual(1000);
+    // 給一般上班族、導到心靈健身房的文章（audience: emo）寫得比較長，要有可以照念的句子
+    const [min, max] = n.audience === "emo" ? [1200, 1800] : [600, 1000];
+    expect(len).toBeGreaterThanOrEqual(min);
+    expect(len).toBeLessThanOrEqual(max);
     expect(n.description.length).toBeLessThanOrEqual(120);
     for (const w of FORBIDDEN) expect(text).not.toContain(w);
     // 連結只能連到自己的網站，或當來源引用的政府網站（gov.tw）
@@ -108,5 +113,46 @@ describe("host audience notes", () => {
   });
   it("links the host CTA to the founding-hosts page with utm", () => {
     expect(hostCtaHref("host-checklist")).toBe("https://tuan.aixmoment.com/founding-hosts?utm_source=biz&utm_medium=article&utm_campaign=host-checklist");
+  });
+});
+
+describe("emo audience notes", () => {
+  const base = "---\ntitle: T\ndescription: D\ndate: 2026-12-06\nline: work\naudience: emo\nsituation: 跟部屬談年終考核\n---\n本文";
+  it("parses audience: emo with a situation, and requires the situation", () => {
+    expect(parseNote("a", base)).toMatchObject({ line: "work", lineLabel: "職場溝通", audience: "emo", situation: "跟部屬談年終考核" });
+    expect(() => parseNote("a", base.replace("situation: 跟部屬談年終考核\n", ""))).toThrow(/situation/);
+    expect(parseNote("a", base.replace("audience: emo\n", "")).situation).toBeUndefined();
+    expect(() => parseNote("a", base.replace("audience: emo", "audience: boss"))).toThrow(/audience/);
+  });
+
+  it("links to the emo home page with the situation prefilled and the season utm", () => {
+    expect(emoCtaHref("跟部屬談年終考核", "emo-season")).toBe(
+      "https://emo.aixmoment.com/?situation=%E8%B7%9F%E9%83%A8%E5%B1%AC%E8%AB%87%E5%B9%B4%E7%B5%82%E8%80%83%E6%A0%B8&utm_source=biz&utm_medium=article&utm_campaign=emo-season",
+    );
+    expect(emoCtaHref("x")).toContain("utm_campaign=emo-season");
+    const u = new URL(emoCtaHref("考績不如預期，想找主管談 一談"));
+    expect(u.searchParams.get("situation")).toBe("考績不如預期，想找主管談 一談");
+    expect(u.search).not.toContain("+");
+  });
+
+  it("renders one call to action and none of the biz pricing or not-a-fit copy", () => {
+    const html = renderToStaticMarkup(createElement(EmoCta, { situation: "跟部屬談年終考核", campaign: "emo-season" }));
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain("先跟 AI 練一次");
+    expect(html).toContain('href="https://emo.aixmoment.com/?situation=');
+    expect(html).not.toContain("萬元起");
+    expect(html).not.toContain("不適合找我們");
+    expect(lintCopy(html.replace(/<[^>]+>/g, ""))).toEqual([]); // 只檢查看得到的文字（網址的 %E8 不算百分比）
+  });
+
+  it("the season notes are published, prefill a situation and use the emo-season campaign", () => {
+    const emo = getAllNotes().filter((n) => n.audience === "emo");
+    expect(emo.map((n) => n.slug).sort()).toEqual(["lower-rating-talk-to-manager", "year-end-review-manager-prep"]);
+    for (const n of emo) {
+      expect(n.situation).toBeTruthy();
+      expect(n.campaign).toBe("emo-season");
+      // 內文不放行動呼籲：心靈健身房的連結只在文末區塊
+      expect(n.body).not.toContain("emo.aixmoment.com");
+    }
   });
 });

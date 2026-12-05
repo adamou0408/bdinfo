@@ -83,6 +83,7 @@ Authorization: Bearer <INTAKE_API_TOKEN>
    - 內文不放行動呼籲（文末已經有一個「預約 30 分鐘流程盤點」）；連結只能連到 aixmoment.com、站內，或當資料來源引用的政府網站（gov.tw，文末「資料來源：」）。
    - 地政文章只講實務，產品最多一句，並寫「以承辦的地政事務所為準」。
    - 文末的「（AI 協助撰寫）」頁面會自動加，不用寫在檔案裡。
+   - 給一般上班族、要導到心靈健身房的文章：frontmatter 加 `audience: emo`、`situation: <預填情境，一句話>`、`campaign: emo-season`，`line: work`。文末自動換成「先跟 AI 練一次」（`emo-cta.tsx`），不顯示 biz 起價；字數 1,200–1,800，內文不放心靈健身房連結。
 4. 檢查：`npx jest tests/unit/notes.test.ts`（字數、禁用詞、連結、地政規則）和 `npm run build`（frontmatter 錯誤會讓建置失敗）。
 5. 開分支、commit、合併到上線分支。Render 自動部署後，文章會出現在 `/notes`、首頁「實務筆記」（最新 3 篇）和 sitemap。
 6. 貼到粉專時，連結加 `?utm_source=facebook&utm_campaign=w<週>p<篇>`，後台和週報就看得到是哪一篇帶來的。
