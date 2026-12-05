@@ -181,7 +181,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] ~~**EM3 Cloudflare 加 emo 速率限制（約 5 分）**：規則內容見待辦頁 EM3（emo.aixmoment.com、/api/practice/、POST、每 IP 10 秒 8 次、封鎖 10 秒）。~~ 12-06 完成，實測第 9 次起回 429。
 - [x] ~~**EM4 Cloudflare 建 emo 的 Turnstile 金鑰（約 5 分，emo D-014）**：網站金鑰貼待辦頁 EM4 補充，密鑰只放 Cloudflare Pages 的 TURNSTILE_SECRET_KEY；步驟見待辦頁 EM4。~~ 12-06 完成（網站金鑰 0x4AAAAAAGhSkrn2BY7E-15L；密鑰已輪替）；emo 程式接驗證待 emo 工作階段做。
 - [x] ~~**EM5 emo 預覽網址的測試金鑰（約 5 分，emo D-016）**：Console 建 emo-preview 金鑰，只貼進 Cloudflare Pages Preview 的 ANTHROPIC_API_KEY；步驟見待辦頁 EM5。~~ 12-06 完成，預覽 status ready: true。
-- [ ] **TY1 團圓工作階段在等你的確認卡（約 2 分）**：建議不按同意，改請它用 STATUS.md＋PR 回報；步驟見待辦頁 TY1。
+- [x] ~~**TY1 團圓工作階段在等你的確認卡（約 2 分）**：建議不按同意，改請它用 STATUS.md＋PR 回報；步驟見待辦頁 TY1。~~ 12-06 完成，團圓已恢復運作。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
 1. **T1 把詢問接口的 token 交給 AI**（約 3 分鐘，步驟見下方 T1）：團圓首批團主申請和 biz 詢問都進這裡，沒有它 AI 讀不到、回不了。
