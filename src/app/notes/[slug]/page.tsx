@@ -1,4 +1,4 @@
-// 文章頁 /notes/[slug]：建置時從 Markdown 產生靜態頁。文末是共用的「哪些情況不適合找我們」＋一個行動（首頁詢問表單），見 components/site/not-a-fit.tsx。
+// 文章頁 /notes/[slug]：建置時從 Markdown 產生靜態頁。文末依 audience 切換：預設是「哪些情況不適合找我們」＋一個行動（not-a-fit.tsx）；host 是團主招募（host-cta.tsx）；emo 是去心靈健身房練一次（emo-cta.tsx）。
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/site/site-chrome";
 import { NotAFit } from "@/components/site/not-a-fit";
 import { HostCta } from "@/components/site/host-cta";
+import { EmoCta } from "@/components/site/emo-cta";
 import { getAllNotes, getNote } from "@/content/notes";
 import { renderMarkdown } from "@/lib/markdown";
 import { COMPANY, SITE_URL } from "@/content/site";
@@ -71,7 +72,13 @@ export default function NotePage({ params }: { params: { slug: string } }) {
             </ul>
           )}
         </article>
-        {n.audience === "host" ? <HostCta campaign={n.campaign} /> : <NotAFit campaign={n.campaign} />}
+        {n.audience === "host" ? (
+          <HostCta campaign={n.campaign} />
+        ) : n.audience === "emo" && n.situation ? (
+          <EmoCta situation={n.situation} campaign={n.campaign} />
+        ) : (
+          <NotAFit campaign={n.campaign} />
+        )}
         <p className="mt-6 text-xs text-ink-500">（AI 協助撰寫）</p>
       </main>
       <SiteFooter />
