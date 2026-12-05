@@ -160,7 +160,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 ## 社群（2026-11-29 決定）
 - [ ] （Meta App 開通後，每週約 10 分鐘）錄一段 1–2 分鐘語音，講這週做了什麼；放進 AI 指定的雲端資料夾。只出聲音、不露臉（2026-11-29 決策單）。
 - [x] 粉專發文方式：**一次設定 Meta App，之後 AI 透過官方 API 每週自動發 3 篇**。
-- [ ] **S4 讓 AI 代發：Aixmoment 粉專＋IG＋Threads（Adam 2026-12-03 選三個都要，約 30–40 分，移到「這週先做」）**：IG 改專業帳號並連到粉專、建 Meta App（粉專、Instagram、Threads 三個使用案例）、授權，權杖用 AI 的憑證表單存（graph.facebook.com、graph.threads.net），不貼對話。步驟見待辦頁 S4；細節沿用 `docs/outreach/social/plan.md` 2.3 第 2、3 步。
+- [ ] **S4 讓 AI 代發：Aixmoment 粉專＋IG＋Threads（Adam 2026-12-03 選三個都要，約 30–40 分，移到「這週先做」）**：IG 改專業帳號並連到粉專、建 Meta App（粉專、Instagram、Threads 三個使用案例）、授權，權杖用 AI 的憑證表單存（graph.facebook.com、graph.threads.net），不貼對話。**12-06 進度：IG 已是專業帳號、粉專「詔雲科技」已重新啟用；IG 連粉專時 Meta 回「帳號暫時受到限制」，12-08 再試，期間不要反覆嘗試。**步驟見待辦頁 S4；細節沿用 `docs/outreach/social/plan.md` 2.3 第 2、3 步。
 - [x] FB：**沿用現有 Aixmoment 粉專**（AI 代為經營，貼文註明 AI 協助撰寫；計畫見 `docs/outreach/social/plan.md`）。
 - [x] **先不進別人的社團**，只經營自己的粉專。
 - [x] LINE 官方帳號：**沿用團圓的帳號**（A6 結案）。
