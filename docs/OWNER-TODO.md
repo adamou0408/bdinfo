@@ -179,6 +179,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 - [x] ~~**CR1 用 Anthropic 贈送額度跑公司專案（12/4 08:00 前，約 10 分）**：US$165.41 贈送額度 12/4 08:00 到期；步驟見待辦頁 CR1。金鑰只放本機，和 A7 無關。~~ 12-04 到期結案。
 - [ ] **EM2 給 emo 贊助連結網址（約 10 分）**：選 Portaly／Buy Me a Coffee／Ko-fi 開頁，把公開網址貼在待辦頁 EM2 補充；AI 改 brand.js 並部署。
 - [ ] **EM3 Cloudflare 加 emo 速率限制（約 5 分）**：規則內容見待辦頁 EM3（emo.aixmoment.com、/api/practice/、POST、每 IP 10 秒 8 次、封鎖 10 秒）。
+- [ ] **EM4 Cloudflare 建 emo 的 Turnstile 金鑰（約 5 分，emo D-014）**：網站金鑰貼待辦頁 EM4 補充，密鑰只放 Cloudflare Pages 的 TURNSTILE_SECRET_KEY；步驟見待辦頁 EM4。
 - [ ] **TY1 團圓工作階段在等你的確認卡（約 2 分）**：建議不按同意，改請它用 STATUS.md＋PR 回報；步驟見待辦頁 TY1。
 
 ## ⭐ 這週只做這 3 件（2026-11-30 更新；其他都可以等）
