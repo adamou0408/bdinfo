@@ -172,7 +172,7 @@ bdinfo 後台先改用 Google／LINE 登入（只允許你的帳號），之後�
 
 - [x] **GH-ACT（12-02 18:13 UTC 自行恢復，不用做）Actions 12-01 05:16 UTC 後完全沒觸發（2026-12-02 發現，約 2 分）**：看 https://github.com/settings/billing/usage 的 Actions 分鐘數、https://github.com/adamou0408/yuanxin/settings/actions 是否 Allow all actions；分鐘數用完就設預算 US$5 或回「先不花錢」。擋住團圓 #90 合併。見待辦頁 GH-ACT。
 
-- [ ] **SC1 Google Search Console 驗證 aixmoment.com（2026-12-02 Adam 同意，約 5 分）**：用「網域」資源驗證（Cloudflare 自動授權），提交 https://biz.aixmoment.com/sitemap.xml；選做 Bing 從 GSC 匯入。步驟見待辦頁 SC1。取代 11-29「Search Console 暫緩」。
+- [x] ~~**SC1 Google Search Console 驗證 aixmoment.com（2026-12-02 Adam 同意，約 5 分）**：用「網域」資源驗證（Cloudflare 自動授權），提交 https://biz.aixmoment.com/sitemap.xml；選做 Bing 從 GSC 匯入。步驟見待辦頁 SC1。取代 11-29「Search Console 暫緩」。~~ 12-06 完成：網域資源早已驗證，AI 補交 biz sitemap；數字見 GOAL.md。
 
 - [x] **EMO1（12-03 完成，正式站已開放）emo 開放使用（2026-12-03 Adam 要求，約 5 分）**：程式已上線（adamou0408/emo#7，ACCESS_CODE 改選用）。你要：① Anthropic Console 對 emo 用的金鑰所在工作區設每月花費上限 ② Cloudflare Pages emo-aixmoment Production 刪 ACCESS_CODE ③ Retry 最新 Production 部署。AI 的 Cloudflare 連線沒有寫入權限。步驟見待辦頁 EMO1。
 
